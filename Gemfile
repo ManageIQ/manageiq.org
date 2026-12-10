@@ -3,6 +3,7 @@ source 'https://rubygems.org'
 ruby "~> 3.3"
 
 gem "activesupport", ">= 5.2.7", :require => false
+gem "bigdecimal", "~> 4.1"
 gem "bootstrap-sass", "~> 3.x"
 gem "font-awesome-sass", "~> 6.5"
 gem "jekyll", "~> 4.3"
