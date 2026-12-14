@@ -1,0 +1,241 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#configuration-script-sources">Configuration Script Sources</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#querying-configuration-script-sources">Querying Configuration Script Sources</a></li>
+<li class="toc-entry toc-h3"><a href="#creating-configuration-script-sources">Creating Configuration Script Sources</a></li>
+<li class="toc-entry toc-h3"><a href="#editing-configuration-script-sources">Editing Configuration Script Sources</a></li>
+<li class="toc-entry toc-h3"><a href="#refreshing-configuration-script-sources">Refreshing Configuration Script Sources</a></li>
+<li class="toc-entry toc-h3"><a href="#request">Request:</a></li>
+<li class="toc-entry toc-h3"><a href="#response">Response:</a></li>
+<li class="toc-entry toc-h3"><a href="#deleting-configuration-script-sources">Deleting Configuration Script Sources</a></li>
+</ul>
+</li>
+</ul><h2 id="configuration-script-sources">
+<a class="anchor" href="#configuration-script-sources" aria-hidden="true"><span class="octicon octicon-link"></span></a>Configuration Script Sources</h2>
+
+<p>Management of configuration script sources is provided via the following
+collection:</p>
+
+<pre><code class="language-data">/api/configuration_script_sources
+</code></pre>
+
+<p>Full CRUD actions on configuration script sources is available:</p>
+
+<ul>
+  <li>
+    <p><a href="#querying-configuration-script-sources">Querying Configuration Script
+Sources</a></p>
+  </li>
+  <li>
+    <p><a href="#creating-configuration-script-sources">Creating Configuration Script
+Sources</a></p>
+  </li>
+  <li>
+    <p><a href="#editing-configuration-script-sources">Editing Configuration Script
+Sources</a></p>
+  </li>
+  <li>
+    <p><a href="#refreshing-configuration-script-sources">Refreshing Configuration Script
+Sources</a></p>
+  </li>
+  <li>
+    <p><a href="#deleting-configuration-script-sources">Deleting Configuration Script
+Sources</a></p>
+  </li>
+</ul>
+
+<h3 id="querying-configuration-script-sources">
+<a class="anchor" href="#querying-configuration-script-sources" aria-hidden="true"><span class="octicon octicon-link"></span></a>Querying Configuration Script Sources</h3>
+
+<p>Querying all configuration script sources in the system is simply:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/configuration_script_sources
+</code></pre></div></div>
+
+<p>Getting details on a specific configuration script source:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/configuration_script_sources/:id
+</code></pre></div></div>
+
+<p>Querying configuration script payloads of a particular configuration
+script source:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/configuration_script_sources/:id/configuration_script_payloads?expand=resources
+</code></pre></div></div>
+
+<p>Querying the configuration script payloads of a particular configuration
+script source that belong to a specific region:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/configuration_script_sources/:id/configuration_script_payloads?expand=resources&amp;filter[]=region_number=10
+</code></pre></div></div>
+
+<h3 id="creating-configuration-script-sources">
+<a class="anchor" href="#creating-configuration-script-sources" aria-hidden="true"><span class="octicon octicon-link"></span></a>Creating Configuration Script Sources</h3>
+
+<p>Configuration script sources can be created via a POST to the
+configuration script sources collection or via the <strong>create</strong> action
+signature which also allows creation of multiple configuration script
+sources in a single request.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/configuration_script_sources
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"My Project"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"description"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"My Project's Description"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"manager_resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/providers/7"</span><span class="w"> </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"related"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>or creating multiple configuration script sources:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"create"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"My First Project"</span><span class="p">,</span><span class="w"> </span><span class="nl">"description"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"My First Project Description"</span><span class="p">,</span><span class="w"> </span><span class="err">...</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"My Second Project"</span><span class="p">,</span><span class="w"> </span><span class="nl">"description"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"My Second Project Description"</span><span class="p">,</span><span class="w"> </span><span class="err">...</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="err">...</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<div class="note">
+
+Please refer to the [Resource
+Attributes](../appendices/resource_attributes.html#configuration-script-sources)
+page for a list of available attributes when creating configuration
+script sources.
+
+</div>
+
+<h3 id="editing-configuration-script-sources">
+<a class="anchor" href="#editing-configuration-script-sources" aria-hidden="true"><span class="octicon octicon-link"></span></a>Editing Configuration Script Sources</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/configuration_script_sources/:id
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"edit"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"description"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Updated Project Description"</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>or editing multiple configuration script sources:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/configuration_script_sources
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"edit"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/configuration_script_sources/101"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"description"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Updated Project Description 1"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/configuration_script_sources/102"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"description"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Updated Project Description 2"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="err">...</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="refreshing-configuration-script-sources">
+<a class="anchor" href="#refreshing-configuration-script-sources" aria-hidden="true"><span class="octicon octicon-link"></span></a>Refreshing Configuration Script Sources</h3>
+
+<p>Configuration script sources can be refreshed by posting a <strong>refresh</strong>
+action to a single resource or to multiple resources in bulk by
+targeting the collection.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/configuration_script_sources/:id
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"refresh"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>or refreshing multiple configuration script sources:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/configuration_script_sources
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"refresh"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"id"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"101"</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"id"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"102"</span><span class="w"> </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Example:</p>
+
+<h3 id="request">
+<a class="anchor" href="#request" aria-hidden="true"><span class="octicon octicon-link"></span></a>Request:</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/configuration_script_sources/101
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"refresh"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="response">
+<a class="anchor" href="#response" aria-hidden="true"><span class="octicon octicon-link"></span></a>Response:</h3>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"success"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"message"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Refreshing ConfigurationScriptSource id:101 name:'Test Configuration Script Source'"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"task_id"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"7"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"task_href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/tasks/7"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"tasks"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"id"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"7"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/tasks/7"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="deleting-configuration-script-sources">
+<a class="anchor" href="#deleting-configuration-script-sources" aria-hidden="true"><span class="octicon octicon-link"></span></a>Deleting Configuration Script Sources</h3>
+
+<p>Configuration script sources can be deleted via either the <strong>delete</strong>
+POST action or via the DELETE HTTP method.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/configuration_script_sources/101
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"delete"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>or simply:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>DELETE /api/configuration_script_sources/101
+</code></pre></div></div>
+
+<p>Deleting multiple configuration script sources can be done as follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/configuration_script_sources
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"delete"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/configuration_script_sources/101"</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/configuration_script_sources/102"</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="err">...</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+

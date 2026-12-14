@@ -1,0 +1,241 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#automation-requests">Automation Requests</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#creating-requests">Creating Requests</a></li>
+<li class="toc-entry toc-h3"><a href="#editing-requests">Editing Requests</a></li>
+<li class="toc-entry toc-h3"><a href="#approving-or-denying-requests">Approving or Denying Requests</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#approving-a-request">Approving a Request</a></li>
+<li class="toc-entry toc-h4"><a href="#denying-a-request">Denying a Request</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#monitoring-requests">Monitoring Requests</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#response">Response:</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#editing-request-tasks">Editing Request Tasks</a></li>
+</ul>
+</li>
+</ul><h2 id="automation-requests">
+<a class="anchor" href="#automation-requests" aria-hidden="true"><span class="octicon octicon-link"></span></a>Automation Requests</h2>
+
+<p>Automation requests are made available via the following entrypoint:</p>
+
+<pre><code class="language-data">/api/automation_requests
+</code></pre>
+
+<ul>
+  <li>
+    <p><a href="#creating-requests">Creating Requests</a></p>
+  </li>
+  <li>
+    <p><a href="#editing-requests">Editing Requests</a></p>
+  </li>
+  <li>
+    <p><a href="#approving-denying-requests">Approving or Denying Requests</a></p>
+  </li>
+  <li>
+    <p><a href="#monitoring-requests">Monitoring Requests</a></p>
+  </li>
+  <li>
+    <p><a href="#editing-request-tasks">Editing Request Tasks</a></p>
+  </li>
+</ul>
+
+<h3 id="creating-requests">
+<a class="anchor" href="#creating-requests" aria-hidden="true"><span class="octicon octicon-link"></span></a>Creating Requests</h3>
+
+<p>Either by specifying a <em>create</em> action or by posting the automation
+request directly to <strong>/api/automation_requests</strong>.</p>
+
+<p>As an example:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"uri_parts"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"namespace"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"System"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"class"</span><span class="w">     </span><span class="p">:</span><span class="w"> </span><span class="s2">"Request"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"instance"</span><span class="w">  </span><span class="p">:</span><span class="w"> </span><span class="s2">"InspectME"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"message"</span><span class="w">   </span><span class="p">:</span><span class="w"> </span><span class="s2">"create"</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"parameters"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"var1"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"value 1"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"var2"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"value 2"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"minimum_memory"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">2048</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"requester"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"auto_approve"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="editing-requests">
+<a class="anchor" href="#editing-requests" aria-hidden="true"><span class="octicon octicon-link"></span></a>Editing Requests</h3>
+
+<p>Updating requests can be performed by posting an <em>edit</em> action as
+follows:</p>
+
+<pre><code class="language-data">POST /api/automation_requests/11
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"edit"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"options"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"attrs"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"var1"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"updated value1"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"var2"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"updated value2"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"minimum_memory"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">4096</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Response:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/automation_requests/11"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"11"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"options"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"create"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"namespace"</span><span class="p">:</span><span class="w"> </span><span class="s2">"System"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"class_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Request"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"instance_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"InspectME"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"user_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"attrs"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"var1"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"updated value1"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"var2"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"updated value2"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"minimum_memory"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">4096</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"tenant_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"approval_state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"approved"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Ok"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"request_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"automation"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Automation Task"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"AutomationRequest"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"created_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2018-01-08T13:48:00Z"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"updated_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2018-01-08T13:56:15Z"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"requester_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"requester_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Administrator"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"request_state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pending"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Automation Request - Request Created"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"userid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"admin"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"process"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="approving-or-denying-requests">
+<a class="anchor" href="#approving-or-denying-requests" aria-hidden="true"><span class="octicon octicon-link"></span></a>Approving or Denying Requests</h3>
+
+<p>If an automation request is not auto approved, it can be approved or
+denied via the actions <em>approve</em> and <em>deny</em> on the automation request
+resource.</p>
+
+<h4 id="approving-a-request">
+<a class="anchor" href="#approving-a-request" aria-hidden="true"><span class="octicon octicon-link"></span></a>Approving a Request</h4>
+
+<pre><code class="language-data">POST /api/automation_requests/:id
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"approve"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"reason"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"reason for approval"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="denying-a-request">
+<a class="anchor" href="#denying-a-request" aria-hidden="true"><span class="octicon octicon-link"></span></a>Denying a Request</h4>
+
+<pre><code class="language-data">POST /api/automation_requests/:id
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"deny"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"reason"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"reason for denial"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="monitoring-requests">
+<a class="anchor" href="#monitoring-requests" aria-hidden="true"><span class="octicon octicon-link"></span></a>Monitoring Requests</h3>
+
+<p>Once an automation request is created, the response will be the
+queryable automation request itself, i.e.
+<strong>/api/automation_request/:id</strong></p>
+
+<h4 id="response">
+<a class="anchor" href="#response" aria-hidden="true"><span class="octicon octicon-link"></span></a>Response:</h4>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"results"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"10"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Automation Task"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"approval_state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"approved"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"AutomationRequest"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"created_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2015-04-14T18:12:12Z"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"updated_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2015-04-14T18:12:12Z"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"requester_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"requester_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Administrator"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"request_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"automation"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"request_state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pending"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Ok"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"options"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"create"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"namespace"</span><span class="p">:</span><span class="w"> </span><span class="s2">"System"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"class_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Request"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"instance_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"InspectME"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"user_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"attrs"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"var1"</span><span class="p">:</span><span class="w"> </span><span class="s2">"value 1"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"var2"</span><span class="p">:</span><span class="w"> </span><span class="s2">"value 2"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"minimum_memory"</span><span class="p">:</span><span class="w"> </span><span class="mi">2048</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"userid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"admin"</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="nl">"userid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"admin"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>In the above example, the request could be queried periodically until
+the <strong>request_state</strong> reaches the <strong>finished</strong> state.</p>
+
+<div class="note">
+
+The request tasks of an automation request can also be queried by
+expanding the request\_tasks subcollection as follows:
+
+</div>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/automation_requests/:id?expand=request_tasks
+</code></pre></div></div>
+
+<p>or by fetching them directly as follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/automation_requests/:id/request_tasks?expand=resources
+</code></pre></div></div>
+
+<h3 id="editing-request-tasks">
+<a class="anchor" href="#editing-request-tasks" aria-hidden="true"><span class="octicon octicon-link"></span></a>Editing Request Tasks</h3>
+
+<p>Request tasks for Automation Requests can be updated as follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/automation_requests/:id/request_tasks/:request_task_id
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"edit"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"options"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"request_param_a"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"value_a"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"request_param_b"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"value_b"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+

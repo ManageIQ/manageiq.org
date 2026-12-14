@@ -1,0 +1,298 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#overview">Overview</a></li>
+<li class="toc-entry toc-h2"><a href="#configuring-servicenow-connection">Configuring ServiceNow Connection</a></li>
+<li class="toc-entry toc-h2"><a href="#managing-record-attributes">Managing Record Attributes</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#create-and-update-_patch-record">Create and Update (_patch) Record</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#attribute">Attribute</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#get-and-delete-record">Get and Delete Record</a></li>
+<li class="toc-entry toc-h3"><a href="#get-all-records">Get All Records</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#use-cases">Use Cases</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#provisioning-a-virtual-machine-from-a-template">Provisioning a Virtual Machine from a Template</a></li>
+<li class="toc-entry toc-h3"><a href="#virtual-machine-retirement">Virtual Machine Retirement</a></li>
+<li class="toc-entry toc-h3"><a href="#virtual-machine-reconfiguration-vmware-only">Virtual Machine Reconfiguration (VMware Only)</a></li>
+</ul>
+</li>
+</ul><h2 id="overview">
+<a class="anchor" href="#overview" aria-hidden="true"><span class="octicon octicon-link"></span></a>Overview</h2>
+
+<p>ManageIQ integration with ServiceNow enables authentication with
+an existing ServiceNow database and <strong>add/amend</strong> items in the
+ServiceNow database during state machine processing, such as the virtual
+machine provisioning state machine. Note that information in this guide
+assumes you have credentials and access to a ServiceNow database
+instance.</p>
+
+<p>The following new namespace and class delivers support for the
+management of <strong>ServiceNow Configuration Management Database</strong> (CMDB)
+records using <strong>ServiceNow’s RESTful</strong> web service.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>/RedHat/Integration/ServiceNow/CMDB
+</code></pre></div></div>
+
+<p>You can manage records in the <strong>CMDB_CI_SERVER</strong> table, including
+<code class="language-plaintext highlighter-rouge">create</code>, <code class="language-plaintext highlighter-rouge">update</code>, and/or <code class="language-plaintext highlighter-rouge">delete</code>. The following methods are included:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Method</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>create</td>
+      <td>Create record in specified ServiceNow table.</td>
+    </tr>
+    <tr>
+      <td>delete</td>
+      <td>Delete record in specified ServiceNow table.</td>
+    </tr>
+    <tr>
+      <td>get</td>
+      <td>Get record from specified ServiceNow table and list its attributes.</td>
+    </tr>
+    <tr>
+      <td>get_all</td>
+      <td>Get all records in ServiceNow and list attributes.</td>
+    </tr>
+    <tr>
+      <td>update</td>
+      <td>Get specified record, update required attributes and post updated record.</td>
+    </tr>
+    <tr>
+      <td>update_patch</td>
+      <td>Post required attributes to specified record.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="note">
+
+Configuration item (CI) and record are used interchangeably and refer to
+items in a ServiceNow database table.
+
+</div>
+
+<h2 id="configuring-servicenow-connection">
+<a class="anchor" href="#configuring-servicenow-connection" aria-hidden="true"><span class="octicon octicon-link"></span></a>Configuring ServiceNow Connection</h2>
+
+<p>Configure the connection to the ServiceNow database by specifying the
+credentials in the <strong>CMDB schema</strong> or instances within.</p>
+
+<p>The following methods are included:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+      <th> </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>snow_server</td>
+      <td>ServiceNow database IP address or resolvable hostname.</td>
+    </tr>
+    <tr>
+      <td>snow_user</td>
+      <td>ServiceNow user account with the necessary permissions.</td>
+    </tr>
+    <tr>
+      <td>snow_password</td>
+      <td>Associated user account password.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The table name cannot be changed unless there is a specific requirement
+to manage records elsewhere. Entries in this table appear in the
+menu:Configuration[Base Items &gt; Servers] menu in the ServiceNow web
+user interface.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+      <th> </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>table_name</td>
+      <td>ServiceNow cmdb_ci_server database table.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="managing-record-attributes">
+<a class="anchor" href="#managing-record-attributes" aria-hidden="true"><span class="octicon octicon-link"></span></a>Managing Record Attributes</h2>
+
+<p>You can specify any attribute via the <strong>URI</strong> or <strong>CMDB</strong> class
+instance. If neither exists, the value is determined from the
+ManageIQ <strong>VM</strong> or <strong>miq_provision</strong> objects.</p>
+
+<p>The attributes can be reduced or extended as required by amending the
+Ruby methods.</p>
+
+<div class="note">
+
+Some attributes are not free-text (variable) fields, that is, they must
+be specific values. For example, the `vendor` value must already exist
+in the ServiceNow Vendor table beforehand.
+
+</div>
+
+<h3 id="create-and-update-_patch-record">
+<a class="anchor" href="#create-and-update-_patch-record" aria-hidden="true"><span class="octicon octicon-link"></span></a>Create and Update (_patch) Record</h3>
+
+<p>You can use the following attributes when creating and/or updating a
+record.</p>
+
+<h4 id="attribute">
+<a class="anchor" href="#attribute" aria-hidden="true"><span class="octicon octicon-link"></span></a>Attribute</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+      <th> </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Attribute</td>
+      <td>Value</td>
+    </tr>
+    <tr>
+      <td>virtual</td>
+      <td>Boolean true or false, set to true.</td>
+    </tr>
+    <tr>
+      <td>name VMs</td>
+      <td>Virtual infrastructure name.</td>
+    </tr>
+    <tr>
+      <td>short_description</td>
+      <td>ManageIQ virtual machine GUID.</td>
+    </tr>
+    <tr>
+      <td>host_name</td>
+      <td>The virtual machine’s operating system hostname.</td>
+    </tr>
+    <tr>
+      <td>cpu_count</td>
+      <td>The virtual machine’s CPU count.</td>
+    </tr>
+    <tr>
+      <td>ram</td>
+      <td>The virtual machine’s memory.</td>
+    </tr>
+    <tr>
+      <td>vendor</td>
+      <td>The virtual machine’s hardware vendor (provider).</td>
+    </tr>
+    <tr>
+      <td>sys_id [1]</td>
+      <td>ServiceNow record unique system ID.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="get-and-delete-record">
+<a class="anchor" href="#get-and-delete-record" aria-hidden="true"><span class="octicon octicon-link"></span></a>Get and Delete Record</h3>
+
+<p>You can use the following attribute for getting or deleting a record.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+      <th> </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Attribute</td>
+      <td>Value</td>
+    </tr>
+    <tr>
+      <td>sys_id</td>
+      <td>ServiceNow record unique system ID.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="get-all-records">
+<a class="anchor" href="#get-all-records" aria-hidden="true"><span class="octicon octicon-link"></span></a>Get All Records</h3>
+
+<p>There are no attributes required to get all records. This method gets
+all records in the specified <strong>ServiceNow table</strong> and writes their
+attributes to <code class="language-plaintext highlighter-rouge">automation.log</code>.</p>
+
+<ol>
+  <li>sys_id attribute is not required during <code class="language-plaintext highlighter-rouge">create</code>. Its value is
+returned from the <code class="language-plaintext highlighter-rouge">create</code> request and the ManageIQ object
+custom attribute <strong>servicenow_sys_id</strong> is created and updated.</li>
+</ol>
+
+<h2 id="use-cases">
+<a class="anchor" href="#use-cases" aria-hidden="true"><span class="octicon octicon-link"></span></a>Use Cases</h2>
+
+<p>The following examples show how ServiceNow can be integrated with
+automation workflows.</p>
+
+<h3 id="provisioning-a-virtual-machine-from-a-template">
+<a class="anchor" href="#provisioning-a-virtual-machine-from-a-template" aria-hidden="true"><span class="octicon octicon-link"></span></a>Provisioning a Virtual Machine from a Template</h3>
+
+<p>The Cloud and Infrastructure <strong>Provision VM from Template</strong> State
+Machines contain <strong>RegisterCMDB</strong> and <strong>ActivateCMDB</strong> states.</p>
+
+<p>To create a new ServiceNow record during virtual machine provisioning,
+amend the <strong>ActiveCMDB</strong> state to call the <code class="language-plaintext highlighter-rouge">create</code> method, for example:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>/Integration/ServiceNow/CMDB/create
+</code></pre></div></div>
+
+<p><img src="../images/6667.png" alt="StateActiveCMDBActiveCMDBstate"></p>
+
+<h3 id="virtual-machine-retirement">
+<a class="anchor" href="#virtual-machine-retirement" aria-hidden="true"><span class="octicon octicon-link"></span></a>Virtual Machine Retirement</h3>
+
+<p>The Cloud and Infrastructure default <strong>Retirement</strong> State Machines
+contain the <strong>DeactivateCMDB</strong> state.</p>
+
+<p>To update a virtual machine’s ServiceNow record during virtual machine
+retirement, amend the <strong>DeactivateCMDB</strong> state to call the
+<code class="language-plaintext highlighter-rouge">update_patch</code> method, for example:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Integration/ServiceNow/CMDB/update_patch?description=VM%20${/#vm.guid}%20retired%20from%20{productname_short}
+</code></pre></div></div>
+
+<p><img src="../images/6668.png" alt="StateActiveCMDBDeactiveCMDBstate"></p>
+
+<h3 id="virtual-machine-reconfiguration-vmware-only">
+<a class="anchor" href="#virtual-machine-reconfiguration-vmware-only" aria-hidden="true"><span class="octicon octicon-link"></span></a>Virtual Machine Reconfiguration (VMware Only)</h3>
+
+<p>Create a new <strong>System Event</strong> instance to update the ServiceNow record
+after a virtual machine reconfiguration request has been approved and
+completed.</p>
+
+<p>Create a new <strong>/System/Event/ReconfigVM_Task_Complete</strong> instance with
+a relationship value:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>/Integration/ServiceNow/CMDB/update_patch
+</code></pre></div></div>
+
+<p><img src="../images/6670.png" alt="ReconfigVMTaskComplete"></p>
+
+

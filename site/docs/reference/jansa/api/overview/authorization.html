@@ -1,0 +1,81 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h3"><a href="#rest-api-authorization">REST API Authorization</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#specifying-authorization-group">Specifying Authorization Group</a></li>
+<li class="toc-entry toc-h4"><a href="#specifying-an-invalid-authorization-group">Specifying an Invalid Authorization Group</a></li>
+</ul>
+</li>
+</ul><h3 id="rest-api-authorization">
+<a class="anchor" href="#rest-api-authorization" aria-hidden="true"><span class="octicon octicon-link"></span></a>REST API Authorization</h3>
+
+<p>When authenticating to the appliance, the current group of the
+authenticated user will be used for determining the authorization of
+what the user can see and do using the REST API. While this is
+acceptable when users only belong to a single group, this falls short
+when users are authenticating using their External Authentication
+credentials (IPA, LDAP or AD) where they may belong to multiple groups.</p>
+
+<h4 id="specifying-authorization-group">
+<a class="anchor" href="#specifying-authorization-group" aria-hidden="true"><span class="octicon octicon-link"></span></a>Specifying Authorization Group</h4>
+
+<p>This section describes how to specify an authorization group for the
+user. The mechanism described here is honored for both methods of
+authentication:</p>
+
+<ul>
+  <li>
+    <p>Basic Authentication</p>
+  </li>
+  <li>
+    <p>Token based Authentication</p>
+  </li>
+</ul>
+
+<p>The user’s group is to be specified in the new HTTP Header:</p>
+
+<pre><code class="language-data">X-MIQ-Group
+</code></pre>
+
+<p>and is to contain the user’s group name.</p>
+
+<p>Example request using Basic Authentication:</p>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span>curl <span class="nt">--user</span> username:password
+        <span class="nt">-i</span> <span class="nt">-X</span> GET <span class="nt">-H</span> <span class="s2">"Accept: application/json"</span>
+        <span class="nt">-H</span> <span class="s2">"X-MIQ-Group: auditors"</span>
+        http://localhost:3000/api/vms
+</code></pre></div></div>
+
+<p>Example request using Token based Authentication:</p>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span>curl <span class="nt">-i</span> <span class="nt">-X</span> GET <span class="nt">-H</span> <span class="s2">"Accept: application/json"</span>
+       <span class="nt">-H</span> <span class="s2">"X-Auth-Token: 93d98fd44cc5a401ff385ba87b21fd13"</span>
+       <span class="nt">-H</span> <span class="s2">"X-MIQ-Group: auditors"</span>
+       http://localhost:3000/api/vms
+</code></pre></div></div>
+
+<p>The validated users’s group will be in effect for the duration of the
+REST API request. Multiple requests can be made as a particular user but
+with different authorization groups concurrently.</p>
+
+<h4 id="specifying-an-invalid-authorization-group">
+<a class="anchor" href="#specifying-an-invalid-authorization-group" aria-hidden="true"><span class="octicon octicon-link"></span></a>Specifying an Invalid Authorization Group</h4>
+
+<p>In case an invalid authorization group is specified, a 401 Unauthorized
+is returned:</p>
+
+<pre><code class="language-data">HTTP/1.1 401 Unauthorized
+X-Frame-Options: SAMEORIGIN
+...
+
+{
+  "error" : {
+    "kind" : "unauthorized",
+    "message" : "Invalid Authorization Group &lt;invalid_group_name&gt; specified",
+    "klass" : "ApiController::AuthenticationError"
+  }
+}
+</code></pre>
+

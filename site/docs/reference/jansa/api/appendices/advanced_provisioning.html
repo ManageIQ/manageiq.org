@@ -1,0 +1,317 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#advanced-provisioning-attributes">Advanced Provisioning Attributes</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#defining-new-vlans-adapters">Defining new vLans adapters</a></li>
+<li class="toc-entry toc-h3"><a href="#defining-new-scsi-controller">Defining new SCSI Controller</a></li>
+<li class="toc-entry toc-h3"><a href="#defining-new-disks">Defining new Disks</a></li>
+<li class="toc-entry toc-h3"><a href="#cloning-type">Cloning Type</a></li>
+<li class="toc-entry toc-h3"><a href="#limit-template-selection">Limit Template Selection</a></li>
+</ul>
+</li>
+</ul><h2 id="advanced-provisioning-attributes">
+<a class="anchor" href="#advanced-provisioning-attributes" aria-hidden="true"><span class="octicon octicon-link"></span></a>Advanced Provisioning Attributes</h2>
+
+<p>This appendix lists parameters that apply to REST API initiated
+provisioning via /api/provision_requests.</p>
+
+<ul>
+  <li>
+    <p><a href="#defining-new-vlans-adapters">Defining new vLans adapters</a></p>
+  </li>
+  <li>
+    <p><a href="#defining-new-scsi-controller">Defining new SCSI Controller</a></p>
+  </li>
+  <li>
+    <p><a href="#defining-new-disks">Defining new Disks</a></p>
+  </li>
+  <li>
+    <p><a href="#cloning-type">Cloning Type</a></p>
+  </li>
+  <li>
+    <p><a href="#limit-template-selection">Limit Template Selection</a></p>
+  </li>
+</ul>
+
+<h3 id="defining-new-vlans-adapters">
+<a class="anchor" href="#defining-new-vlans-adapters" aria-hidden="true"><span class="octicon octicon-link"></span></a>Defining new vLans adapters</h3>
+
+<p>These attributes allow adding new vLan adapters during the provisioning
+request.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Required</th>
+      <th>Values</th>
+      <th>Default</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>network##</td>
+      <td>string</td>
+      <td>Required</td>
+      <td>Network Name</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>network##.mac_address</td>
+      <td>string</td>
+      <td>Optional</td>
+      <td>MAC Address</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>network##.deviceType</td>
+      <td>string</td>
+      <td>Optional</td>
+      <td>VirtualE1000, VirtualPCNet32, VirtualVmxnet</td>
+      <td>VirtualPCNet32</td>
+    </tr>
+    <tr>
+      <td>network##.connectable.allowGuestControl</td>
+      <td>boolean</td>
+      <td>Optional</td>
+      <td> </td>
+      <td>true</td>
+    </tr>
+    <tr>
+      <td>network##.connectable.startConnected</td>
+      <td>boolean</td>
+      <td>Optional</td>
+      <td> </td>
+      <td>true</td>
+    </tr>
+    <tr>
+      <td>network##.connectable.connected</td>
+      <td>boolean</td>
+      <td>Optional</td>
+      <td> </td>
+      <td>true</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Example:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nl">"network0"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"VM Network"</span><span class="err">,</span><span class="w">
+</span><span class="nl">"network0.mac_address"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"00:50:56:57:58:59"</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="defining-new-scsi-controller">
+<a class="anchor" href="#defining-new-scsi-controller" aria-hidden="true"><span class="octicon octicon-link"></span></a>Defining new SCSI Controller</h3>
+
+<p>The SCSI Controller attributes are optional. If a controller is
+required, it will be added with the defined defaults. These settings are
+only required if you need to override a default value.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Required</th>
+      <th>Values</th>
+      <th>Default</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ctrlscsi##</td>
+      <td>string</td>
+      <td>Required</td>
+      <td>VirtualBusLogicController, VirtualLsiLogicController</td>
+      <td>VirtualLsiLogicController</td>
+    </tr>
+    <tr>
+      <td>ctrlscsi##.sharedBus</td>
+      <td>string</td>
+      <td>Optional</td>
+      <td>noSharing, physicalSharing, virtualSharing</td>
+      <td>noSharing</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="note">
+
+The \#\# value defines the controller bus number
+
+</div>
+
+<p>Example:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nl">"ctrlscsi00"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"VirtualBusLogicController"</span><span class="w">
+</span><span class="nl">"ctrlscsi00.sharedBus"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"virtualSharing"</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="defining-new-disks">
+<a class="anchor" href="#defining-new-disks" aria-hidden="true"><span class="octicon octicon-link"></span></a>Defining new Disks</h3>
+
+<p>The Disk attributes allow adding disks as part of the provisioning
+request.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Required</th>
+      <th>Values</th>
+      <th>Default</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>diskscsi##</td>
+      <td>string</td>
+      <td>Required</td>
+      <td>“controller_#:controller_position_#:size_in_mb”</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>diskscsi##.datastore</td>
+      <td>string</td>
+      <td>Optional</td>
+      <td>Datastore Name</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>diskscsi##.filename</td>
+      <td>string</td>
+      <td>Optional</td>
+      <td>Filename</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>diskscsi##.connectable.allowGuestControl</td>
+      <td>boolean</td>
+      <td>Optional</td>
+      <td> </td>
+      <td>false</td>
+    </tr>
+    <tr>
+      <td>diskscsi##.connectable.startConnected</td>
+      <td>boolean</td>
+      <td>Optional</td>
+      <td> </td>
+      <td>true</td>
+    </tr>
+    <tr>
+      <td>diskscsi##.connectable.connected</td>
+      <td>boolean</td>
+      <td>Optional</td>
+      <td> </td>
+      <td>true</td>
+    </tr>
+    <tr>
+      <td>diskscsi##.backing.diskmode</td>
+      <td>string</td>
+      <td>Optional</td>
+      <td>persistent, independent_persistent, independent_nonpersistent, nonpersistent</td>
+      <td>persistent</td>
+    </tr>
+    <tr>
+      <td>diskscsi##.backing.split</td>
+      <td>boolean</td>
+      <td>Optional</td>
+      <td> </td>
+      <td>false</td>
+    </tr>
+    <tr>
+      <td>diskscsi##.backing.thinProvisioned</td>
+      <td>boolean</td>
+      <td>Optional</td>
+      <td> </td>
+      <td>false</td>
+    </tr>
+    <tr>
+      <td>diskscsi##.backing.writeThrough</td>
+      <td>boolean</td>
+      <td>Optional</td>
+      <td> </td>
+      <td>false</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Example:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nl">"diskscsi0"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"0:0:10"</span><span class="w">
+</span><span class="nl">"diskscsi1"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"0:0:8"</span><span class="w">
+</span><span class="nl">"diskscsi1.datastore"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"storage1"</span><span class="w">
+</span><span class="nl">"diskscsi1.backing.diskmode"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"independent_persistent"</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="cloning-type">
+<a class="anchor" href="#cloning-type" aria-hidden="true"><span class="octicon octicon-link"></span></a>Cloning Type</h3>
+
+<p>This attribute sets the type of cloning request, either clone to vm or
+clone to template. It is an attribute to set with the <em>template_fields</em>
+hash.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Required</th>
+      <th>Values</th>
+      <th>Default</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>request_type</td>
+      <td>string</td>
+      <td>Optional</td>
+      <td>clone_to_vm, clone_to_template</td>
+      <td>clone_to_vm</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Example:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nl">"template_fields"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+  </span><span class="nl">"guid"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"afe6e8a0-89fd-11e3-b6ac-b8e85646e742"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"request_type"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"clone_to_template"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="limit-template-selection">
+<a class="anchor" href="#limit-template-selection" aria-hidden="true"><span class="octicon octicon-link"></span></a>Limit Template Selection</h3>
+
+<p>This attribute value limits the template selection to the Datacenters
+contained in the specified cluster. It is an attribute to be specified
+with the <em>additional_values</em> hash.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Required</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>cluster</td>
+      <td>string</td>
+      <td>Optional</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Example:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nl">"additional_values"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+  </span><span class="nl">"request_id"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"87458"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"cluster"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"sales_prod"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
