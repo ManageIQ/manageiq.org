@@ -1,0 +1,85 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#event-streams">Event Streams</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#filtering-by-event-type">Filtering by event type</a></li>
+<li class="toc-entry toc-h3"><a href="#filtering-by-timestamp">Filtering by timestamp</a></li>
+<li class="toc-entry toc-h3"><a href="#filtering-by-target-type">Filtering by target type</a></li>
+<li class="toc-entry toc-h3"><a href="#filtering-by-target-type-and-id">Filtering by target type and id</a></li>
+</ul>
+</li>
+</ul><h2 id="event-streams">
+<a class="anchor" href="#event-streams" aria-hidden="true"><span class="octicon octicon-link"></span></a>Event Streams</h2>
+
+<p>Querying of Event Streams is made available via the following
+collection:</p>
+
+<pre><code class="language-data">/api/event_streams
+</code></pre>
+
+<p>Event Streams can be queried as follows:</p>
+
+<pre><code class="language-data">GET /api/event_streams
+</code></pre>
+
+<p>An individual Event Stream can also be fetched as follows:</p>
+
+<pre><code class="language-data">GET /api/event_streams/:id
+</code></pre>
+
+<p>Relevant filter[] parameters when Event Streams are queried:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th>Examples</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>event_type</td>
+      <td>event_type=vm_start, event_type=vm_stop</td>
+    </tr>
+    <tr>
+      <td>timestamp</td>
+      <td>timestamp&gt;2017-01-03, timestamp&lt;2017-12-31</td>
+    </tr>
+    <tr>
+      <td>target_type</td>
+      <td>target_type=VmOrTemplate</td>
+    </tr>
+    <tr>
+      <td>target_id</td>
+      <td>target_id=11</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="filtering-by-event-type">
+<a class="anchor" href="#filtering-by-event-type" aria-hidden="true"><span class="octicon octicon-link"></span></a>Filtering by event type</h3>
+
+<pre><code class="language-data">GET /api/event_streams?filter[]=event_type=vm_start
+</code></pre>
+
+<h3 id="filtering-by-timestamp">
+<a class="anchor" href="#filtering-by-timestamp" aria-hidden="true"><span class="octicon octicon-link"></span></a>Filtering by timestamp</h3>
+
+<pre><code class="language-data">GET /api/event_streams?filter[]=timestamp&gt;2017-01-03
+                      &amp;filter[]=timestamp&lt;2017-01-10
+</code></pre>
+
+<h3 id="filtering-by-target-type">
+<a class="anchor" href="#filtering-by-target-type" aria-hidden="true"><span class="octicon octicon-link"></span></a>Filtering by target type</h3>
+
+<pre><code class="language-data">GET /api/event_streams?filter[]=target_type=VmOrTemplate
+</code></pre>
+
+<h3 id="filtering-by-target-type-and-id">
+<a class="anchor" href="#filtering-by-target-type-and-id" aria-hidden="true"><span class="octicon octicon-link"></span></a>Filtering by target type and id</h3>
+
+<pre><code class="language-data">GET /api/event_streams?filter[]=target_type=VmOrTemplate
+                      &amp;filter[]=target_id=21
+</code></pre>
+

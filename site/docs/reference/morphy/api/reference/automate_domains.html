@@ -1,0 +1,122 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#automate-domains">Automate Domains</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#querying-domains">Querying Domains</a></li>
+<li class="toc-entry toc-h3"><a href="#accessing-domains">Accessing Domains</a></li>
+<li class="toc-entry toc-h3"><a href="#refresh-from-source">Refresh From Source</a></li>
+</ul>
+</li>
+</ul><h2 id="automate-domains">
+<a class="anchor" href="#automate-domains" aria-hidden="true"><span class="octicon octicon-link"></span></a>Automate Domains</h2>
+
+<p>Querying the Automate Domains and triggering actions on domains is
+provided via the following entrypoint:</p>
+
+<pre><code class="language-data">/api/automate_domains
+</code></pre>
+
+<ul>
+  <li>
+    <p><a href="#query-domains">Querying Domains</a></p>
+  </li>
+  <li>
+    <p><a href="#accessing-domains">Accessing Domains</a></p>
+  </li>
+  <li>
+    <p><a href="#refresh-from-source">Refresh From Source</a></p>
+  </li>
+</ul>
+
+<h3 id="querying-domains">
+<a class="anchor" href="#querying-domains" aria-hidden="true"><span class="octicon octicon-link"></span></a>Querying Domains</h3>
+
+<p>Querying the Automate Domains can be done via GET on the
+/api/automate_domains entrypoint and can be queried like any other
+collection:</p>
+
+<pre><code class="language-data">GET /api/automate_domains
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"automate_domains"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"subcount"</span><span class="p">:</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/automate_domains/2352"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/automate_domains/2347"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="err">...</span><span class="w">
+  </span><span class="p">],</span><span class="w">
+  </span><span class="nl">"actions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"query"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"post"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/automate_domains"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"refresh_from_source"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"post"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/automate_domains"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="accessing-domains">
+<a class="anchor" href="#accessing-domains" aria-hidden="true"><span class="octicon octicon-link"></span></a>Accessing Domains</h3>
+
+<p>Accessing individual domains can be done via their numeric id or their
+name (<em>case sensitive</em>) as follows:</p>
+
+<pre><code class="language-data">GET /api/automate_domains/2352
+</code></pre>
+
+<pre><code class="language-data">GET /api/automate_domains/ManageIQ
+</code></pre>
+
+<h3 id="refresh-from-source">
+<a class="anchor" href="#refresh-from-source" aria-hidden="true"><span class="octicon octicon-link"></span></a>Refresh From Source</h3>
+
+<p>When Automate domains are imported from external sources, i.e. Git, the
+<em>refresh_from_source</em> will re-fetch the Automate domain from external
+source and refresh the automate domain. This will refetch the Domain
+from the same reference, i.e. branch or tag and name.</p>
+
+<pre><code class="language-data">POST /api/automate_domains/SampleDomain
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"refresh_from_source"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>All refresh_from_source actions are done asynchronously and the
+related Task id and href are returned as follows:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"success"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Refreshing Automate Domain id:2347 name:'SampleDomain' from git repository"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"task_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"61"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"task_href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/tasks/61"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/automate_domains/SampleDomain"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>If the Domain needs to be refreshed from a different branch or tag and
+name, the following can be passed in with the <em>refresh_from_source</em>
+action:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"refresh_from_source"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"ref_type"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"branch"</span><span class="w"> </span><span class="err">|</span><span class="w"> </span><span class="s2">"tag"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"ref"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"other_branch_or_tag_name"</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+

@@ -1,0 +1,252 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h3"><a href="#trigger-a-single-provision-request">Trigger a single Provision Request</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#request">Request:</a></li>
+<li class="toc-entry toc-h4"><a href="#response">Response:</a></li>
+</ul>
+</li>
+</ul><h3 id="trigger-a-single-provision-request">
+<a class="anchor" href="#trigger-a-single-provision-request" aria-hidden="true"><span class="octicon octicon-link"></span></a>Trigger a single Provision Request</h3>
+
+<p><em>In the provision requests</em>:</p>
+
+<ul>
+  <li>
+    <p>version defaults to “1.1” if not specified.</p>
+  </li>
+  <li>
+    <p>user_name defaults to the REST API authenticated user if not
+specified.</p>
+  </li>
+</ul>
+
+<h4 id="request">
+<a class="anchor" href="#request" aria-hidden="true"><span class="octicon octicon-link"></span></a>Request:</h4>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/provision_requests
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"version"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"1.1"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"template_fields"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"guid"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"afe6e8a0-89fd-11e3-b6ac-b8e85646e742"</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"vm_fields"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"number_of_cpus"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"vm_name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"aab_rest_vm1"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"vm_memory"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"1024"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"vlan"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"rhevm"</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"requester"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"user_name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"jdoe"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"owner_first_name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"John"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"owner_last_name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Doe"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"owner_email"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"jdoe@sample.com"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"auto_approve"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"tags"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"network_location"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Internal"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"cc"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"001"</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"additional_values"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"request_id"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"1001"</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"ems_custom_attributes"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"miq_custom_attributes"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Optionally, the action based request format is also supported:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/provision_requests
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"create"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"version"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"1.1"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"template_fields"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"guid"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"afe6e8a0-89fd-11e3-b6ac-b8e85646e742"</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="nl">"vm_fields"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"number_of_cpus"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"vm_name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"aab_rest_vm1"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"vm_memory"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"1024"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"vlan"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"rhevm"</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="nl">"requester"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"user_name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"jdoe"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"owner_first_name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"John"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"owner_last_name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Doe"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"owner_email"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"jdoe@sample.com"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"auto_approve"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="nl">"tags"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"network_location"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Internal"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"cc"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"001"</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="nl">"additional_values"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"request_id"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"1001"</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="nl">"ems_custom_attributes"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">},</span><span class="w">
+      </span><span class="nl">"miq_custom_attributes"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="response">
+<a class="anchor" href="#response" aria-hidden="true"><span class="octicon octicon-link"></span></a>Response:</h4>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"results"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/provision_requests/18"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"18"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Provision from [bd-clone-template] to [aab_rest_vm1]"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"approval_state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pending_approval"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MiqProvisionRequest"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"created_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2015-05-08T17:42:55Z"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"updated_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2015-05-08T17:42:55Z"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"requester_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"requester_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Administrator"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"request_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"template"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"request_state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pending"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"VM Provisioning - Request Created"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Ok"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"options"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"use_pre_dialog"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"request_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"template"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"miq_request_dialog_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"miq_provision_redhat_dialogs_template"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"owner_first_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"John"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"owner_last_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Doe"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"owner_email"</span><span class="p">:</span><span class="w"> </span><span class="s2">"jdoe@sample.com"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"vm_tags"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+          </span><span class="mi">62</span><span class="p">,</span><span class="w">
+          </span><span class="mi">58</span><span class="w">
+        </span><span class="p">],</span><span class="w">
+        </span><span class="nl">"addr_mode"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+          </span><span class="s2">"static"</span><span class="p">,</span><span class="w">
+          </span><span class="s2">"Static"</span><span class="w">
+        </span><span class="p">],</span><span class="w">
+        </span><span class="nl">"placement_cluster_name"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+          </span><span class="kc">null</span><span class="p">,</span><span class="w">
+          </span><span class="kc">null</span><span class="w">
+        </span><span class="p">],</span><span class="w">
+        </span><span class="nl">"cluster_filter"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+          </span><span class="kc">null</span><span class="p">,</span><span class="w">
+          </span><span class="kc">null</span><span class="w">
+        </span><span class="p">],</span><span class="w">
+        </span><span class="nl">"placement_auto"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+          </span><span class="kc">true</span><span class="p">,</span><span class="w">
+          </span><span class="mi">1</span><span class="w">
+        </span><span class="p">],</span><span class="w">
+        </span><span class="nl">"placement_dc_name"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+          </span><span class="kc">null</span><span class="p">,</span><span class="w">
+          </span><span class="kc">null</span><span class="w">
+        </span><span class="p">],</span><span class="w">
+        </span><span class="nl">"number_of_vms"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+          </span><span class="mi">1</span><span class="p">,</span><span class="w">
+          </span><span class="s2">"1"</span><span class="w">
+        </span><span class="p">],</span><span class="w">
+        </span><span class="nl">"src_vm_id"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+          </span><span class="mi">1947</span><span class="p">,</span><span class="w">
+          </span><span class="s2">"bd-clone-template"</span><span class="w">
+        </span><span class="p">],</span><span class="w">
+        </span><span class="nl">"provision_type"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+          </span><span class="s2">"native_clone"</span><span class="p">,</span><span class="w">
+          </span><span class="s2">"Native Clone"</span><span class="w">
+        </span><span class="p">],</span><span class="w">
+        </span><span class="nl">"linked_clone"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+          </span><span class="kc">null</span><span class="p">,</span><span class="w">
+          </span><span class="kc">null</span><span class="w">
+        </span><span class="p">],</span><span class="w">
+        </span><span class="nl">"vm_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"aab_rest_vm1"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"pxe_server_id"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+          </span><span class="kc">null</span><span class="p">,</span><span class="w">
+          </span><span class="kc">null</span><span class="w">
+        </span><span class="p">],</span><span class="w">
+        </span><span class="nl">"schedule_type"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+          </span><span class="s2">"immediately"</span><span class="p">,</span><span class="w">
+          </span><span class="s2">"Immediately on Approval"</span><span class="w">
+        </span><span class="p">],</span><span class="w">
+        </span><span class="nl">"vm_auto_start"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+          </span><span class="kc">true</span><span class="p">,</span><span class="w">
+          </span><span class="mi">1</span><span class="w">
+        </span><span class="p">],</span><span class="w">
+        </span><span class="nl">"schedule_time"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2015-05-09T13:42:54-04:00"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"retirement"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+          </span><span class="mi">0</span><span class="p">,</span><span class="w">
+          </span><span class="s2">"Indefinite"</span><span class="w">
+        </span><span class="p">],</span><span class="w">
+        </span><span class="nl">"retirement_warn"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+          </span><span class="mi">604800</span><span class="p">,</span><span class="w">
+          </span><span class="s2">"1 Week"</span><span class="w">
+        </span><span class="p">],</span><span class="w">
+        </span><span class="nl">"stateless"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+          </span><span class="kc">false</span><span class="p">,</span><span class="w">
+          </span><span class="mi">0</span><span class="w">
+        </span><span class="p">],</span><span class="w">
+        </span><span class="nl">"vlan"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+          </span><span class="s2">"rhevm"</span><span class="p">,</span><span class="w">
+          </span><span class="s2">"rhevm"</span><span class="w">
+        </span><span class="p">],</span><span class="w">
+        </span><span class="nl">"disk_format"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+          </span><span class="s2">"default"</span><span class="p">,</span><span class="w">
+          </span><span class="s2">"Default"</span><span class="w">
+        </span><span class="p">],</span><span class="w">
+        </span><span class="nl">"number_of_sockets"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+          </span><span class="mi">1</span><span class="p">,</span><span class="w">
+          </span><span class="s2">"1"</span><span class="w">
+        </span><span class="p">],</span><span class="w">
+        </span><span class="nl">"cores_per_socket"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+          </span><span class="mi">1</span><span class="p">,</span><span class="w">
+          </span><span class="s2">"1"</span><span class="w">
+        </span><span class="p">],</span><span class="w">
+        </span><span class="nl">"vm_memory"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+          </span><span class="s2">"1024"</span><span class="p">,</span><span class="w">
+          </span><span class="s2">"1024"</span><span class="w">
+        </span><span class="p">],</span><span class="w">
+        </span><span class="nl">"network_adapters"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+          </span><span class="mi">1</span><span class="p">,</span><span class="w">
+          </span><span class="s2">"1"</span><span class="w">
+        </span><span class="p">],</span><span class="w">
+        </span><span class="nl">"placement_host_name"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+          </span><span class="kc">null</span><span class="p">,</span><span class="w">
+          </span><span class="kc">null</span><span class="w">
+        </span><span class="p">],</span><span class="w">
+        </span><span class="nl">"placement_ds_name"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+          </span><span class="kc">null</span><span class="p">,</span><span class="w">
+          </span><span class="kc">null</span><span class="w">
+        </span><span class="p">],</span><span class="w">
+        </span><span class="nl">"src_vm_nics"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+
+        </span><span class="p">],</span><span class="w">
+        </span><span class="nl">"src_vm_lans"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+
+        </span><span class="p">],</span><span class="w">
+        </span><span class="nl">"customize_enabled"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+          </span><span class="s2">"enabled"</span><span class="w">
+        </span><span class="p">],</span><span class="w">
+        </span><span class="nl">"src_ems_id"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+          </span><span class="mi">105</span><span class="p">,</span><span class="w">
+          </span><span class="s2">"rhevm230"</span><span class="w">
+        </span><span class="p">],</span><span class="w">
+        </span><span class="nl">"auto_approve"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"ws_values"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"request_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1001"</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="nl">"ws_ems_custom_attributes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="nl">"ws_miq_custom_attributes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="nl">"userid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"jdoe"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"source_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1947</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"source_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"VmOrTemplate"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
