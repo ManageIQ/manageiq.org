@@ -1,0 +1,118 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h1"><a href="#ibm-powervc-providers">IBM PowerVC Providers</a>
+<ul>
+<li class="toc-entry toc-h2"><a href="#ibm-powervc">IBM PowerVC</a></li>
+<li class="toc-entry toc-h2"><a href="#adding-ibm-powervc-providers">Adding IBM PowerVC Providers</a></li>
+</ul>
+</li>
+</ul><h1 id="ibm-powervc-providers">
+<a class="anchor" href="#ibm-powervc-providers" aria-hidden="true"><span class="octicon octicon-link"></span></a>IBM PowerVC Providers</h1>
+
+<h2 id="ibm-powervc">
+<a class="anchor" href="#ibm-powervc" aria-hidden="true"><span class="octicon octicon-link"></span></a>IBM PowerVC</h2>
+
+<p><a href="https://www.ibm.com/products/powervc">IBM PowerVC</a> is an advanced
+virtualization and cloud management offering. Built on OpenStack, it provides
+simplified virtualization management and cloud deployments for IBM AIX®, IBM i
+and Linux virtual machines (VMs) running on IBM Power Systems™. The offering is
+designed to build private cloud capabilities on Power Systems servers and
+improve administrator productivity. It can further integrate with cloud
+environments through higher-level cloud orchestrators.</p>
+
+<h2 id="adding-ibm-powervc-providers">
+<a class="anchor" href="#adding-ibm-powervc-providers" aria-hidden="true"><span class="octicon octicon-link"></span></a>Adding IBM PowerVC Providers</h2>
+
+<p>The corresponding ManageIQ plugin supports IBM PowerVC <strong>v1.4.4 or higher</strong>.</p>
+
+<p>Complete the following procedure to add an IBM PowerVC cloud provider in
+ManageIQ.</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Compute &gt; Clouds &gt; Providers</strong>.</p>
+  </li>
+  <li>
+    <p>Click <strong>Configuration</strong>, then click
+<img src="../../images/1862.png" alt="1862"> (<strong>Add a New Cloud Provider</strong>).</p>
+  </li>
+  <li>
+    <p>From the <strong>Type</strong> list, select <strong>IBM PowerVC</strong>.</p>
+  </li>
+  <li>
+    <p>Enter a <strong>Name</strong> for the provider.</p>
+  </li>
+  <li>
+    <p>Select the appropriate <strong>Zone</strong>.</p>
+  </li>
+  <li>
+    <p>Enter the PowerVC region in <strong>Provider Region</strong>.</p>
+  </li>
+  <li>
+    <p>Select the appropriate <strong>Domain ID</strong>.</p>
+  </li>
+  <li>
+    <p>(Optional) Enable tenant mapping by toggling the <strong>Tenant Mapping Enabled</strong>
+option to <strong>On</strong>. This synchronizes resources and users between the IBM
+PowerVC provider and ManageIQ. By default,
+tenant mapping is disabled.</p>
+  </li>
+  <li>
+    <p>Under <strong>Endpoints</strong>, in the <strong>Default</strong> tab:</p>
+
+    <ol>
+      <li>
+        <p>Select a <strong>Security Protocol</strong> method to specify how to authenticate the provider:</p>
+
+        <ul>
+          <li>
+            <p><strong>SSL without validation</strong>: Authenticate the provider insecurely
+using SSL.</p>
+          </li>
+          <li>
+            <p><strong>SSL</strong>: Authenticate the provider securely using a trusted
+Certificate Authority. Select this option if the provider has a
+valid SSL certificate and it is signed by a trusted Certificate
+Authority. No further configuration is required for this option.
+This is the recommended authentication method.</p>
+          </li>
+          <li>
+            <p><strong>Non-SSL</strong>: Connect to the provider insecurely using only
+HTTP protocol, without SSL.</p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p>In <strong>PowerVC API Endpoint (Hostname or IPv4/IPv6 address)</strong>, enter the
+public IP or fully qualified domain name of the PowerVC API endpoint.</p>
+      </li>
+      <li>
+        <p>In <strong>API Port</strong>, set the public port used by the PowerVC API. By
+default, PowerVC is configured to use port 5000.</p>
+      </li>
+      <li>
+        <p>In the <strong>API Username</strong> field, enter the name of a user in the PowerVC
+environment.</p>
+
+        <div class="important">
+
+The user must have the **admin** role for the relevant domain.
+
+</div>
+      </li>
+      <li>
+        <p>In the <strong>API Password</strong> field, enter the password for the user.</p>
+      </li>
+      <li>
+        <p>Click <strong>Validate</strong> to confirm ManageIQ can
+connect to the PowerVC provider.</p>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <p>Click <strong>Add</strong>.</p>
+  </li>
+</ol>
+
+

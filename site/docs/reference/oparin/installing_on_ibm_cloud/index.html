@@ -1,0 +1,260 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h1"><a href="#installing-on-ibm-cloud">Installing on IBM Cloud</a>
+<ul>
+<li class="toc-entry toc-h2"><a href="#installing-manageiq">Installing ManageIQ</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#obtaining-the-manageiq-virtual-appliance">Obtaining the ManageIQ Virtual Appliance</a></li>
+<li class="toc-entry toc-h3"><a href="#uploading-and-provisioning-the-manageiq-virtual-appliance-in-ibm-cloud">Uploading and Provisioning the ManageIQ Virtual Appliance in IBM Cloud</a></li>
+<li class="toc-entry toc-h3"><a href="#config-image">Step A. Setting up the Custom image for ManageIQ in IBM Cloud</a></li>
+<li class="toc-entry toc-h3"><a href="#step-b-setting-up-the-manageiq-appliance">Step B. Setting up the ManageIQ appliance</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul><h1 id="installing-on-ibm-cloud">
+<a class="anchor" href="#installing-on-ibm-cloud" aria-hidden="true"><span class="octicon octicon-link"></span></a>Installing on IBM Cloud</h1>
+
+<h2 id="installing-manageiq">
+<a class="anchor" href="#installing-manageiq" aria-hidden="true"><span class="octicon octicon-link"></span></a>Installing ManageIQ</h2>
+
+<p>Installing ManageIQ consists of the following steps:</p>
+
+<ol>
+  <li>
+    <p>Downloading the appliance for your environment as a virtual machine image template.</p>
+  </li>
+  <li>
+    <p>Setting up a virtual machine based on the appliance.</p>
+  </li>
+  <li>
+    <p>Configuring the ManageIQ appliance.</p>
+  </li>
+</ol>
+
+<p>After you have completed all the procedures in this guide, you will have a working environment on which additional customizations and configurations can be performed.</p>
+
+<h3 id="obtaining-the-manageiq-virtual-appliance">
+<a class="anchor" href="#obtaining-the-manageiq-virtual-appliance" aria-hidden="true"><span class="octicon octicon-link"></span></a>Obtaining the ManageIQ Virtual Appliance</h3>
+
+<h3 id="uploading-and-provisioning-the-manageiq-virtual-appliance-in-ibm-cloud">
+<a class="anchor" href="#uploading-and-provisioning-the-manageiq-virtual-appliance-in-ibm-cloud" aria-hidden="true"><span class="octicon octicon-link"></span></a>Uploading and Provisioning the ManageIQ Virtual Appliance in IBM Cloud</h3>
+
+<p>To upload the ManageIQ appliance file in IBM Cloud, ensure the following requirements are met:</p>
+
+<ul>
+  <li>
+    <p>Approximately 2 GB of space for each image; 44+ GB of space, 12 GB RAM, and 4 VCPUs for the ManageIQ appliance.</p>
+  </li>
+  <li>
+    <p>You must have an IBM Cloud user account with the following roles: 
+<img src="../images/required_roles.png" alt="Figure showing the required roles for an IBM Cloud user account." caption="Figure 1. Required roles for IBM Cloud user account" caption-side="bottom"></p>
+  </li>
+  <li>
+    <p>Depending on your infrastructure, allow time for the upload.</p>
+  </li>
+</ul>
+
+<h3 id="config-image">
+<a class="anchor" href="#config-image" aria-hidden="true"><span class="octicon octicon-link"></span></a>Step A. Setting up the Custom image for ManageIQ in IBM Cloud</h3>
+
+<p>Create a custom Linux-based image to deploy ManageIQ as a virtual server instance in IBM Cloud.</p>
+
+<ol>
+  <li>
+    <p>If you don’t already have an instance of IBM Cloud Object Storage, see <a href="https://cloud.ibm.com/docs/services/cloud-object-storage?topic=cloud-object-storage-getting-started">Getting started with IBM Cloud Object Storage</a></p>
+
+    <p><img src="../images/cloud_object_storage.png" alt="Figure showing example Cloud Object Storage created." caption="Figure 2. Example Cloud Object Storage created" caption-side="bottom"></p>
+
+    <p>You must also create a bucket in IBM Cloud Object Storage to store your images.
+ <img src="../images/buckets.png" alt="Figure showing example standard type bucket created." caption="Figure 3. Example Standard type bucket created" caption-side="bottom"></p>
+  </li>
+  <li>
+    <p>Rename the ManageIQ installation image file and change the file extension from <code class="language-plaintext highlighter-rouge">.qc2</code> to <code class="language-plaintext highlighter-rouge">.qcow2</code>.
+For example, change from (file name: <code class="language-plaintext highlighter-rouge">manageiq-openstack-kasparov-1.qc2</code>) to (file name: <code class="language-plaintext highlighter-rouge">manageiq-openstack-kasparov-1.qcow2</code>).</p>
+  </li>
+  <li>
+    <p>Upload the ManageIQ installation image (file name: <code class="language-plaintext highlighter-rouge">manageiq-openstack-kasparov-1.qcow2</code>) to your IBM Cloud Object Storage. Select your bucket and click Add Objects to upload the images. For more information, see <a href="https://cloud.ibm.com/docs/services/cloud-object-storage?topic=cloud-object-storage-upload#upload-console">Uploading data by using the console</a>.</p>
+
+    <p><strong>Note:</strong> You can use the Aspera high-speed transfer plug-in to upload images larger than 200 MB.<br>
+<img src="../images/upload_images_to_bucket_2.png" alt="Figure showing example that uses Aspera uploaded file to bucket." caption="Figure 4. Example using Aspera uploaded file to bucket" caption-side="bottom"></p>
+  </li>
+  <li>
+    <p>From IBM Cloud Identity and Access Management (IAM), create an authorization between the Virtual Private Cloud (VPC) Infrastructure (source service) &gt; Image Service for VPC (resource type) and Cloud Object Storage (target service). For more information, see <a href="https://cloud.ibm.com/docs/iam?topic=iam-serviceauth#serviceauth">Create an authorization</a>.</p>
+
+    <p><strong>Important</strong>: The configuration must be set up as this example or permissions can fail. 
+ <img src="../images/service_auth_vpc.png" alt="Figure showing example IAM authorization." caption="Figure 5. Example IAM authorization" caption-side="bottom"></p>
+  </li>
+  <li>
+    <p>Create a generation 2 Virtual Private Cloud (<strong>Must be generation 2</strong>). For more information, see <a href="https://cloud.ibm.com/docs/vpc?topic=vpc-getting-started#create-and-configure-vpc">Create a VPC</a></p>
+
+    <p>a. Create a VPC - The VPC must be in the same resource group and region as your bucket.</p>
+
+    <p>b. Create subnets in one or more zones. You can create subnets in suggested prefix ranges or in your own IP ranges that you bring to IBM Cloud.</p>
+
+    <p>c. Attach a public gateway if you want to allow all resources in a subnet to communicate with the public internet.</p>
+
+    <p><img src="../images/service_auth_vpc.png" alt="Figure showing example VPC." caption="Figure 6. Example VPC" caption-side="bottom"></p>
+  </li>
+  <li>
+    <p>Configure an access control list (ACL) to limit the subnet’s inbound and outbound traffic.</p>
+
+    <p><img src="../images/config_ACL.png" alt="Figure showing example ACL." caption="Figure 7. Example ACL" caption-side="bottom"></p>
+  </li>
+  <li>
+    <p>Import the ManageIQ installation images from the bucket into the VPC.</p>
+
+    <p>a. Browse to <strong>VPC Infrastructure</strong> &gt; <strong>Compute</strong> &gt; <strong>Custom images</strong> and select <strong>import custom image</strong>.</p>
+
+    <p>b. Enter a name.</p>
+
+    <p>c. Select a resource group.</p>
+
+    <p>d. Select the region.</p>
+
+    <p><img src="../images/import_custom_image.png" alt="Figure showing importing of custom image." caption="Figure 8. Example import of custom image" caption-side="bottom"></p>
+
+    <p>e. Select your Cloud Object Storage and bucket based on your authorization that is created in step 3.</p>
+
+    <p>f. Select your qcow2 image (custom image).</p>
+
+    <p>g. Select the Red Hat Enterprise for Operating system.</p>
+
+    <p>h. Click <strong>Import custom image</strong>.</p>
+
+    <p><img src="../images/select_qcow2_image_2.png" alt="Figure showing example of custom image imported." caption="Figure 9. Example of custom image imported" caption-side="bottom"></p>
+
+    <p><img src="../images/results_vpc_images.png" alt="Figure showing example of custom image listing after successful image creation." caption="Figure 10. Example of custom image listing after successful image creation" caption-side="bottom"></p>
+  </li>
+  <li>
+    <p>Create a virtual server from the custom image by clicking the “three dot menu” of that image, then selecting “New virtual server”.
+<img src="../images/select_new_server.png" alt="Figure showing select three dot menu for New virtual server." caption="Figure 11. Select New virtual server from the three dot menu" caption-side="bottom"></p>
+
+    <p>a. Enter your name. Select the Virtual private cloud and Resource group.
+<img src="../images/new_virtual_server.png" alt="Figure showing New virtual server for VPC." caption="Figure 12. Enter your name, select the Virtual private cloud and Resource group" caption-side="bottom"></p>
+
+    <p>b. Select your region.</p>
+
+    <p>c. Select the custom image that you imported.</p>
+
+    <p>d. Use Memory Profile (2 vcpus, 16 gb ram, 4 gps).</p>
+
+    <p>e. Add an ssh key. You can use a public key. For more information, see: <a href="https://cloud.ibm.com/docs/vpc-on-classic-vsi?topic=vpc-on-classic-vsi-ssh-keys#locating-or-generating-your-ssh-key">Locating or generating your SSH key</a>.</p>
+
+    <p><img src="../images/ssh_keys.png" alt="Figure showing add ssh key." caption="Figure 13. Add an ssh key" caption-side="bottom"></p>
+
+    <p>f. Add storage to your virtual service. For example, 100 gigabytes. This volume is needed to configure the ManageIQ appliance.</p>
+
+    <p><strong>Note:</strong> Make sure that the data volume name is unique and not named the same as another volume across your virtual server instances.</p>
+
+    <p><img src="../images/data_volumes.png" alt="Figure showing example Data volumes." caption="Figure 14. Example Data volumes" caption-side="bottom"></p>
+
+    <p>g. Select create virtual server instance.</p>
+  </li>
+  <li>
+    <p>Update the security group that allows inbound and outbound traffic. Open the server instance, go down to the Network interfaces section, and then modify the security group.</p>
+
+    <p><img src="../images/security_inbound_outbound.png" alt="Figure showing example security group that allows inbound and outbound traffic." caption="Figure 15. Example security group that allows inbound and outbound traffic" caption-side="bottom"></p>
+  </li>
+  <li>
+    <p>Assign the floating IP address:</p>
+  </li>
+</ol>
+
+<p><img src="../images/floating_ip_vpc.png" alt="Figure showing example Floating IP address." caption="Figure 16. Example Floating IP address assigned" caption-side="bottom"></p>
+
+<h3 id="step-b-setting-up-the-manageiq-appliance">
+<a class="anchor" href="#step-b-setting-up-the-manageiq-appliance" aria-hidden="true"><span class="octicon octicon-link"></span></a>Step B. Setting up the ManageIQ appliance</h3>
+
+<ol>
+  <li>
+    <p>Use the <code class="language-plaintext highlighter-rouge">ssh</code> command to connect to your virtual server instance (appliance) by using the floating IP address. Log in with a username of <code class="language-plaintext highlighter-rouge">root</code> and the default password <code class="language-plaintext highlighter-rouge">smartvm</code>. The Bash prompt for the root user is displayed.</p>
+
+    <p>Example ssh as root user:</p>
+    <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code>ssh root@&lt;host_ip_address&gt;
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Enter the <code class="language-plaintext highlighter-rouge">appliance_console</code> command. The ManageIQ appliance summary screen is displayed.</p>
+
+    <p><img src="../images/setup_appliance.png" alt="Figure showing example appliance_console." caption="Figure 17. Welcome to the Appliance Console" caption-side="bottom"></p>
+  </li>
+  <li>
+    <p>Press Enter to manually configure settings.</p>
+
+    <p><strong>Note:</strong> Networking is already configured. You can skip this step.</p>
+  </li>
+  <li>
+    <p>Select <em>5) Configure database</em> from the menu.</p>
+
+    <ul>
+      <li>
+        <p>You are prompted to create or fetch an encryption key.
+ If this instance is the first ManageIQ appliance, select <em>1) Create key</em>.</p>
+      </li>
+      <li>
+        <p>If this is not the first ManageIQ appliance, select <em>2) Fetch key</em> from remote system to fetch the key from the first appliance. For worker and multi-region setups, use this option to copy key from another appliance.</p>
+      </li>
+    </ul>
+
+    <p><strong>Note:</strong> All ManageIQ appliances in a multi-region deployment must use the same key.</p>
+  </li>
+  <li>
+    <p>Select <em>1) Create Internal Database</em> for the database location.</p>
+  </li>
+  <li>
+    <p>Choose a disk for the database. The disk can be either a disk you attached previously, or a partition on the current disk.</p>
+
+    <p><strong>Important:</strong> Best practice is using a separate disk for the database.</p>
+
+    <p>If an unpartitioned disk is attached to the virtual machine, the dialog shows the options. For example,</p>
+    <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code> 1) /dev/vdb: 20480
+ 2) Don't partition the disk
+</code></pre></div>    </div>
+    <ul>
+      <li>
+        <p>Enter 1 to choose /dev/vdb for the database location. This option creates a logical volume by using this device and mounts the volume to the appliance in a location appropriate for storing the database. The default location is /var/lib/pgsql, which can be found in the environment variable $APPLIANCE_PG_MOUNT_POINT.</p>
+      </li>
+      <li>
+        <p>Enter 2 to continue without partitioning the disk. A second prompt confirms this choice. Selecting this option results in using the root file system for the data directory (not advised in most cases).</p>
+      </li>
+    </ul>
+  </li>
+  <li>Enter N for “Should this appliance run as a stand-alone database server?”
+    <ul>
+      <li>Select N to configure the appliance with the full administrative user interface.</li>
+    </ul>
+  </li>
+  <li>
+    <p>When prompted, enter a unique number (01-99) to create a new region.</p>
+
+    <p><strong>Important:</strong> Creating a new region deletes any existing data on the chosen database.</p>
+  </li>
+  <li>
+    <p>Create and confirm a password for the database.</p>
+
+    <p>ManageIQ configures the internal database. This takes a few minutes.</p>
+  </li>
+  <li>Once ManageIQ is installed, you can log in and complete administrative tasks.
+    <ul>
+      <li>Log in to Red Hat ManageIQ for the first time by:</li>
+      <li>Select the URL for the login screen. For example,  <code class="language-plaintext highlighter-rouge">https://xx.xx.xx.xx</code> on the virtual server instance, where <code class="language-plaintext highlighter-rouge">xx.xx.xx.xx</code> is the floating IP.</li>
+      <li>
+        <table>
+          <tbody>
+            <tr>
+              <td>Enter the default credentials (Username: admin</td>
+              <td>Password: smartvm) for the initial login.</td>
+            </tr>
+          </tbody>
+        </table>
+      </li>
+      <li>Click Login.</li>
+    </ul>
+  </li>
+</ol>
+
+

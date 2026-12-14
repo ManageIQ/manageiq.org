@@ -1,0 +1,102 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h1"><a href="#ibm-cloud-vpc-providers">IBM Cloud VPC Providers</a>
+<ul>
+<li class="toc-entry toc-h2"><a href="#ibm-cloud-virtual-server-for-vpc">IBM Cloud Virtual Server for VPC</a></li>
+<li class="toc-entry toc-h2"><a href="#adding-ibm-cloud-vpc-providers">Adding IBM Cloud VPC Providers</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h1"><a href="#configuring-metrics-collection-for-the-ibm-cloud-vpc-provider">Configuring Metrics Collection for the IBM Cloud VPC Provider</a></li>
+<li class="toc-entry toc-h1"><a href="#configuring-event-handling-for-the-ibm-cloud-vpc-provider">Configuring Event Handling for the IBM Cloud VPC Provider</a></li>
+</ul><h1 id="ibm-cloud-vpc-providers">
+<a class="anchor" href="#ibm-cloud-vpc-providers" aria-hidden="true"><span class="octicon octicon-link"></span></a>IBM Cloud VPC Providers</h1>
+
+<h2 id="ibm-cloud-virtual-server-for-vpc">
+<a class="anchor" href="#ibm-cloud-virtual-server-for-vpc" aria-hidden="true"><span class="octicon octicon-link"></span></a>IBM Cloud Virtual Server for VPC</h2>
+
+<p><a href="https://www.ibm.com/cloud/vpc">IBM Cloud Virtual Server for VPC</a> (virtual private cloud) consists of virtual server instances within IBM’s VPC infrastructure, a public cloud construct. Virtual server instances for VPC enable the deployment of a secured private space in a publicly accessible environment by way of a single-tenant infrastructure in a multi-tenant public cloud. VPCs are logically isolated networks where cloud compute, storage and networking resources are deployed and used to host business workloads, applications and websites. Like networks in traditional on-premises data centers, VPCs utilize cloud security functions and models that match the functionality of those found in offline data centers.</p>
+
+<h2 id="adding-ibm-cloud-vpc-providers">
+<a class="anchor" href="#adding-ibm-cloud-vpc-providers" aria-hidden="true"><span class="octicon octicon-link"></span></a>Adding IBM Cloud VPC Providers</h2>
+
+<p>Complete the following procedure to add an IBM Cloud VPC provider in ManageIQ.</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Compute &gt; Clouds &gt; Providers</strong>.</p>
+  </li>
+  <li>
+    <p>Click <strong>Configuration</strong>, then click
+ <img src="../../images/1862.png" alt="1862"> <strong>Add a New Cloud Provider</strong>.</p>
+  </li>
+  <li>
+    <p>From the <strong>Type</strong> list, select <strong>IBM Cloud VPC</strong>.</p>
+  </li>
+  <li>Enter a <strong>Name</strong> for the provider.</li>
+  <li>Select the appropriate <strong>Zone</strong>.</li>
+  <li>
+    <p>Select the appropriate <strong>Region</strong>.</p>
+  </li>
+  <li>
+    <p>Under <strong>Endpoint</strong>, enter your <strong>IBM Cloud API Key</strong>.</p>
+
+    <p>For more information on managing IBM Cloud API keys, including how to create one, see <a href="https://cloud.ibm.com/docs/account?topic=account-userapikey">Managing user API keys</a>.</p>
+  </li>
+  <li>
+    <p>Click <strong>Validate</strong> to validate the credentials.</p>
+
+    <p><strong>Note:</strong> The connection uses port 443. Make sure the port 443 is opened on any firewalls.</p>
+  </li>
+  <li>Click <strong>Add</strong>.</li>
+</ol>
+
+<h1 id="configuring-metrics-collection-for-the-ibm-cloud-vpc-provider">
+<a class="anchor" href="#configuring-metrics-collection-for-the-ibm-cloud-vpc-provider" aria-hidden="true"><span class="octicon octicon-link"></span></a>Configuring Metrics Collection for the IBM Cloud VPC Provider</h1>
+
+<ol>
+  <li>
+    <p>On IBM Cloud, navigate to the <code class="language-plaintext highlighter-rouge">Overview</code> page for the instance in which metrics will be collected</p>
+  </li>
+  <li>
+    <p>Navigate to the <code class="language-plaintext highlighter-rouge">Monitoring</code> tab and click on <code class="language-plaintext highlighter-rouge">Add Monitoring</code></p>
+  </li>
+  <li>
+    <p>Create the IBM Cloud Monitoring instance</p>
+  </li>
+</ol>
+
+<p><strong>Note:</strong> An IBM Cloud Monitoring instance with ‘platform metrics’ enabled can be used to collect metrics for all VM instances in the deployed region</p>
+
+<p>In order to enable metrics functionality on ManageIQ, the instance GUID is required when adding the VPC cloud provider. This can be obtained using the IBM Cloud CLI:</p>
+
+<ol>
+  <li>
+    <p>Log in to IBM Cloud CLI i.e. <code class="language-plaintext highlighter-rouge">ibmcloud login -sso</code></p>
+  </li>
+  <li>
+    <p>Use the following command: <code class="language-plaintext highlighter-rouge">ibmcloud resource service-instance &lt;INSTANCE_NAME&gt; --output json | jq -r '.[].guid'</code></p>
+  </li>
+</ol>
+
+<h1 id="configuring-event-handling-for-the-ibm-cloud-vpc-provider">
+<a class="anchor" href="#configuring-event-handling-for-the-ibm-cloud-vpc-provider" aria-hidden="true"><span class="octicon octicon-link"></span></a>Configuring Event Handling for the IBM Cloud VPC Provider</h1>
+
+<ol>
+  <li>
+    <p>On IBM Cloud, create an IBM Cloud Activity Tracker service instance
+<strong>Note:</strong> Export API will be used therefore <code class="language-plaintext highlighter-rouge">Lite</code> plan cannot be used</p>
+  </li>
+  <li>
+    <p>Open the dashboard for the instance and navigate to <code class="language-plaintext highlighter-rouge">Settings -&gt; Organization -&gt; API Keys</code></p>
+  </li>
+  <li>
+    <p>Copy the service key or generate a new one</p>
+  </li>
+  <li>
+    <p>On ManageIQ, when creating an IBM Cloud VPC provider, place the service key in the field under the <code class="language-plaintext highlighter-rouge">Events</code> tab on the provider creation form</p>
+  </li>
+</ol>
+
+<p>For further information, see https://cloud.ibm.com/docs/activity-tracker?topic=activity-tracker-service_keys</p>
+

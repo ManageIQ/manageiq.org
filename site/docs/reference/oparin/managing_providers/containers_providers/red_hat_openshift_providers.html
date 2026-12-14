@@ -1,0 +1,396 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h1"><a href="#red-hat-openshift">Red Hat OpenShift</a>
+<ul>
+<li class="toc-entry toc-h2"><a href="#obtaining-an-openshift-container-platform-management-token">Obtaining an OpenShift Container Platform Management Token</a></li>
+<li class="toc-entry toc-h2"><a href="#adding-an-openshift-container-platform-provider">Adding an OpenShift Container Platform Provider</a></li>
+<li class="toc-entry toc-h2"><a href="#enabling-openshift-cluster-metrics">Enabling OpenShift Cluster Metrics</a></li>
+</ul>
+</li>
+</ul><h1 id="red-hat-openshift">
+<a class="anchor" href="#red-hat-openshift" aria-hidden="true"><span class="octicon octicon-link"></span></a>Red Hat OpenShift</h1>
+
+<h2 id="obtaining-an-openshift-container-platform-management-token">
+<a class="anchor" href="#obtaining-an-openshift-container-platform-management-token" aria-hidden="true"><span class="octicon octicon-link"></span></a>Obtaining an OpenShift Container Platform Management Token</h2>
+
+<p>When deploying OpenShift using <code class="language-plaintext highlighter-rouge">openshift-ansible-3.0.20</code> (or later
+versions), the OpenShift Container Platform <a href="https://docs.openshift.com/container-platform/4.5/authentication/understanding-and-creating-service-accounts.html">service account</a>
+and <a href="https://docs.openshift.com/container-platform/4.5/authentication/understanding-and-creating-service-accounts.html#service-accounts-granting-roles_understanding-service-accounts">roles</a> required by ManageIQ are installed by default.</p>
+
+<p>For newer versions of OpenShift you have to create a service-account with the proper permissions for ManageIQ.</p>
+
+<ol>
+  <li>Create a namespace for the service account
+    <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code>project_name="management-manageiq" # Pick a name for your project
+oc adm new-project $project_name --description="ManageIQ Project"
+</code></pre></div>    </div>
+  </li>
+  <li>Create a service account in that project
+    <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code>service_account_name="management-admin"
+oc create serviceaccount $service_account_name -n $project_name
+</code></pre></div>    </div>
+  </li>
+  <li>Create the cluster role
+    <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code>echo '{"apiVersion": "v1", "kind": "ClusterRole", "metadata": {"name": "management-manageiq-admin"}, "rules": [{"resources": ["pods/proxy"], "verbs": ["*"]}]}' | oc create -f -
+</code></pre></div>    </div>
+  </li>
+  <li>Apply roles and policies to the service account
+    <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code>oc policy add-role-to-user -n $project_name admin -z $service_account_name
+oc policy add-role-to-user -n $project_name management-manageiq-admin -z $service_account_name
+oc adm policy add-cluster-role-to-user cluster-reader system:serviceaccount:$project_name:$service_account_name
+oc adm policy add-scc-to-user privileged system:serviceaccount:$project_name:$service_account_name
+oc adm policy add-cluster-role-to-user self-provisioner system:serviceaccount:$project_name:$service_account_name
+</code></pre></div>    </div>
+  </li>
+</ol>
+
+<p><strong>Note:</strong></p>
+
+<p>See the <a href="https://docs.openshift.com/container-platform/4.5/authentication/using-rbac.html#default-roles_using-rbac">OpenShift Container Platform documentation</a>
+for a list of the default roles.</p>
+
+<p>Run the following to obtain the token needed to add an OpenShift Container Platform provider:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code># oc sa get-token -n $project_name $service_account_name
+eyJhbGciOiJSUzI1NiI...
+</code></pre></div></div>
+
+<h2 id="adding-an-openshift-container-platform-provider">
+<a class="anchor" href="#adding-an-openshift-container-platform-provider" aria-hidden="true"><span class="octicon octicon-link"></span></a>Adding an OpenShift Container Platform Provider</h2>
+
+<p>After initial installation and creation of a ManageIQ
+environment, add an OpenShift Container Platform provider using the
+token obtained in
+<a href="#obtaining-an-openshift-container-platform-management-token">Obtaining an OpenShift Container Platform Management Token</a> and following the procedure below.</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Compute &gt; Containers &gt; Providers</strong>.</p>
+  </li>
+  <li>
+    <p>Click <strong>Configuration</strong>, then
+click <img src="../images/1862.png" alt="Add a New Containers Provider"> (<strong>Add a New Containers Provider</strong>).</p>
+  </li>
+  <li>
+    <p>Enter a <strong>Name</strong> for the provider.</p>
+  </li>
+  <li>
+    <p>From the <strong>Type</strong> list, select <strong>OpenShift Container Platform</strong>.</p>
+  </li>
+  <li>
+    <p>Enter the appropriate <strong>Zone</strong> for the provider. If you do not
+specify a zone, it is set to <code class="language-plaintext highlighter-rouge">default</code>.</p>
+  </li>
+  <li>
+    <p>In the <strong>Default</strong> tab, configure the following for the OpenShift
+provider:</p>
+
+    <ol>
+      <li>
+        <p>Select a <strong>Security Protocol</strong> method to specify how to
+authenticate the provider:</p>
+
+        <ul>
+          <li>
+            <p><strong>SSL</strong>: Authenticate the provider securely using a trusted
+Certificate Authority. Select this option if the provider
+has a valid SSL certificate and it is signed by a trusted
+Certificate Authority. No further configuration is required
+for this option.</p>
+          </li>
+          <li>
+            <p><strong>SSL trusting custom CA</strong>: Authenticate the provider with a
+self-signed certificate. For this option, copy your
+provider’s CA certificate to the <strong>Trusted CA
+Certificates</strong> box in PEM format.</p>
+
+            <p><strong>Note:</strong></p>
+
+            <p>You can obtain your OpenShift Container Platform provider’s
+CA certificate for all endpoints (default, metrics, alerts)
+from <code class="language-plaintext highlighter-rouge">/etc/origin/master/ca.crt</code>. Paste the output (a block
+of text starting with <code class="language-plaintext highlighter-rouge">-----BEGIN CERTIFICATE-----</code>) into
+the <strong>Trusted CA Certificates</strong> field.</p>
+          </li>
+          <li>
+            <p><strong>SSL without validation</strong>: Authenticate the provider
+insecurely (not recommended).</p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p>Enter the <strong>Hostname</strong> (or IPv4 or IPv6 address) of the provider.</p>
+
+        <p><strong>Important:</strong></p>
+
+        <p>The <strong>Hostname</strong> must use a unique fully qualified domain name.</p>
+      </li>
+      <li>
+        <p>Enter the <strong>API Port</strong> of the provider. The default port is
+<code class="language-plaintext highlighter-rouge">8443</code>.</p>
+      </li>
+      <li>
+        <p>Enter a token for your provider in the <strong>Token</strong> box.</p>
+
+        <p><strong>Note:</strong></p>
+
+        <p>To obtain a token for your provider, run the <code class="language-plaintext highlighter-rouge">oc get secret</code> command on your provider; see <a href="../managing_providers/index.html#obtaining-an-openshift-container-platform-management-token">Obtaining an OpenShift Container Platform Management Token</a>.</p>
+
+        <p>For example:</p>
+
+        <p># oc get secret –namespace management-infra
+management-admin-token-8ixxs –template=’’ | base64 –decode</p>
+      </li>
+      <li>
+        <p>Click <strong>Validate</strong> to confirm that ManageIQ can connect
+to the OpenShift Container Platform provider.</p>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <p>In the <strong>Alerts</strong> endpoint tab optionally configure the alerts service:</p>
+
+    <ol>
+      <li>
+        <p>Select a service type, or leave disabled.  Prometheus alerts are only supported on OCP v3</p>
+      </li>
+      <li>
+        <p>Select a <strong>Security Protocol</strong> method to specify how to
+authenticate the service:</p>
+
+        <ul>
+          <li>
+            <p><strong>SSL</strong>: Authenticate the provider securely using a trusted
+Certificate Authority. Select this option if the provider
+has a valid SSL certificate and it is signed by a trusted
+Certificate Authority. No further configuration is required
+for this option.</p>
+          </li>
+          <li>
+            <p><strong>SSL trusting custom CA</strong>: Authenticate the provider with a
+self-signed certificate. For this option, copy your
+provider’s CA certificate to the <strong>Trusted CA
+Certificates</strong> box in PEM format.</p>
+          </li>
+          <li>
+            <p><strong>SSL without validation</strong>: Authenticate the provider
+insecurely using SSL. (Not recommended)</p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p>Enter the <strong>Hostname</strong> (or IPv4 or IPv6 address) or alert
+<strong>Route</strong>.</p>
+      </li>
+      <li>
+        <p>Enter the <strong>API Port</strong> if your Prometheus provider uses a
+non-standard port for access. The default port is <code class="language-plaintext highlighter-rouge">443</code>.</p>
+      </li>
+      <li>
+        <p>Click <strong>Validate</strong> to confirm that ManageIQ can
+connect to the alerts service.</p>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <p>In the <strong>Metrics</strong> endpoint tab optionally configure the metrics service details:</p>
+
+    <ol>
+      <li>
+        <p>Select a service type (Prometheus or Hawkular) or leave disabled</p>
+      </li>
+      <li>
+        <p>Select a <strong>Security Protocol</strong> method to specify how to
+authenticate the service:</p>
+
+        <ul>
+          <li>
+            <p><strong>SSL</strong>: Authenticate the provider securely using a trusted
+Certificate Authority. Select this option if the provider
+has a valid SSL certificate and it is signed by a trusted
+Certificate Authority. No further configuration is required
+for this option.</p>
+          </li>
+          <li>
+            <p><strong>SSL trusting custom CA</strong>: Authenticate the provider with a
+self-signed certificate. For this option, copy your
+provider’s CA certificate to the <strong>Trusted CA
+Certificates</strong> box in PEM format.</p>
+
+            <p><strong>Note:</strong></p>
+
+            <p>In OpenShift, the default deployment of the router generates
+certificates during installation, which can be used with the
+<strong>SSL trusting custom CA</strong> option. Connecting a Hawkular
+endpoint with this option requires the CA certificate that
+the cluster uses for service certificates, which is stored
+in <code class="language-plaintext highlighter-rouge">/etc/origin/master/service-signer.crt</code> on the first
+master in a cluster.</p>
+          </li>
+          <li>
+            <p><strong>SSL without validation</strong>: Authenticate the provider
+insecurely using SSL. (Not recommended)</p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p>Enter the <strong>Hostname</strong> (or IPv4 or IPv6 address) of the
+metrics service.</p>
+
+        <p>In order to find the hostname you can use the <code class="language-plaintext highlighter-rouge">oc get route</code> command.</p>
+
+        <p>On OCPv4 you can get the Prometheus route by running:</p>
+
+        <p><code class="language-plaintext highlighter-rouge">oc get route prometheus-k8s -n openshift-monitoring</code></p>
+
+        <p>Example:</p>
+        <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code>oc get route prometheus-k8s -n openshift-monitoring
+NAME             HOST/PORT                                            PATH             SERVICES  PORT      TERMINATION          WILDCARD
+prometheus-k8s   prometheus-k8s-openshift-monitoring.ocp.example.com  prometheus-k8s   web       reencrypt/Redirect   None
+</code></pre></div>        </div>
+
+        <p>In this example you would use <code class="language-plaintext highlighter-rouge">prometheus-k8s-openshift-monitoring.ocp.example.com</code> as the metrics hostname.</p>
+
+        <p>On OCPv3 you can get the Hawkular route by running:</p>
+
+        <p><code class="language-plaintext highlighter-rouge">oc get route hawkular-metrics -n openshift-infra</code></p>
+
+        <p>Or the Prometheus route:</p>
+
+        <p><code class="language-plaintext highlighter-rouge">oc get route prometheus -n openshift-metrics</code></p>
+      </li>
+      <li>
+        <p>Enter the <strong>API Port</strong> if your Hawkular or Prometheus provider
+uses a non-standard port for access. The default port is <code class="language-plaintext highlighter-rouge">443</code>.</p>
+      </li>
+      <li>
+        <p>Click <strong>Validate</strong> to confirm that ManageIQ can connect
+to the metrics endpoint.</p>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <p>In the <strong>Virtualization</strong> endpoint tab optionally configure the virtualization service details:</p>
+
+    <ol>
+      <li>
+        <p>Select a service type (KubeVirt) or leave disabled</p>
+      </li>
+      <li>
+        <p>Select a <strong>Security Protocol</strong> method to specify how to
+authenticate the service:</p>
+
+        <ul>
+          <li>
+            <p><strong>SSL</strong>: Authenticate the provider securely using a trusted
+Certificate Authority. Select this option if the provider
+has a valid SSL certificate and it is signed by a trusted
+Certificate Authority. No further configuration is required
+for this option.</p>
+          </li>
+          <li>
+            <p><strong>SSL trusting custom CA</strong>: Authenticate the provider with a
+self-signed certificate. For this option, copy your
+provider’s CA certificate to the <strong>Trusted CA
+Certificates</strong> box in PEM format.</p>
+          </li>
+          <li>
+            <p><strong>SSL without validation</strong>: Authenticate the provider
+insecurely using SSL. (Not recommended)</p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p>Enter the <strong>Hostname</strong> (or IPv4 or IPv6 address) of the
+virtualization service.</p>
+      </li>
+      <li>
+        <p>Enter the <strong>API Port</strong> of your virtualization service. The default port is <code class="language-plaintext highlighter-rouge">443</code>.</p>
+      </li>
+      <li>
+        <p>Enter a token for your provider in the <strong>Token</strong> box.</p>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <p>Click the <strong>Advanced</strong> tab to add image inspector settings for
+scanning container images on your provider using OpenSCAP.</p>
+
+    <p><strong>Note:</strong></p>
+
+    <ul>
+      <li>
+        <p>These settings control downloading the image inspector container
+image from the registry and obtaining the Common Vulnerabilities
+and Exposures (CVE) information (for effective scanning) via a
+proxy.</p>
+      </li>
+      <li>
+        <p>CVE URL that ManageIQ requires to be open for
+OpenSCAP scanning:
+<a href="https://www.redhat.com/security/data/metrics/ds/">https://www.redhat.com/security/data/metrics/ds/</a>. This
+information is based on the source code of OpenSCAP.</p>
+      </li>
+    </ul>
+
+    <ol>
+      <li>
+        <p>Enter the proxy information for the provider in either <strong>HTTP</strong>,
+<strong>HTTPS</strong>, or <strong>NO Proxy</strong> depending on your environment.</p>
+      </li>
+      <li>
+        <p>Enter the <strong>Image-Inspector Repository</strong> information. For
+example, <code class="language-plaintext highlighter-rouge">openshift3/image-inspector</code>.</p>
+      </li>
+      <li>
+        <p>Enter the <strong>Image-Inspector Registry</strong> information. For example,
+<code class="language-plaintext highlighter-rouge">registry.access.redhat.com</code>.</p>
+      </li>
+      <li>
+        <p>Enter the <strong>Image-Inspector Tag</strong> value. A tag is a mark used to
+differentiate images in a repository, typically by the
+application version stored in the image.</p>
+      </li>
+      <li>
+        <p>Enter <code class="language-plaintext highlighter-rouge">https://www.redhat.com/security/data/metrics/ds/</code> in
+<strong>CVE location</strong>.</p>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <p>Click <strong>Add</strong>.</p>
+  </li>
+</ol>
+
+<p><strong>Note:</strong></p>
+
+<p>You can also set global default image-inspector settings for all
+OpenShift providers in the advanced settings menu by editing the values
+under <code class="language-plaintext highlighter-rouge">ems_kubernetes</code>, instead of setting this for each provider.</p>
+
+<p>For example:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>:image_inspector_registry: registry.access.redhat.com
+:image_inspector_repository: openshift3/image-inspector
+</code></pre></div></div>
+
+<h2 id="enabling-openshift-cluster-metrics">
+<a class="anchor" href="#enabling-openshift-cluster-metrics" aria-hidden="true"><span class="octicon octicon-link"></span></a>Enabling OpenShift Cluster Metrics</h2>
+
+<p>Use the OpenShift Cluster Metrics plug-in to collect node, pod, and container metrics into one location. This helps track usage and find common issues.</p>
+
+<ul>
+  <li>
+    <p>Configure ManageIQ to allow for all three <a href="../deployment_planning_guide/index.html#assigning-the-capacity-and-utilization-server-roles">Capacity &amp; Utilization server roles</a>.</p>
+  </li>
+  <li>
+    <p>Enable cluster metrics using the <a href="https://access.redhat.com/documentation/en-us/openshift_container_platform/3.5/html-single/installation_and_configuration/#install-config-cluster-metrics">OpenShift Container Platform documentation</a>.</p>
+  </li>
+</ul>
+
