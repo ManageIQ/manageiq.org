@@ -1,0 +1,320 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#query-specification">Query Specification</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#control-attributes">Control Attributes</a></li>
+<li class="toc-entry toc-h3"><a href="#filtering">Filtering</a></li>
+<li class="toc-entry toc-h3"><a href="#expanding-collection">Expanding Collection</a></li>
+<li class="toc-entry toc-h3"><a href="#virtual-attributes-and-relationships">Virtual Attributes and Relationships</a></li>
+</ul>
+</li>
+</ul><h2 id="query-specification">
+<a class="anchor" href="#query-specification" aria-hidden="true"><span class="octicon octicon-link"></span></a>Query Specification</h2>
+
+<p>This specification identifies the controls available when querying
+collections.</p>
+
+<p>The controls are specified in the GET URL as attribute value pairs as
+follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/:collection?attr1=val1&amp;attr2=val2&amp;...
+</code></pre></div></div>
+
+<h3 id="control-attributes">
+<a class="anchor" href="#control-attributes" aria-hidden="true"><span class="octicon octicon-link"></span></a>Control Attributes</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Category</th>
+      <th>Attribute</th>
+      <th>Semantics</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Pagination</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>offset</td>
+      <td>0-based offset of first item to return</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>limit</td>
+      <td>number of items to return. If 0 is specified then the remaining items are returned</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>Please refer to <a href="../overview/pagination.html">Pagination</a> for details on default pagination and pagination links provided by the API</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Scope</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>filter[]</td>
+      <td>One or more filters to search on. See <a href="#filtering">Filtering</a> below.</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>attributes=atr1,atr2,…​</td>
+      <td>Which attributes in addition to id and href to return. If not specified or <em>all</em> (default is attributes=<em>all</em>), then all attributes are returned</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>expand=resources</td>
+      <td>To expand the resources returned in the collection and not just the href. See <a href="#expanding-collection">Expanding Collection</a> below</td>
+    </tr>
+    <tr>
+      <td>Sorting</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>sort_by=atr1,atr2,…​</td>
+      <td>By which attribute(s) to sort the result by. SQL friendly virtual attributes are also supported.</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>sort_order=asc or desc</td>
+      <td>Order of the sort</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>sort_options=ignore_case</td>
+      <td>Option for case insensitive sort</td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li>
+    <p>The <strong>count</strong> attribute in a collection always denotes the total
+number of items in the collection, not the number of items returned.</p>
+  </li>
+  <li>
+    <p>The <strong>subcount</strong> attribute in a collection denotes the number of
+items from the collection that were returned. For example, as a
+result of a paged request.</p>
+  </li>
+</ul>
+
+<h3 id="filtering">
+<a class="anchor" href="#filtering" aria-hidden="true"><span class="octicon octicon-link"></span></a>Filtering</h3>
+
+<p><strong>GET</strong> requests against collections support the following query
+parameters to enable filtering:</p>
+
+<ul>
+  <li>
+<strong>filter</strong>: The filter to use for querying the collection, i.e.
+filter[]=name=’myservice%’.</li>
+</ul>
+
+<!-- end list -->
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/:collection?filter[]=name='myservice%'
+</code></pre></div></div>
+
+<p>For more information on filter[] please reference the
+<a href="filtering.html">Filtering</a> page</p>
+
+<h3 id="expanding-collection">
+<a class="anchor" href="#expanding-collection" aria-hidden="true"><span class="octicon octicon-link"></span></a>Expanding Collection</h3>
+
+<p>While in the JSON serialization example the description says that the
+resource might be a list of references to these resource, using the
+<strong>expand</strong> parameter they can be expanded to return a full JSON
+serialization of the resource instead:</p>
+
+<p><strong>GET</strong> <em>/api/vms</em></p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"vms"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"count"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"subcount"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/vms/1"</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/vms/2"</span><span class="w"> </span><span class="p">}</span><span class="w">
+  </span><span class="p">],</span><span class="w">
+  </span><span class="nl">"actions"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p><strong>GET</strong> <em>/api/vms?expand=resources</em></p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"vms"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"count"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"subcount"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"id"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/vms/1"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"My First VM"</span><span class="p">,</span><span class="w">
+      </span><span class="err">...</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"id"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"2"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/vms/2"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"My Second VM"</span><span class="p">,</span><span class="w">
+      </span><span class="err">...</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">],</span><span class="w">
+  </span><span class="nl">"actions"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="virtual-attributes-and-relationships">
+<a class="anchor" href="#virtual-attributes-and-relationships" aria-hidden="true"><span class="octicon octicon-link"></span></a>Virtual Attributes and Relationships</h3>
+
+<p>When querying resources, virtual attributes (not database columns) as
+well as relationships can be queried via the attributes parameter.</p>
+
+<p>For example, while accounts and software are defined subcollections of
+vms</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/vms/166?expand=software&amp;attributes=ipaddresses,lans,storage
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/vms/166"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"166"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"vendor"</span><span class="p">:</span><span class="w"> </span><span class="s2">"vmware"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Dev Nightly Appl"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Nightly Appl 201.vmx"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"host_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"4"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"created_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2014-11-20T19:37:28Z"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"updated_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2015-03-07T04:32:33Z"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"storage_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"12"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"guid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"a9409862-70ec-11e4-90c6-b8e85646e742"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"uid_ems"</span><span class="p">:</span><span class="w"> </span><span class="s2">"422f50c6-2ba6-1059-338d-423cc3daf5b4"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"tools_status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"toolsNotRunning"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"standby_action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"checkpoint"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"power_state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"off"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"state_changed_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2014-11-20T19:37:28Z"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"connection_state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"connected"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"memory_reserve"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"memory_reserve_expand"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"memory_limit"</span><span class="p">:</span><span class="w"> </span><span class="mi">-1</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"memory_shares"</span><span class="p">:</span><span class="w"> </span><span class="mi">40960</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"memory_shares_level"</span><span class="p">:</span><span class="w"> </span><span class="s2">"normal"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"raw_power_state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"poweredOff"</span><span class="p">,</span><span class="w">
+  </span><span class="err">...</span><span class="w">
+  </span><span class="nl">"ipaddresses"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="s2">"192.168.100.1"</span><span class="w">
+  </span><span class="p">],</span><span class="w">
+  </span><span class="nl">"lans"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"8"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"switch_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"6"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"VM Network"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"tag"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"created_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2014-11-20T19:37:23Z"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"updated_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2014-11-20T19:37:23Z"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"uid_ems"</span><span class="p">:</span><span class="w"> </span><span class="s2">"VM Network"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"computed_allow_promiscuous"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"computed_forged_transmits"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"computed_mac_changes"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">],</span><span class="w">
+  </span><span class="nl">"storage"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"12"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"StarM1-Dev"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"store_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"VMFS"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"total_space"</span><span class="p">:</span><span class="w"> </span><span class="mi">2134061875200</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"free_space"</span><span class="p">:</span><span class="w"> </span><span class="mi">385020329984</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"created_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2014-11-20T19:37:22Z"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"updated_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2015-03-09T13:36:05Z"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"multiplehostaccess"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"4e43dd32-c6b7543a-32bf-0010187f038c"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"uncommitted"</span><span class="p">:</span><span class="w"> </span><span class="mi">845539212800</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"ems_ref_obj"</span><span class="p">:</span><span class="w"> </span><span class="s2">"--- !ruby/string:VimString</span><span class="se">\n</span><span class="s2">str: datastore-15624</span><span class="se">\n</span><span class="s2">xsiType: :ManagedObjectReference</span><span class="se">\n</span><span class="s2">vimType: :Datastore</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"directory_hierarchy_supported"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"thin_provisioning_supported"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"raw_disk_mappings_supported"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"master"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"ems_ref"</span><span class="p">:</span><span class="w"> </span><span class="s2">"datastore-15624"</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+  </span><span class="nl">"software"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/vms/320/software/1"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"OpenOffice"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"vendor"</span><span class="p">:</span><span class="w"> </span><span class="s2">"OpenOffice.org"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"vm_or_template_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"166"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>As another example, one can query good details on hosts:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/hosts/8?attributes=custom_attributes,ext_management_system,resource_pools,storages,vms,hardware
+</code></pre></div></div>
+
+<p>of course, one needs to be careful with queries like these as list of
+vms for a host could be quite large.</p>
+
+<p>Virtual attributes can also be queried from one-to-one relationships via
+the dot notation as follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/hosts/8?attributes=ext_management_system.id,ext_management_system.guid,ext_management_system.name
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/hosts/8"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"8"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test1.sample.com"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"hostname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test1.sample.com"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"ipaddress"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test1.sample.com"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"vmm_vendor"</span><span class="p">:</span><span class="w"> </span><span class="s2">"vmware"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"vmm_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"5.0.0"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"vmm_product"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ESXi"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"vmm_buildnumber"</span><span class="p">:</span><span class="w"> </span><span class="s2">"515841"</span><span class="p">,</span><span class="w">
+  </span><span class="err">...</span><span class="w">
+  </span><span class="nl">"ext_management_system"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"vcenter50"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"guid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"e84e8c58-bdbd-11e4-8983-b8e85646e742"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"6"</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>With attributes, database attributes, virtual attributes, and
+relationships can be specified together as in the following example:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/vms/166?attributes=name,raw_power_state,ipaddresses,storage.name
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/vms/166"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"166"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Dev Nightly Appl"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"raw_power_state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"poweredOff"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"ipaddresses"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="s2">"192.168.253.1"</span><span class="w">
+  </span><span class="p">],</span><span class="w">
+  </span><span class="nl">"storage"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"StarM1-Dev"</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>This is helpful when specific information is needed out of resources and
+helps with response time when querying large number of resources as in
+the following example:</p>
+
+<pre><code class="language-data">GET /api/vms?limit=1000&amp;offset=1000&amp;expand=resources&amp;
+    attributes=name,raw_power_state,ipaddresses,storage.name
+</code></pre>
+

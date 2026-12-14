@@ -1,0 +1,189 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#physical-server-management">Physical Server Management</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#querying-physical-servers">Querying Physical Servers</a></li>
+<li class="toc-entry toc-h3"><a href="#managing-physical-servers">Managing Physical Servers</a></li>
+<li class="toc-entry toc-h3"><a href="#powering-on-a-physical-server">Powering On a Physical Server</a></li>
+<li class="toc-entry toc-h3"><a href="#powering-off-a-physical-server">Powering Off a Physical Server</a></li>
+<li class="toc-entry toc-h3"><a href="#powering-off-now-a-physical-server">Powering Off Now a Physical Server</a></li>
+<li class="toc-entry toc-h3"><a href="#refresh-a-physical-server">Refresh a Physical Server</a></li>
+<li class="toc-entry toc-h3"><a href="#restart-a-physical-server">Restart a Physical Server</a></li>
+<li class="toc-entry toc-h3"><a href="#restart-now-a-physical-server">Restart Now a Physical Server</a></li>
+<li class="toc-entry toc-h3"><a href="#restart-a-physical-server-to-system-setup">Restart a Physical Server to System Setup</a></li>
+<li class="toc-entry toc-h3"><a href="#restart-management-controller">Restart Management Controller</a></li>
+<li class="toc-entry toc-h3"><a href="#blink-the-identify-led">Blink the Identify LED</a></li>
+<li class="toc-entry toc-h3"><a href="#turn-on-the-identify-led">Turn On the Identify LED</a></li>
+<li class="toc-entry toc-h3"><a href="#turn-off-the-identify-led">Turn Off the Identify LED</a></li>
+</ul>
+</li>
+</ul><h2 id="physical-server-management">
+<a class="anchor" href="#physical-server-management" aria-hidden="true"><span class="octicon octicon-link"></span></a>Physical Server Management</h2>
+
+<p>Management of Physical Servers is available via the following endpoint:</p>
+
+<pre><code class="language-data">/api/physical_servers
+</code></pre>
+
+<h3 id="querying-physical-servers">
+<a class="anchor" href="#querying-physical-servers" aria-hidden="true"><span class="octicon octicon-link"></span></a>Querying Physical Servers</h3>
+
+<p>Querying all physical servers in the system is simply:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/physical_servers
+</code></pre></div></div>
+
+<p>Getting details on a specific Physical Server:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/physical_servers/:id
+</code></pre></div></div>
+
+<h3 id="managing-physical-servers">
+<a class="anchor" href="#managing-physical-servers" aria-hidden="true"><span class="octicon octicon-link"></span></a>Managing Physical Servers</h3>
+
+<p>The following actions are available on Physical Servers:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Action</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="#power-on-physical-server">power_on</a></td>
+      <td>Power On</td>
+    </tr>
+    <tr>
+      <td><a href="#power-off-physical-server">power_off</a></td>
+      <td>Power Off</td>
+    </tr>
+    <tr>
+      <td><a href="#power-off-now-physical-server">power_off_now</a></td>
+      <td>Power Off Now</td>
+    </tr>
+    <tr>
+      <td><a href="#refresh-physical-server">refresh_now</a></td>
+      <td>Refresh</td>
+    </tr>
+    <tr>
+      <td><a href="#restart-physical-server">restart</a></td>
+      <td>Restart</td>
+    </tr>
+    <tr>
+      <td><a href="#restart-now-physical-server">restart_now</a></td>
+      <td>Restart Now</td>
+    </tr>
+    <tr>
+      <td><a href="#restart-to-sys-setup-physical-server">restart_to_sys_setup</a></td>
+      <td>Restart to System Setup</td>
+    </tr>
+    <tr>
+      <td><a href="#restart-mgmt-controller-physical-server">restart_mgmt_controller</a></td>
+      <td>Restart Management Controller</td>
+    </tr>
+    <tr>
+      <td><a href="#blink-loc-led-physical-server">blink_loc_led</a></td>
+      <td>Blink the Identify LED</td>
+    </tr>
+    <tr>
+      <td><a href="#turn-on-loc-led-physical-server">turn_on_loc_led</a></td>
+      <td>Turn On the Identify LED</td>
+    </tr>
+    <tr>
+      <td><a href="#turn-off-loc-led-physical-server">turn_off_loc_led</a></td>
+      <td>Turn Off the Identify LED</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="powering-on-a-physical-server">
+<a class="anchor" href="#powering-on-a-physical-server" aria-hidden="true"><span class="octicon octicon-link"></span></a>Powering On a Physical Server</h3>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"power_on"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="powering-off-a-physical-server">
+<a class="anchor" href="#powering-off-a-physical-server" aria-hidden="true"><span class="octicon octicon-link"></span></a>Powering Off a Physical Server</h3>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"power_off"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="powering-off-now-a-physical-server">
+<a class="anchor" href="#powering-off-now-a-physical-server" aria-hidden="true"><span class="octicon octicon-link"></span></a>Powering Off Now a Physical Server</h3>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"power_off_now"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="refresh-a-physical-server">
+<a class="anchor" href="#refresh-a-physical-server" aria-hidden="true"><span class="octicon octicon-link"></span></a>Refresh a Physical Server</h3>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"refresh"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="restart-a-physical-server">
+<a class="anchor" href="#restart-a-physical-server" aria-hidden="true"><span class="octicon octicon-link"></span></a>Restart a Physical Server</h3>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"restart"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="restart-now-a-physical-server">
+<a class="anchor" href="#restart-now-a-physical-server" aria-hidden="true"><span class="octicon octicon-link"></span></a>Restart Now a Physical Server</h3>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"restart_now"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="restart-a-physical-server-to-system-setup">
+<a class="anchor" href="#restart-a-physical-server-to-system-setup" aria-hidden="true"><span class="octicon octicon-link"></span></a>Restart a Physical Server to System Setup</h3>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"restart_to_sys_setup"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="restart-management-controller">
+<a class="anchor" href="#restart-management-controller" aria-hidden="true"><span class="octicon octicon-link"></span></a>Restart Management Controller</h3>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"restart_mgmt_controller"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="blink-the-identify-led">
+<a class="anchor" href="#blink-the-identify-led" aria-hidden="true"><span class="octicon octicon-link"></span></a>Blink the Identify LED</h3>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"blink_loc_led"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="turn-on-the-identify-led">
+<a class="anchor" href="#turn-on-the-identify-led" aria-hidden="true"><span class="octicon octicon-link"></span></a>Turn On the Identify LED</h3>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"turn_on_loc_led"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="turn-off-the-identify-led">
+<a class="anchor" href="#turn-off-the-identify-led" aria-hidden="true"><span class="octicon octicon-link"></span></a>Turn Off the Identify LED</h3>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"turn_off_loc_led"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
