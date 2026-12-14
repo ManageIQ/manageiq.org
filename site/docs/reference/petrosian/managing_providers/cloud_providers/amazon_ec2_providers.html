@@ -1,0 +1,630 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h1"><a href="#amazon-ec2-providers">Amazon EC2 Providers</a>
+<ul>
+<li class="toc-entry toc-h2"><a href="#permissions-for-amazon-ec2-providers">Permissions for Amazon EC2 Providers</a></li>
+<li class="toc-entry toc-h2"><a href="#manually-creating-an-amazon-ec2-role">Manually Creating an Amazon EC2 Role</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h1"><a href="#adding-amazon-ec2-providers">Adding Amazon EC2 Providers</a>
+<ul>
+<li class="toc-entry toc-h2"><a href="#enabling-public-amis-from-amazon-ec2">Enabling Public AMIs from Amazon EC2</a></li>
+<li class="toc-entry toc-h2"><a href="#enabling-aws-config-notifications">Enabling AWS Config Notifications</a></li>
+<li class="toc-entry toc-h2"><a href="#enabling-amazon-ec2-events">Enabling Amazon EC2 Events</a></li>
+<li class="toc-entry toc-h2"><a href="#creating-a-cloudtrail">Creating a CloudTrail</a></li>
+<li class="toc-entry toc-h2"><a href="#creating-cloudwatch-rules-based-on-event-patterns">Creating CloudWatch Rules Based on Event Patterns</a></li>
+<li class="toc-entry toc-h2"><a href="#adding-amazon-cloud-regions">Adding Amazon Cloud Regions</a></li>
+<li class="toc-entry toc-h2"><a href="#disabling-amazon-cloud-regions">Disabling Amazon Cloud Regions</a></li>
+</ul>
+</li>
+</ul><h1 id="amazon-ec2-providers">
+<a class="anchor" href="#amazon-ec2-providers" aria-hidden="true"><span class="octicon octicon-link"></span></a>Amazon EC2 Providers</h1>
+
+<h2 id="permissions-for-amazon-ec2-providers">
+<a class="anchor" href="#permissions-for-amazon-ec2-providers" aria-hidden="true"><span class="octicon octicon-link"></span></a>Permissions for Amazon EC2 Providers</h2>
+
+<p>Further limiting API access limitations can limit Automate capabilities,
+as Automate scripts directly access the AWS SDK to create brand new
+application functionality.</p>
+
+<p>The AWS services primarily accessed by the ManageIQ API
+include:</p>
+
+<ul>
+  <li>
+    <p>Elastic Compute Cloud (EC2)</p>
+  </li>
+  <li>
+    <p>CloudFormation</p>
+  </li>
+  <li>
+    <p>CloudWatch</p>
+  </li>
+  <li>
+    <p>Elastic Load Balancing</p>
+  </li>
+  <li>
+    <p>Simple Notification Service (SNS)</p>
+  </li>
+  <li>
+    <p>Simple Queue Service (SQS)</p>
+  </li>
+</ul>
+
+<h2 id="manually-creating-an-amazon-ec2-role">
+<a class="anchor" href="#manually-creating-an-amazon-ec2-role" aria-hidden="true"><span class="octicon octicon-link"></span></a>Manually Creating an Amazon EC2 Role</h2>
+
+<p>To eliminate the need to assign <em>Admin</em> group privileges to the Amazon
+EC2 provider, create an IAM role following the procedure described in
+<a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-service.html">Creating a Role for an AWS Service
+(Console)</a>
+in the Amazon Web Services documentation.</p>
+
+<p>Use the following parameters:</p>
+
+<ol>
+  <li>
+    <p>Select <strong>EC2</strong> as the service the role will use.</p>
+  </li>
+  <li>
+    <p>Attach the following permissions:</p>
+
+    <ol>
+      <li>
+        <p><code class="language-plaintext highlighter-rouge">AmazonEC2FullAccess</code></p>
+      </li>
+      <li>
+        <p><code class="language-plaintext highlighter-rouge">AmazonS3FullAccess</code></p>
+      </li>
+      <li>
+        <p><code class="language-plaintext highlighter-rouge">AmazonSQSFullAccess</code></p>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <p>Enter <code class="language-plaintext highlighter-rouge">smartstate</code> for the <strong>Role name</strong>.</p>
+  </li>
+</ol>
+
+<p>Once the IAM role is created, assign the provider <em>Power User</em> privileges as described in <a href="#amazon-provider-permissions">Permissions for Amazon EC2 Providers</a>.</p>
+
+<h1 id="adding-amazon-ec2-providers">
+<a class="anchor" href="#adding-amazon-ec2-providers" aria-hidden="true"><span class="octicon octicon-link"></span></a>Adding Amazon EC2 Providers</h1>
+
+<p>Complete the following procedure to add an Amazon EC2 cloud provider in
+ManageIQ.</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Compute &gt; Clouds &gt; Providers</strong>.</p>
+  </li>
+  <li>
+    <p>Click <strong>Configuration</strong>, then click
+<img src="../../images/1862.png" alt="1862"> (<strong>Add a New Cloud Provider</strong>).</p>
+  </li>
+  <li>
+    <p>Enter a <strong>Name</strong> for the provider.</p>
+  </li>
+  <li>
+    <p>From the <strong>Type</strong> list, select <strong>Amazon EC2</strong>.</p>
+  </li>
+  <li>
+    <p>Select a <strong>Region</strong>.</p>
+  </li>
+  <li>
+    <p>Select the appropriate <strong>Zone</strong> if you have more than one available.</p>
+  </li>
+  <li>
+    <p>Under <strong>Endpoints</strong>, click the <strong>Default</strong> tab.</p>
+
+    <ol>
+      <li>
+        <p>Enter the <strong>Endpoint URL</strong>.</p>
+
+        <p><strong>Note:</strong></p>
+
+        <p>AWS allows users to set a custom endpoint URL when connecting to certain services, which you can add in the ManageIQ user interface per Amazon EC2 provider.
+See <a href="https://docs.aws.amazon.com/AmazonVPC/latest/UserGuide/vpce-interface.html">Interface VPC Endpoints (AWS PrivateLink)</a>
+for more information.</p>
+      </li>
+      <li>
+        <p>Generate an <strong>Access Key</strong> in the <strong>Security Credentials</strong> of
+your Amazon AWS account. The <strong>Access Key ID</strong> acts as your
+<strong>User ID</strong>, and your <strong>Secret Access Key</strong> acts as your
+<strong>Password</strong>.</p>
+      </li>
+      <li>
+        <p>Click <strong>Validate</strong> to validate the credentials.</p>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <p>Click the <strong>SmartState Docker</strong> tab.</p>
+
+    <ol>
+      <li>Enter the <strong>SmartState Docker User Name</strong> and <strong>SmartState
+Docker Password</strong>.</li>
+    </ol>
+  </li>
+  <li>
+    <p>Click <strong>Add</strong>.</p>
+  </li>
+</ol>
+
+<h2 id="enabling-public-amis-from-amazon-ec2">
+<a class="anchor" href="#enabling-public-amis-from-amazon-ec2" aria-hidden="true"><span class="octicon octicon-link"></span></a>Enabling Public AMIs from Amazon EC2</h2>
+
+<p>By default, public AMIs from an Amazon EC2 provider are not viewable in
+ManageIQ. To make these images viewable, you must edit the main
+configuration file for the appliance.</p>
+
+<p><strong>Note:</strong></p>
+
+<p>Syncing all public images may require additional memory resources. Also,
+bear in mind that syncing happens in each configured Amazon EC2
+provider, which will require a similar amount of total memory resources.</p>
+
+<ol>
+  <li>
+    <p>Browse to the settings menu, then menu: <strong>Configuration &gt; Zone &gt; Advanced</strong>.</p>
+  </li>
+  <li>
+    <p>Select the configuration file to edit from the <strong>File</strong> list. If not
+already automatically selected, select <strong>EVM Server Main
+Configuration</strong>.</p>
+  </li>
+  <li>
+    <p>Set the <strong>get_public_images</strong> parameter:</p>
+
+    <ol>
+      <li>
+        <p>Set the parameter to <strong>get_public_images: true</strong> to make
+public images viewable.</p>
+      </li>
+      <li>
+        <p>Set the parameter to <strong>get_public_images: false</strong> to make
+public images not viewable.</p>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <p>Optionally, configure an array of filters in
+<strong>public_images_filters</strong> to restrict which images are synced. See
+<a href="http://docs.aws.amazon.com/sdkforruby/api/Aws/EC2/Client.html#describe_images-instance_method">http://docs.aws.amazon.com/sdkforruby/api/Aws/EC2/Client.html#describe_images-instance_method</a>
+for more details.</p>
+  </li>
+</ol>
+
+<h2 id="enabling-aws-config-notifications">
+<a class="anchor" href="#enabling-aws-config-notifications" aria-hidden="true"><span class="octicon octicon-link"></span></a>Enabling AWS Config Notifications</h2>
+
+<p>Amazon’s AWS Config notifies subscribers of changes in a region through
+its Simple Notification Service (SNS). ManageIQ subscribes to the
+SNS service for AWS Config deltas and converts the deltas into
+ManageIQ events.</p>
+
+<ol>
+  <li>
+    <p>Enable the AWS Config service in the AWS Management Console. See the
+<a href="http://aws.amazon.com/documentation/config/">AWS Config Developer
+Guide</a> for more
+information.</p>
+  </li>
+  <li>
+    <p>Create a new Amazon SNS topic named <code class="language-plaintext highlighter-rouge">AWSConfig_topic</code>.
+ManageIQ automatically connects to this topic.</p>
+  </li>
+  <li>
+    <p>(Optional) Configure the frequency of delta creation in the AWS
+Management Console.</p>
+  </li>
+</ol>
+
+<p>You can assign ManageIQ policies to the AWS events listed
+below. The appliance performs a provider refresh on all these events
+except for <code class="language-plaintext highlighter-rouge">AWS_EC2_Instance_UPDATE</code>.</p>
+
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Event</th>
+<th>Policies</th>
+<th>Refresh</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>AWS_EC2_Instance_CREATE</p></td>
+<td>
+<p>src_vm</p>
+<p>vm_create</p>
+</td>
+<td><p>ems</p></td>
+</tr>
+<tr class="even">
+<td><p>AWS_EC2_Instance_UPDATE</p></td>
+<td><p>N/A</p></td>
+<td><p>ems</p></td>
+</tr>
+<tr class="odd">
+<td><p>AWS_EC2_Instance_running</p></td>
+<td>
+<p>src_vm</p>
+<p>vm_start</p>
+</td>
+<td><p>ems</p></td>
+</tr>
+<tr class="even">
+<td><p>AWS_EC2_Instance_stopped</p></td>
+<td>
+<p>src_vm</p>
+<p>vm_power_off</p>
+</td>
+<td><p>ems</p></td>
+</tr>
+<tr class="odd">
+<td><p>AWS_EC2_Instance_shutting-down</p></td>
+<td>
+<p>src_vm</p>
+<p>vm_power_off</p>
+</td>
+<td><p>ems</p></td>
+</tr>
+</tbody>
+</table>
+
+<h2 id="enabling-amazon-ec2-events">
+<a class="anchor" href="#enabling-amazon-ec2-events" aria-hidden="true"><span class="octicon octicon-link"></span></a>Enabling Amazon EC2 Events</h2>
+
+<p>After adding an Amazon EC2 provider and configuring an SNS topic in <a href="#enabling-aws-config-notifications">Enabling AWS Config Notifications</a>, create a CloudTrail,
+then configure CloudWatch rules on your EC2 provider to automatically get events in ManageIQ for monitoring the provider.</p>
+
+<p><strong>Note:</strong></p>
+
+<p>The following procedures are accurate at time of publishing. See the <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/">Amazon AWS documentation</a>
+for further details on these steps.</p>
+
+<h2 id="creating-a-cloudtrail">
+<a class="anchor" href="#creating-a-cloudtrail" aria-hidden="true"><span class="octicon octicon-link"></span></a>Creating a CloudTrail</h2>
+
+<p>In the CloudTrail area of the AWS Management Console, create a trail and
+an S3 bucket:</p>
+
+<ol>
+  <li>
+    <p>Create a <strong>Trail</strong> with a custom name.</p>
+  </li>
+  <li>
+    <p>(Optional) If you want to apply the trail to all of your
+ManageIQ regions, select <strong>Yes</strong> for <strong>Apply trail to
+all regions</strong>.</p>
+  </li>
+  <li>
+    <p>For <strong>Management Events</strong>, select <strong>Read/Write events: All</strong>.</p>
+  </li>
+  <li>
+    <p>Create a new S3 bucket.</p>
+  </li>
+</ol>
+
+<h2 id="creating-cloudwatch-rules-based-on-event-patterns">
+<a class="anchor" href="#creating-cloudwatch-rules-based-on-event-patterns" aria-hidden="true"><span class="octicon octicon-link"></span></a>Creating CloudWatch Rules Based on Event Patterns</h2>
+
+<p>In the CloudWatch area of the AWS Management Console, create three
+rules: one rule each for EC2, volumes, and snapshots.</p>
+
+<div class="important">
+
+When an SNS topic is deleted and recreated (manually or by
+ManageIQ), CloudWatch rules must be recreated as well,
+even though the SNS target topic for CloudWatch rules appears to be
+assigned to these rules. The CloudWatch rule does not send events to
+this recreated topic until it is recreated too.
+
+</div>
+
+<p>To create a CloudWatch rule for EC2:</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Events &gt; Rules</strong> and click <strong>Create rule</strong>.</p>
+  </li>
+  <li>
+    <p>Select the <strong>Event Pattern</strong> radio button to specify the event source.</p>
+  </li>
+  <li>
+    <p>Edit the <strong>Event Pattern Preview</strong> box, and paste and save the following code to create a rule based on a custom event pattern:</p>
+
+    <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code>{
+  "source": [
+    "aws.ec2"
+  ],
+  "detail-type": [
+    "AWS API Call via CloudTrail"
+  ],
+  "detail": {
+    "eventSource": [
+      "ec2.amazonaws.com"
+    ]
+  }
+}
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Click <strong>Add target</strong> and specify the following attributes:</p>
+
+    <ul>
+      <li>
+        <p><strong>Type</strong>: <code class="language-plaintext highlighter-rouge">SNS Topic</code></p>
+      </li>
+      <li>
+        <p><strong>Topic</strong>: <code class="language-plaintext highlighter-rouge">AWSConfig_topic</code></p>
+      </li>
+      <li>
+        <p><strong>Input</strong>: <code class="language-plaintext highlighter-rouge">Matched event</code></p>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p>Click <strong>Configure Details</strong> to save these details.</p>
+  </li>
+  <li>
+    <p>Configure a name and description for the rule if desired. Ensure the
+<strong>Enabled</strong> checkbox is selected for <strong>State</strong>.</p>
+  </li>
+  <li>
+    <p>Click <strong>Create rule</strong> to save the CloudWatch rule.</p>
+  </li>
+</ol>
+
+<p>Repeat the same procedure to create a CloudWatch rule for EC2 Instance
+State-changes:</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Events &gt; Rules</strong> and click <strong>Create rule</strong>.</p>
+  </li>
+  <li>
+    <p>Select the <strong>Event Pattern</strong> radio button to specify the event
+source.</p>
+  </li>
+  <li>
+    <p>Edit the <strong>Event Pattern Preview</strong> box, and paste and save the
+following code to create a rule based on a custom event pattern:</p>
+
+    <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code>{
+  "source": [
+    "aws.ec2"
+  ],
+  "detail-type": [
+    "EC2 Instance State-change Notification"
+  ]
+}
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Click <strong>Add target</strong> and specify the following attributes:</p>
+
+    <ul>
+      <li>
+        <p><strong>Type</strong>: <code class="language-plaintext highlighter-rouge">SNS Topic</code></p>
+      </li>
+      <li>
+        <p><strong>Topic</strong>: <code class="language-plaintext highlighter-rouge">AWSConfig_topic</code></p>
+      </li>
+      <li>
+        <p><strong>Input</strong>: <code class="language-plaintext highlighter-rouge">Matched event</code></p>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p>Click <strong>Configure Details</strong> to save these details.</p>
+  </li>
+  <li>
+    <p>Configure a name and description for the rule if desired. Ensure the
+<strong>Enabled</strong> checkbox is selected for <strong>State</strong>.</p>
+  </li>
+  <li>
+    <p>Click <strong>Create rule</strong> to save the CloudWatch rule.</p>
+  </li>
+</ol>
+
+<p>Repeat the same procedure to create a CloudWatch rule for volumes,
+pasting the code snippet below to the <strong>Event Pattern Preview</strong> box:</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Events &gt; Rules</strong> and click <strong>Create rule</strong>.</p>
+  </li>
+  <li>
+    <p>Select the <strong>Event Pattern</strong> radio button to specify the event
+source.</p>
+  </li>
+  <li>
+    <p>Edit the <strong>Event Pattern Preview</strong> box, and paste and save the
+following code to create a rule based on a custom event pattern:</p>
+
+    <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code>{
+  "source": [
+    "aws.ec2"
+  ],
+  "detail-type": [
+    "EBS Volume Notification"
+  ]
+}
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Click <strong>Add target</strong> and specify the following attributes:</p>
+
+    <ul>
+      <li>
+        <p><strong>Type</strong>: <code class="language-plaintext highlighter-rouge">SNS Topic</code></p>
+      </li>
+      <li>
+        <p><strong>Topic</strong>: <code class="language-plaintext highlighter-rouge">AWSConfig_topic</code></p>
+      </li>
+      <li>
+        <p><strong>Input</strong>: <code class="language-plaintext highlighter-rouge">Matched event</code></p>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p>Click <strong>Configure Details</strong> to save these details.</p>
+  </li>
+  <li>
+    <p>Configure a name and description for the rule if desired. Ensure the
+<strong>Enabled</strong> checkbox is selected for <strong>State</strong>.</p>
+  </li>
+  <li>
+    <p>Click <strong>Create rule</strong> to save the CloudWatch rule.</p>
+  </li>
+</ol>
+
+<p>Repeat the same procedure to create a CloudWatch rule for snapshots,
+pasting the code snippet below to the <strong>Event Pattern Preview</strong> box:</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Events &gt; Rules</strong> and click <strong>Create rule</strong>.</p>
+  </li>
+  <li>
+    <p>Select the <strong>Event Pattern</strong> radio button to specify the event
+source.</p>
+  </li>
+  <li>
+    <p>Edit the <strong>Event Pattern Preview</strong> box, and paste and save the
+following code to create a rule based on a custom event pattern:</p>
+
+    <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code>{
+  "source": [
+    "aws.ec2"
+  ],
+  "detail-type": [
+    "EBS Snapshot Notification"
+  ]
+}
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Click <strong>Add target</strong> and specify the following attributes:</p>
+
+    <ul>
+      <li>
+        <p><strong>Type</strong>: <code class="language-plaintext highlighter-rouge">SNS Topic</code></p>
+      </li>
+      <li>
+        <p><strong>Topic</strong>: <code class="language-plaintext highlighter-rouge">AWSConfig_topic</code></p>
+      </li>
+      <li>
+        <p><strong>Input</strong>: <code class="language-plaintext highlighter-rouge">Matched event</code></p>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p>Click <strong>Configure Details</strong> to save these details.</p>
+  </li>
+  <li>
+    <p>Configure a name and description for the rule if desired. Ensure the
+<strong>Enabled</strong> checkbox is selected for <strong>State</strong>.</p>
+  </li>
+  <li>
+    <p>Click <strong>Create rule</strong> to save the CloudWatch rule.</p>
+  </li>
+</ol>
+
+<p>EC2 can now automatically refresh events in ManageIQ.</p>
+
+<h2 id="adding-amazon-cloud-regions">
+<a class="anchor" href="#adding-amazon-cloud-regions" aria-hidden="true"><span class="octicon octicon-link"></span></a>Adding Amazon Cloud Regions</h2>
+
+<p>ManageIQ allows administrators to add Amazon cloud regions on
+the appliance server. You can use this capability to add new regions that have been
+set up since ManageIQ was released.  Once adding the region it will be
+available when creating a new Amazon EC2 provider.</p>
+
+<ol>
+  <li>
+    <p>Click <img src="../../images/config-gear.png" alt="config gear"> (<strong>Configuration</strong>).</p>
+  </li>
+  <li>
+    <p>Click on the <strong>Settings</strong> accordion, then click <strong>ManageIQ Region</strong> at the top.</p>
+  </li>
+  <li>
+    <p>Click on the <strong>Advanced</strong> tab.</p>
+  </li>
+  <li>
+    <p>Search for <code class="language-plaintext highlighter-rouge">:ems_amazon:</code>, and enter the regions you want to add
+under <code class="language-plaintext highlighter-rouge">:additional_regions:</code>.</p>
+
+    <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code>Example. To add hypothetical `lunar-base-1` `lunar-base-2` regions:
+
+:ems_amazon:
+  :additional_regions:
+    :lunar-base-1:
+      :name: Lunar Base 1
+      :hostname: ec2.lunar-base-1.amazonaws.com
+      :description: Lunar Base 1
+    :lunar-base-2:
+      :name: Lunar Base 2
+      :hostname: ec2.lunar-base-2.amazonaws.com
+      :description: Lunar Base 2
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+<h2 id="disabling-amazon-cloud-regions">
+<a class="anchor" href="#disabling-amazon-cloud-regions" aria-hidden="true"><span class="octicon octicon-link"></span></a>Disabling Amazon Cloud Regions</h2>
+
+<p>ManageIQ allows administrators to disable Amazon cloud regions on
+the appliance server. Use this capability to disable certain classified
+regions like AWS GovCloud. Once disabled, the region will not be
+available when adding an Amazon EC2 provider.</p>
+
+<ol>
+  <li>
+    <p>Click <img src="../../images/config-gear.png" alt="config gear"> (<strong>Configuration</strong>).</p>
+  </li>
+  <li>
+    <p>Click on the <strong>Settings</strong> accordion, then click <strong>Zones</strong>.</p>
+  </li>
+  <li>
+    <p>Click the zone where the ManageIQ server is located,
+then click on the EVM server.</p>
+  </li>
+  <li>
+    <p>Click on the <strong>Advanced</strong> tab.</p>
+  </li>
+  <li>
+    <p>Search for <code class="language-plaintext highlighter-rouge">:ems_amazon:</code>, and enter the regions you want to disable
+under <code class="language-plaintext highlighter-rouge">:disabled_regions:</code>.</p>
+
+    <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code>Example. To disable the `ap-northeast-1` region:
+
+:ems_amazon:
+  :disabled_regions:
+  - us-gov-west-1
+  - ap-northeast-1
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+

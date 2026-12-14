@@ -1,0 +1,122 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h3"><a href="#delete-provider">Delete Provider</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#deleting-a-single-provider">Deleting a single Provider</a>
+<ul>
+<li class="toc-entry toc-h5"><a href="#request">Request:</a></li>
+<li class="toc-entry toc-h5"><a href="#response">Response:</a></li>
+<li class="toc-entry toc-h5"><a href="#request-1">Request:</a></li>
+<li class="toc-entry toc-h5"><a href="#response-1">Response:</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h4"><a href="#deleting-multiple-providers">Deleting multiple Providers</a>
+<ul>
+<li class="toc-entry toc-h5"><a href="#request-2">Request:</a></li>
+<li class="toc-entry toc-h5"><a href="#response-2">Response:</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul><h3 id="delete-provider">
+<a class="anchor" href="#delete-provider" aria-hidden="true"><span class="octicon octicon-link"></span></a>Delete Provider</h3>
+
+<h4 id="deleting-a-single-provider">
+<a class="anchor" href="#deleting-a-single-provider" aria-hidden="true"><span class="octicon octicon-link"></span></a>Deleting a single Provider</h4>
+
+<h5 id="request">
+<a class="anchor" href="#request" aria-hidden="true"><span class="octicon octicon-link"></span></a>Request:</h5>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>DELETE /api/provider/105
+</code></pre></div></div>
+
+<p>Or via the delete action as follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/provider/105
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"delete"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h5 id="response">
+<a class="anchor" href="#response" aria-hidden="true"><span class="octicon octicon-link"></span></a>Response:</h5>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"success"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Provider id:106 name:'rhevm102' deleting"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"task_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"625"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"task_href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/tasks/625"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/providers/106"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p><strong>Note:</strong></p>
+
+<p>Delete actions are done asynchronously as it could take a while to complete. The delete task can be queried if needed as follows</p>
+
+<h5 id="request-1">
+<a class="anchor" href="#request-1" aria-hidden="true"><span class="octicon octicon-link"></span></a>Request:</h5>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/tasks/625
+</code></pre></div></div>
+
+<h5 id="response-1">
+<a class="anchor" href="#response-1" aria-hidden="true"><span class="octicon octicon-link"></span></a>Response:</h5>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/tasks/625"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"625"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Provider id:106 name:'rhevm102' deleting"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Finished"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Ok"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Task completed successfully"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"userid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"admin"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"created_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2015-05-06T14:02:26Z"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"updated_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2015-05-06T14:02:32Z"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="deleting-multiple-providers">
+<a class="anchor" href="#deleting-multiple-providers" aria-hidden="true"><span class="octicon octicon-link"></span></a>Deleting multiple Providers</h4>
+
+<h5 id="request-2">
+<a class="anchor" href="#request-2" aria-hidden="true"><span class="octicon octicon-link"></span></a>Request:</h5>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/providers
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"delete"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/providers/107"</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/providers/108"</span><span class="w"> </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h5 id="response-2">
+<a class="anchor" href="#response-2" aria-hidden="true"><span class="octicon octicon-link"></span></a>Response:</h5>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"results"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"success"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Provider id:107 name:'rhevm102' deleting"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"task_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"626"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"task_href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/tasks/626"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/providers/107"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"success"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Provider id:108 name:'rhevm103' deleting"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"task_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"627"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"task_href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/tasks/627"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/providers/108"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+

@@ -1,0 +1,403 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#introduction">Introduction</a></li>
+<li class="toc-entry toc-h2"><a href="#integration-with-aws-cloudformation-and-openstack-heat">Integration with AWS CloudFormation and OpenStack Heat</a></li>
+<li class="toc-entry toc-h2"><a href="#cloud-orchestration">Cloud Orchestration</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#adding-a-new-orchestration-template">Adding a New Orchestration Template</a></li>
+<li class="toc-entry toc-h3"><a href="#editing-orchestration-templates">Editing Orchestration Templates</a></li>
+<li class="toc-entry toc-h3"><a href="#copying-orchestration-templates">Copying Orchestration Templates</a></li>
+<li class="toc-entry toc-h3"><a href="#deleting-orchestration-templates">Deleting Orchestration Templates</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#cloudformation-provisioning-via-services">CloudFormation Provisioning via Services</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#adding-a-new-catalog">Adding a New Catalog</a></li>
+<li class="toc-entry toc-h3"><a href="#adding-a-new-service-dialog">Adding a New Service Dialog</a></li>
+<li class="toc-entry toc-h3"><a href="#adding-a-new-catalog-item">Adding a New Catalog Item</a></li>
+<li class="toc-entry toc-h3"><a href="#ordering-service">Ordering Service</a></li>
+<li class="toc-entry toc-h3"><a href="#orchestration-stacks">Orchestration Stacks</a></li>
+</ul>
+</li>
+</ul><h2 id="introduction">
+<a class="anchor" href="#introduction" aria-hidden="true"><span class="octicon octicon-link"></span></a>Introduction</h2>
+
+<p>AWS CloudFormation enables users to orchestrate the instantiation of
+multi-instance services via templates. You can use CloudFormation’s
+sample templates or create your own templates to describe the AWS
+resources, and any associated dependencies or runtime parameters,
+required to run your applications. Similarly, you can configure and
+monitor cloud resources in Red Hat Enterprise Linux OpenStack Platform
+using the Orchestration service. The Orchestration service provides a
+framework through which you can define an instance’s resource parameters
+(for example, floating IPs, volumes, or security groups) and properties
+(for example, key pairs, image to be used, or flavor) using OpenStack
+Heat templates.</p>
+
+<p>Instances deployed using templates through the orchestration service are
+known as stacks. A user can author the stack templates, or can upload
+them from other sources. ManageIQ has enabled CloudFormation and
+Heat integration, and now allows you to launch, delete, and update
+stacks using the dashboard.</p>
+
+<h2 id="integration-with-aws-cloudformation-and-openstack-heat">
+<a class="anchor" href="#integration-with-aws-cloudformation-and-openstack-heat" aria-hidden="true"><span class="octicon octicon-link"></span></a>Integration with AWS CloudFormation and OpenStack Heat</h2>
+
+<p>ManageIQ integration with AWS CloudFormation and OpenStack Heat
+provides an ability to:</p>
+
+<ul>
+  <li>
+    <p>Inventory all <strong>AWS CloudFormation</strong> and <strong>OpenStack Heat</strong> stacks
+and elements into <strong>CFME’s VMDB</strong>.</p>
+  </li>
+  <li>
+    <p>Model the relationships of instances to their stacks, inclusive of
+the UI. Example, selecting an instance within a region that is
+within a stack, the UI shows this on the standard instance view.</p>
+  </li>
+  <li>
+    <p>Model the stack and its elements in the UI.</p>
+  </li>
+</ul>
+
+<p><strong>Note:</strong></p>
+
+<p>When importing a template into ManageIQ, the selected elements are converted according to their type. For example, lists convert to list boxes, and single items convert to text boxes.</p>
+
+<h2 id="cloud-orchestration">
+<a class="anchor" href="#cloud-orchestration" aria-hidden="true"><span class="octicon octicon-link"></span></a>Cloud Orchestration</h2>
+
+<p>Cloud Orchestration is a service that allows you to create, update and
+manage cloud resources and their software components as a single unit
+and then deploy them in an automated, repeatable way through a template.
+Templates use a human-readable syntax and can be defined in text files
+(thereby allowing users to check them into version control). Templates
+allow you to easily deploy and re-configure infrastructure for
+applications within your cloud. A user can author the stack templates,
+or can upload them from other sources.</p>
+
+<h3 id="adding-a-new-orchestration-template">
+<a class="anchor" href="#adding-a-new-orchestration-template" aria-hidden="true"><span class="octicon octicon-link"></span></a>Adding a New Orchestration Template</h3>
+
+<p>Use this procedure to add new orchestration templates using the
+dashboard UI.</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Services &gt; Catalogs</strong> and select <strong>Orchestration Templates</strong> in the accordion menu.</p>
+  </li>
+  <li>
+    <p>Click <strong>Configuration</strong>, then
+click <img src="../images/1848.png" alt="Green_Plus_Sign"> <strong>Create a new
+Orchestration Template</strong>. The <strong>Adding a new Orchestration
+Template</strong> window is displayed.
+<img src="../images/7148.png" alt="Adding_a_new_Orchestration_Template"></p>
+  </li>
+  <li>
+    <p>In <strong>Name</strong>, enter a name for the new template.</p>
+  </li>
+  <li>
+    <p>In <strong>Description</strong>, enter a description for the template. Select
+Amazon CloudFormation or OpenStack Heat from the <strong>Template Type</strong>
+list. The default is Amazon CloudFormation.</p>
+  </li>
+  <li>
+    <p>You can select the <strong>Draft box</strong> to create a draft template.</p>
+  </li>
+  <li>
+    <p>Define your new template following the specification structure of
+the selected <strong>Template Type</strong>.</p>
+  </li>
+  <li>
+    <p>Click <strong>Add</strong>.</p>
+  </li>
+</ol>
+
+<h3 id="editing-orchestration-templates">
+<a class="anchor" href="#editing-orchestration-templates" aria-hidden="true"><span class="octicon octicon-link"></span></a>Editing Orchestration Templates</h3>
+
+<p>Use this procedure to edit orchestration templates using the dashboard
+UI.</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Services &gt; Catalogs</strong> and select <strong>Orchestration Templates</strong> in the accordion menu.</p>
+  </li>
+  <li>
+    <p>Select the orchestration template you want to edit from the <strong>All Orchestration Templates</strong> list.</p>
+  </li>
+  <li>
+    <p>Click <strong>Configuration</strong>, then
+click <img src="../images/1851.png" alt="Edit_Sign"> <strong>Edit selected Orchestration
+Template</strong>. The <strong>Edit selected Orchestration Template</strong> window is
+displayed.</p>
+  </li>
+  <li>
+    <p>You can only edit the <strong>Name</strong> and <strong>Description</strong> of a read-only
+template as there can be stacks associated with the selected
+template. For templates that are not read-only, you can edit all
+content in the template as required.</p>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+<h3 id="copying-orchestration-templates">
+<a class="anchor" href="#copying-orchestration-templates" aria-hidden="true"><span class="octicon octicon-link"></span></a>Copying Orchestration Templates</h3>
+
+<p>Use this procedure to copy an orchestration template to create a new
+template.</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Services &gt; Catalogs</strong> and select <strong>Orchestration Templates</strong> in the accordion menu.</p>
+  </li>
+  <li>
+    <p>Click <strong>Configuration</strong>, then
+click <img src="../images/1859.png" alt="Copy"> <strong>Copy selected Orchestration
+Template</strong>. The <strong>Copy selected Orchestration Template</strong> window is
+displayed.</p>
+  </li>
+  <li>
+    <p>You can copy the selected template to create a new template, and include the changes as required.</p>
+
+    <p><strong>Note:</strong></p>
+
+    <p>In order to create the new template its content must be unique.</p>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+<h3 id="deleting-orchestration-templates">
+<a class="anchor" href="#deleting-orchestration-templates" aria-hidden="true"><span class="octicon octicon-link"></span></a>Deleting Orchestration Templates</h3>
+
+<p>Use this procedure to delete orchestration templates using the dashboard
+UI.</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Services &gt; Catalogs</strong> and select <strong>Orchestration
+Templates</strong> in the accordion menu.</p>
+  </li>
+  <li>
+    <p>Select the orchestration template you want to delete from the <strong>All
+Orchestration Templates</strong> list.</p>
+  </li>
+  <li>
+    <p>Click <strong>Configuration</strong>, then
+click <img src="../images/1861.png" alt="Delete"> <strong>Remove selected Orchestration
+Template from Inventory</strong>.</p>
+  </li>
+  <li>
+    <p>A warning window to confirm the permanent removal of the selected
+item from the VMDB appears.</p>
+  </li>
+  <li>
+    <p>Click <strong>OK</strong>.</p>
+  </li>
+</ol>
+
+<p>This instantly deletes the selected orchestration template. Note that
+only non read-only templates can be removed.</p>
+
+<h2 id="cloudformation-provisioning-via-services">
+<a class="anchor" href="#cloudformation-provisioning-via-services" aria-hidden="true"><span class="octicon octicon-link"></span></a>CloudFormation Provisioning via Services</h2>
+
+<p>After creating your template, you can add it as a catalog item to the
+<strong>Service Catalog</strong>. <strong>Stacks</strong> can then be created from templates and
+launched from the <strong>Service Catalog</strong>.</p>
+
+<h3 id="adding-a-new-catalog">
+<a class="anchor" href="#adding-a-new-catalog" aria-hidden="true"><span class="octicon octicon-link"></span></a>Adding a New Catalog</h3>
+
+<p>Use this procedure to add a new catalog using the dashboard UI.</p>
+
+<p><img src="../images/7149.png" alt="Adding_a_New_Catalog"></p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Services &gt; Catalogs</strong> and select <strong>Catalogs</strong> in the
+accordion menu.</p>
+  </li>
+  <li>
+    <p>Click <strong>Configuration</strong>, then
+click <img src="../images/1848.png" alt="Green_Plus_Sign"> <strong>Add a New Catalog</strong>.
+The <strong>Adding a new Catalog</strong> window is displayed.</p>
+  </li>
+  <li>
+    <p>In <strong>Basic Info</strong>, add <strong>Name</strong> and <strong>Description</strong> for the new
+catalog.</p>
+  </li>
+  <li>
+    <p>You can assign catalog items in <strong>Assign Catalog Item</strong>.</p>
+  </li>
+  <li>
+    <p>Click <strong>Add</strong>.</p>
+  </li>
+</ol>
+
+<h3 id="adding-a-new-service-dialog">
+<a class="anchor" href="#adding-a-new-service-dialog" aria-hidden="true"><span class="octicon octicon-link"></span></a>Adding a New Service Dialog</h3>
+
+<p>Use this procedure to add a new service dialog based on the input
+parameters defined in the orchestration template.</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Services &gt; Catalogs</strong> and click <strong>Orchestration
+Templates</strong> in the accordion menu.</p>
+  </li>
+  <li>
+    <p>From <strong>All Orchestration Templates</strong>, select the orchestration
+template you want to create a service dialog from.</p>
+  </li>
+  <li>
+    <p>Click <strong>Configuration</strong>, then
+click <img src="../images/1848.png" alt="Green_Plus_Sign"> <strong>Create Service
+Dialog</strong> from <strong>Orchestration Template</strong>. The <strong>Adding a new Service
+Dialog from Orchestration Template</strong> window is displayed.
+<img src="../images/7156.png" alt="Adding_a_new_Service_Dialog_from_Orchestration_Template"></p>
+  </li>
+  <li>
+    <p>In <strong>Service Dialog Information</strong>, add a <strong>Service Dialog Name</strong>.</p>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+<h3 id="adding-a-new-catalog-item">
+<a class="anchor" href="#adding-a-new-catalog-item" aria-hidden="true"><span class="octicon octicon-link"></span></a>Adding a New Catalog Item</h3>
+
+<p>Use this procedure to add a new service catalog item using the dashboard
+UI.</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Services &gt; Catalogs</strong> and select <strong>Catalog Items</strong>
+in the accordion menu.</p>
+  </li>
+  <li>
+    <p>Click <strong>Configuration</strong>, then
+click <img src="../images/1848.png" alt="Green_Plus_Sign"> <strong>Add a New Catalog
+Item</strong>. The <strong>Adding a new Service Catalog Item</strong> window is
+displayed.
+<img src="../images/7146.png" alt="Adding_a_new_Service_Catalog_Item"></p>
+  </li>
+  <li>
+    <p>Choose <strong>Orchestration</strong> from <strong>Catalog Item Type</strong>.</p>
+  </li>
+  <li>
+    <p>In <strong>Basic Info</strong>, add <strong>Name</strong> and <strong>Description</strong>. Select the
+<strong>Display</strong> in <strong>Catalog box</strong>. <img src="../images/7147.png" alt="Basic_Info"></p>
+  </li>
+  <li>
+    <p>Select the <strong>Catalog</strong>, <strong>Dialog</strong>, and <strong>Orchestration Template</strong>
+from their respective list.</p>
+  </li>
+  <li>
+    <p>Select <strong>Provisioning Entry Point</strong>. The default is</p>
+
+    <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code>/Cloud/Orchestration/Provisioning/StateMachines/Provision/default.
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Click <strong>Add</strong>.</p>
+  </li>
+</ol>
+
+<h3 id="ordering-service">
+<a class="anchor" href="#ordering-service" aria-hidden="true"><span class="octicon octicon-link"></span></a>Ordering Service</h3>
+
+<p>Use this procedure to order a service catalog item using the dashboard
+UI.</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Services &gt; Catalogs</strong> and select <strong>Service
+Catalogs</strong> in the accordion menu. From <strong>All Services</strong> catalogs,
+select the <strong>catalog item</strong> that you want to order. The <strong>Service</strong>
+window with the name and description of the service to be ordered is
+displayed. <img src="../images/7172.png" alt="Service_Catalog"></p>
+  </li>
+  <li>
+    <p>Click <strong>Order</strong>. The <strong>Order Service</strong> window with <strong>Options</strong> and
+<strong>Parameter</strong> is displayed. <img src="../images/7173.png" alt="Order_Service"></p>
+  </li>
+  <li>
+    <p>Enter stack name in <strong>Stack Name</strong>.</p>
+  </li>
+  <li>
+    <p>The <strong>On Failure</strong> value is Rollback by default.</p>
+  </li>
+  <li>
+    <p><strong>Timeout</strong> is optional. You can type the number of seconds to
+timeout the provision at the provider side.</p>
+
+    <p><strong>Note:</strong></p>
+
+    <p>The number of seconds get converted (rounded) to minutes when
+ordering the provision through Red Hat Enterprise Linus OpenStack
+Platform. For example, 100 seconds rounds to two minutes.</p>
+  </li>
+  <li>
+    <p>You can use the default parameter values from the template, or enter new values as appropriate.</p>
+
+    <p><strong>Note:</strong></p>
+
+    <p>The Parameters vary per dialog; therefore, the parameters shown in
+the <strong>Order Service</strong> window may or may not exist depending on the
+dialog.</p>
+  </li>
+  <li>
+    <p>Click <strong>Submit</strong>.</p>
+  </li>
+</ol>
+
+<p>The order request is submitted. After a request has been approved, the
+various stages of fulfillment are executed. You can see the progress
+status of the provisioning process in menu:Services[Requests].</p>
+
+<h3 id="orchestration-stacks">
+<a class="anchor" href="#orchestration-stacks" aria-hidden="true"><span class="octicon octicon-link"></span></a>Orchestration Stacks</h3>
+
+<p>After ordering a service, you can see the progress state of the
+provisioning process in menu:Services[Requests].</p>
+
+<ol>
+  <li>
+    <p>Initially, the <strong>Request State</strong> shows <strong>Pending</strong> with its
+<strong>Approval State</strong> as <strong>Pending Approval</strong>.
+<img src="../images/7177.png" alt="Requests"></p>
+  </li>
+  <li>
+    <p>After the request is <strong>Approved</strong>, the various stages of fulfillment
+are executed, and reflect accordingly under <strong>Request State</strong>.
+<img src="../images/7178.png" alt="Request_State">
+<img src="../images/7179.png" alt="Request_State"></p>
+  </li>
+  <li>
+    <p>After the <strong>Request State</strong> is <strong>Finished</strong>, you can see the stack
+entry created in menu:Compute[Clouds &gt; Stacks]. In the screen
+capture below, you can see the heat-stack we created from the
+catalog item ordered from the <strong>Service Catalog</strong> as shown in the
+previous section. <img src="../images/7180.png" alt="Catalog_Item_State"></p>
+  </li>
+  <li>
+    <p>You can click on the stack to see a summary of its properties and
+relationships, and the instance(s) included in the stack. You can
+click on the instance(s) to see all instance details.
+<img src="../images/7181.png" alt="Stack_Summary"></p>
+  </li>
+</ol>
+
+<p>You have now deployed instances and its associated collection of
+resources (called a stack) using an orchestration template.</p>
+
+

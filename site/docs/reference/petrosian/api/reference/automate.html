@@ -1,0 +1,380 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#automate">Automate</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#usage">Usage</a></li>
+<li class="toc-entry toc-h3"><a href="#querying-domains">Querying Domains</a></li>
+<li class="toc-entry toc-h3"><a href="#querying-by-fully-qualified-name">Querying By Fully Qualified Name</a></li>
+<li class="toc-entry toc-h3"><a href="#querying-first-level-children-nodes">Querying First Level Children Nodes</a></li>
+<li class="toc-entry toc-h3"><a href="#querying-subtree">Querying Subtree</a></li>
+<li class="toc-entry toc-h3"><a href="#querying-state-machines-subtree">Querying State Machines Subtree</a></li>
+</ul>
+</li>
+</ul><h2 id="automate">
+<a class="anchor" href="#automate" aria-hidden="true"><span class="octicon octicon-link"></span></a>Automate</h2>
+
+<p>Querying the Automate model is provided via the following entrypoint:</p>
+
+<pre><code class="language-data">/api/automate
+</code></pre>
+
+<ul>
+  <li>
+    <p><a href="#usage">Usage</a></p>
+  </li>
+  <li>
+    <p><a href="#query-domains">Querying Domains</a></p>
+  </li>
+  <li>
+    <p><a href="#query-by-fqname">Querying By Fully Qualified Name</a></p>
+  </li>
+  <li>
+    <p><a href="#query-children">Querying First Level Children Nodes</a></p>
+  </li>
+  <li>
+    <p><a href="#query-subtree">Querying Subtree</a></p>
+  </li>
+  <li>
+    <p><a href="#query-state-machines-subtree">Querying State Machines Subtree</a></p>
+  </li>
+</ul>
+
+<h3 id="usage">
+<a class="anchor" href="#usage" aria-hidden="true"><span class="octicon octicon-link"></span></a>Usage</h3>
+
+<p>Querying the Automate Model via /api/automate allows queries of:</p>
+
+<ul>
+  <li>
+    <p>top level Automate Domains</p>
+  </li>
+  <li>
+    <p>any object in the Automate Model</p>
+  </li>
+  <li>
+    <p>arbitrary depth via the <strong>depth</strong> parameter</p>
+  </li>
+</ul>
+
+<table>
+  <thead>
+    <tr>
+      <th>depth value</th>
+      <th>data returned</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Just node itself</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Node itself plus its first level children nodes</td>
+    </tr>
+    <tr>
+      <td>#</td>
+      <td>Node itself plus # levels of children nodes</td>
+    </tr>
+    <tr>
+      <td>-1</td>
+      <td>Node itself plus the whole subtree underneath it</td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li>Automate model object tree to include state machine endpoints via
+the <strong>search_options</strong> parameter with value <strong>state_machines</strong>
+</li>
+</ul>
+
+<p>Example queries:</p>
+
+<pre><code class="language-data">GET /api/automate
+GET /api/automate/manageiq
+GET /api/automate/manageiq?depth=2
+GET /api/automate/manageiq?depth=-1&amp;search_options=state_machines
+</code></pre>
+
+<h3 id="querying-domains">
+<a class="anchor" href="#querying-domains" aria-hidden="true"><span class="octicon octicon-link"></span></a>Querying Domains</h3>
+
+<p>Querying the Automate Domains can be done via GET on the /api/automate
+entrypoint as follows:</p>
+
+<pre><code class="language-data">GET /api/automate
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"automate"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"subcount"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"fqname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/ManageIQ"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"domain_fqname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"klass"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MiqAeDomain"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2352"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ManageIQ"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"created_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2016-10-31T14:58:09Z"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"updated_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2016-10-31T14:58:09Z"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Base domain"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"updated_by"</span><span class="p">:</span><span class="w"> </span><span class="s2">"system"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"priority"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"tenant_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"system"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="err">...</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p><strong>Note:</strong></p>
+
+<p>The fqname is always returned by this query</p>
+
+<p>If desired a sub-set of attributes can be asked via as follows:</p>
+
+<pre><code class="language-data">GET /api/automate?attributes=name,source
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"automate"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"subcount"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"fqname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/ManageIQ"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ManageIQ"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"source"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"system"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="err">...</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="querying-by-fully-qualified-name">
+<a class="anchor" href="#querying-by-fully-qualified-name" aria-hidden="true"><span class="octicon octicon-link"></span></a>Querying By Fully Qualified Name</h3>
+
+<p>Querying any object in the Automate Model by its fully qualified name as
+follows:</p>
+
+<p><strong>Note:</strong></p>
+
+<p>The fqname in the query is <em>not</em> case sensitive</p>
+
+<pre><code class="language-data">GET /api/automate/manageiq
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"automate"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"subcount"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"fqname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/ManageIQ"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"domain_fqname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"klass"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MiqAeDomain"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2352"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ManageIQ"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"created_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2016-10-31T14:58:09Z"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"updated_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2016-10-31T14:58:09Z"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Base domain"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"updated_by"</span><span class="p">:</span><span class="w"> </span><span class="s2">"system"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"priority"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"tenant_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"system"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Another example showing fetching an automate class object:</p>
+
+<pre><code class="language-data">GET /api/automate/manageiq/system/request
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"automate"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"subcount"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"fqname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/ManageIQ/System/Request"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"domain_fqname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/System/Request"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"klass"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MiqAeClass"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"75"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Automation Requests"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Request"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"created_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2015-12-09T20:56:44Z"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"updated_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2015-12-09T20:56:44Z"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"namespace_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"41"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"updated_by"</span><span class="p">:</span><span class="w"> </span><span class="s2">"system"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Automate model nodes returned include both:</p>
+
+<ul>
+  <li>
+    <p><strong>fqname</strong>: the fully qualified name of the node which is rooted at
+/.</p>
+
+    <ul>
+      <li>i.e. /ManageIQ/System/Request</li>
+    </ul>
+  </li>
+  <li>
+    <p><strong>domain_fqname</strong>: the fully qualified name of the node rooted at
+the domain, which is <strong>fqname</strong> without the Domain prefix</p>
+
+    <ul>
+      <li>i.e. /System/Request</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="querying-first-level-children-nodes">
+<a class="anchor" href="#querying-first-level-children-nodes" aria-hidden="true"><span class="octicon octicon-link"></span></a>Querying First Level Children Nodes</h3>
+
+<p>When specifying a depth of 1, the Automate model node and its first
+level children nodes are returned.</p>
+
+<p>In this example, we are asking for the /ManageIQ Domain and its direct
+children nodes.</p>
+
+<pre><code class="language-data">GET /api/automate/manageiq?depth=1&amp;attributes=domain_fqname,klass
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"automate"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"subcount"</span><span class="p">:</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"fqname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/ManageIQ"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"domain_fqname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"klass"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MiqAeDomain"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"fqname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/ManageIQ/System"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"domain_fqname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/System"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"klass"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MiqAeNamespace"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"fqname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/ManageIQ/Service"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"domain_fqname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/Service"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"klass"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MiqAeNamespace"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"fqname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/ManageIQ/Infrastructure"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"domain_fqname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/Infrastructure"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"klass"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MiqAeNamespace"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"fqname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/ManageIQ/GenericObject"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"domain_fqname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/GenericObject"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"klass"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MiqAeNamespace"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"fqname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/ManageIQ/Deployment"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"domain_fqname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/Deployment"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"klass"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MiqAeNamespace"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"fqname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/ManageIQ/Control"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"domain_fqname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/Control"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"klass"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MiqAeNamespace"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"fqname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/ManageIQ/ConfigurationManagement"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"domain_fqname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/ConfigurationManagement"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"klass"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MiqAeNamespace"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"fqname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/ManageIQ/Cloud"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"domain_fqname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/Cloud"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"klass"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MiqAeNamespace"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="querying-subtree">
+<a class="anchor" href="#querying-subtree" aria-hidden="true"><span class="octicon octicon-link"></span></a>Querying Subtree</h3>
+
+<p>When specifying a depth of -1, the Automate model node and all of the
+nodes underneath it are returned.</p>
+
+<pre><code class="language-data">GET /api/automate/manageiq?depth=-1&amp;attributes=klass
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"automate"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"subcount"</span><span class="p">:</span><span class="w"> </span><span class="mi">935</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"fqname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/ManageIQ"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"klass"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MiqAeDomain"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"fqname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/ManageIQ/System"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"klass"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MiqAeNamespace"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"fqname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/ManageIQ/System/Event"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"klass"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MiqAeNamespace"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"fqname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/ManageIQ/System/Event/RequestEvent"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"klass"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MiqAeNamespace"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="err">...</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="querying-state-machines-subtree">
+<a class="anchor" href="#querying-state-machines-subtree" aria-hidden="true"><span class="octicon octicon-link"></span></a>Querying State Machines Subtree</h3>
+
+<p>In this example, we are querying the ManageIQ Automate Domain model tree
+but only asking for branches that include state machine nodes.</p>
+
+<pre><code class="language-data">GET /api/automate/manageiq?depth=-1&amp;attributes=domain_fqname,klass&amp;search_options=state_machines
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"automate"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"subcount"</span><span class="p">:</span><span class="w"> </span><span class="mi">104</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"fqname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/ManageIQ"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"domain_fqname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"klass"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MiqAeDomain"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"fqname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/ManageIQ/System"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"domain_fqname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/System"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"klass"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MiqAeNamespace"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"fqname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/ManageIQ/System/CommonMethods"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"domain_fqname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/System/CommonMethods"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"klass"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MiqAeNamespace"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"fqname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/ManageIQ/System/CommonMethods/QuotaStateMachine"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"domain_fqname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/System/CommonMethods/QuotaStateMachine"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"klass"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MiqAeClass"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"fqname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/ManageIQ/System/CommonMethods/QuotaStateMachine/quota"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"domain_fqname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/System/CommonMethods/QuotaStateMachine/quota"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"klass"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MiqAeInstance"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="err">...</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+

@@ -1,0 +1,179 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#settings-management">Settings Management</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#querying-settings">Querying Settings</a></li>
+<li class="toc-entry toc-h3"><a href="#updating-settings">Updating Settings</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#request">Request:</a></li>
+<li class="toc-entry toc-h4"><a href="#response">Response:</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#deleting-settings">Deleting Settings</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#example">Example:</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul><h2 id="settings-management">
+<a class="anchor" href="#settings-management" aria-hidden="true"><span class="octicon octicon-link"></span></a>Settings Management</h2>
+
+<p>Management of advanced settings is available on servers, zones and
+regions. They are provided with the following collection:</p>
+
+<pre><code class="language-data">/api/settings
+</code></pre>
+
+<p>for the server processing the API, or for a particular server, zone or
+region as follows:</p>
+
+<pre><code class="language-data">/api/servers/:id/settings
+</code></pre>
+
+<pre><code class="language-data">/api/zones/:id/settings
+</code></pre>
+
+<pre><code class="language-data">/api/regions/:id/settings
+</code></pre>
+
+<p>The following actions are available with advanced settings:</p>
+
+<ul>
+  <li>
+    <p><a href="#querying-settings">Querying Settings</a></p>
+  </li>
+  <li>
+    <p><a href="#updating-settings">Updating Settings</a></p>
+  </li>
+  <li>
+    <p><a href="#deleting-settings">Deleting Settings</a></p>
+  </li>
+</ul>
+
+<h3 id="querying-settings">
+<a class="anchor" href="#querying-settings" aria-hidden="true"><span class="octicon octicon-link"></span></a>Querying Settings</h3>
+
+<p>Settings can be queried as follows:</p>
+
+<pre><code class="language-data">GET /api/servers
+</code></pre>
+
+<pre><code class="language-data">GET /api/servers/:id/settings
+</code></pre>
+
+<pre><code class="language-data">GET /api/zones/:id/settings
+</code></pre>
+
+<pre><code class="language-data">GET /api/regions/:id/settings
+</code></pre>
+
+<p><strong>Note:</strong></p>
+
+<div class="title">
+
+Authorization
+
+</div>
+
+<ul>
+  <li>
+    <p>For users with an <em>EvmGroup-super_administrator</em> role, the complete advanced settings are returned.</p>
+  </li>
+  <li>
+    <p>For users with roles that include the <em>Configuration Settings</em> feature, only a whitelisted set of settings are returned.</p>
+  </li>
+  <li>
+    <p>Requests from all other users will be rejected with a Forbidden error.</p>
+  </li>
+</ul>
+
+<h3 id="updating-settings">
+<a class="anchor" href="#updating-settings" aria-hidden="true"><span class="octicon octicon-link"></span></a>Updating Settings</h3>
+
+<p>Updating settings can only be performed by users with an
+<em>EvmGroup-super_administrator</em> role.</p>
+
+<p>Updates to settings is available with the HTTP PATCH method as follows:</p>
+
+<pre><code class="language-data">PATCH /api/servers/:id/settings
+</code></pre>
+
+<pre><code class="language-data">PATCH /api/zones/:id/settings
+</code></pre>
+
+<pre><code class="language-data">PATCH /api/regions/:id/settings
+</code></pre>
+
+<p>The following is an example updating the policy_events’s
+purge_window_size:</p>
+
+<h4 id="request">
+<a class="anchor" href="#request" aria-hidden="true"><span class="octicon octicon-link"></span></a>Request:</h4>
+
+<pre><code class="language-data">PATCH /api/servers/1/settings
+</code></pre>
+
+<pre><code class="language-data">{
+  “policy_events” : {
+    “purge_window_size” : 500
+  }
+}
+</code></pre>
+
+<h4 id="response">
+<a class="anchor" href="#response" aria-hidden="true"><span class="octicon octicon-link"></span></a>Response:</h4>
+
+<p>The complete updated settings is returned:</p>
+
+<pre><code class="language-data">{
+  "ems": {
+    "ems_ansible_tower": {
+      "blacklisted_event_names": [
+
+      ],
+  ...
+  “policy_events” : {
+    "history": {
+      "keep_policy_events": "6.months",
+      "purge_window_size": 1000
+    },
+    “purge_window_size” : 500
+  },
+  ...
+}
+</code></pre>
+
+<h3 id="deleting-settings">
+<a class="anchor" href="#deleting-settings" aria-hidden="true"><span class="octicon octicon-link"></span></a>Deleting Settings</h3>
+
+<p>Deleting settings can only be performed by users with an
+<em>EvmGroup-super_administrator</em> role.</p>
+
+<p>Deleting settings is available with the HTTP DELETE method as follows:</p>
+
+<pre><code class="language-data">DELETE /api/servers/:id/settings
+</code></pre>
+
+<pre><code class="language-data">DELETE /api/zones/:id/settings
+</code></pre>
+
+<pre><code class="language-data">DELETE /api/regions/:id/settings
+</code></pre>
+
+<p>Requests must include an array representing the path of the setting to
+delete.</p>
+
+<h4 id="example">
+<a class="anchor" href="#example" aria-hidden="true"><span class="octicon octicon-link"></span></a>Example:</h4>
+
+<pre><code class="language-data">DELETE /api/servers/1/settings
+</code></pre>
+
+<pre><code class="language-data">[ "policy_events", "purge_window_size" ]
+</code></pre>
+
+<p>This request deletes the policy_event’s purge_window_size setting for
+/api/servers/1 and its value would revert to its default.</p>
+
