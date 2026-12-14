@@ -1,0 +1,317 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#service-orders">Service Orders</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#querying-service-orders">Querying Service Orders</a></li>
+<li class="toc-entry toc-h3"><a href="#creating-service-orders-with-multiple-service-requests">Creating Service Orders with multiple service requests</a></li>
+<li class="toc-entry toc-h3"><a href="#adding-service-requests">Adding Service Requests</a></li>
+<li class="toc-entry toc-h3"><a href="#removing-service-requests">Removing Service Requests</a></li>
+<li class="toc-entry toc-h3"><a href="#clearing-service-orders">Clearing Service Orders</a></li>
+<li class="toc-entry toc-h3"><a href="#copying-service-orders">Copying Service Orders</a></li>
+<li class="toc-entry toc-h3"><a href="#deleting-service-orders">Deleting Service Orders</a></li>
+<li class="toc-entry toc-h3"><a href="#ordering-service-orders">Ordering Service Orders</a></li>
+</ul>
+</li>
+</ul><h2 id="service-orders">
+<a class="anchor" href="#service-orders" aria-hidden="true"><span class="octicon octicon-link"></span></a>Service Orders</h2>
+
+<p>The service orders collection and actions are provided for managing
+Shopping Carts and their related service requests.</p>
+
+<pre><code class="language-data">/api/service_orders
+</code></pre>
+
+<p>Available actions on service_orders instances include:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Action</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>create</td>
+      <td>Creating the Shopping Cart</td>
+    </tr>
+    <tr>
+      <td>clear</td>
+      <td>Clearing the Shopping Cart</td>
+    </tr>
+    <tr>
+      <td>order</td>
+      <td>Ordering all service requests in the Shopping Cart</td>
+    </tr>
+    <tr>
+      <td>copy</td>
+      <td>Copying the Shopping Cart</td>
+    </tr>
+    <tr>
+      <td>delete</td>
+      <td>Deleting the Shopping Cart</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Some important points on Shopping Carts:</p>
+
+<ul>
+  <li>
+    <p>There is one and only one shopping cart for the authenticated user</p>
+  </li>
+  <li>
+    <p>A shopping cart is an /api/service_orders resource with a state of
+<strong>cart</strong></p>
+  </li>
+  <li>
+    <p>Shopping carts can be referenced by their resource id or preferably
+via the alphanumeric <strong>cart</strong> identifier.</p>
+  </li>
+  <li>
+    <p>resource id’s need to be used for accessing non-cart service_orders
+states of <strong>wish</strong> list and <strong>ordered</strong></p>
+  </li>
+</ul>
+
+<p>Items to add to a shopping cart are <em>service_requests</em> that are
+specified similarly to when services are ordered from a service
+template.</p>
+
+<ul>
+  <li>
+    <p><a href="#querying-service-orders">Querying Service Orders</a></p>
+  </li>
+  <li>
+    <p><a href="#creating-service-orders">Creating Service Orders</a></p>
+  </li>
+  <li>
+    <p><a href="#adding-service-requests">Adding Service Requests</a></p>
+  </li>
+  <li>
+    <p><a href="#removing-service-requests">Removing Service Requests</a></p>
+  </li>
+  <li>
+    <p><a href="#clearing-service-orders">Clearing Service Orders</a></p>
+  </li>
+  <li>
+    <p><a href="#copying-service-orders">Copying Service Orders</a></p>
+  </li>
+  <li>
+    <p><a href="#deleting-service-orders">Deleting Service Orders</a></p>
+  </li>
+  <li>
+    <p><a href="#ordering-service-orders">Ordering Service Orders</a></p>
+  </li>
+</ul>
+
+<h3 id="querying-service-orders">
+<a class="anchor" href="#querying-service-orders" aria-hidden="true"><span class="octicon octicon-link"></span></a>Querying Service Orders</h3>
+
+<p>All the queries listed here below return the service orders for the
+authenticated user.</p>
+
+<p>Getting all service_orders:</p>
+
+<pre><code class="language-data">GET /api/service_orders
+</code></pre>
+
+<p>Getting the shopping cart:</p>
+
+<pre><code class="language-data">GET /api/service_orders/cart
+</code></pre>
+
+<p>Getting the shopping cart with expanded service_requests:</p>
+
+<pre><code class="language-data">GET /api/service_orders/cart?expand=service_requests,resources
+</code></pre>
+
+<p>Getting the service requests of the shopping cart:</p>
+
+<pre><code class="language-data">GET /api/service_orders/cart/service_requests
+</code></pre>
+
+<h3 id="creating-service-orders-with-multiple-service-requests">
+<a class="anchor" href="#creating-service-orders-with-multiple-service-requests" aria-hidden="true"><span class="octicon octicon-link"></span></a>Creating Service Orders with multiple service requests</h3>
+
+<pre><code class="language-data">POST /api/service_orders
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"service_requests"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"service_template_href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/service_templates/3"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"Basic_Host_Name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"super_vm_a"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"Basic_Host_Ip"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"192.168.120.101"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"service_template_href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/service_templates/3"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"Basic_Host_Name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"super_vm_b"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"Basic_Host_Ip"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"192.168.120.102"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="err">...</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Creating a wish list service_order:</p>
+
+<pre><code class="language-data">POST /api/service_orders
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"state"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"wish"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"service_requests"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"service_template_href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/service_templates/2"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"host_name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"sample_service_order_host_name"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"host_ip"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"192.168.120.101"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="adding-service-requests">
+<a class="anchor" href="#adding-service-requests" aria-hidden="true"><span class="octicon octicon-link"></span></a>Adding Service Requests</h3>
+
+<p>Adding service requests to a shopping cart can be done by either of the
+create methods shown above which will all add the service requests to
+the existing shopping cart:</p>
+
+<pre><code class="language-data">POST /api/service_orders
+</code></pre>
+
+<p>or specifically to the shopping cart or any wish list service_orders
+via its <em>id</em> instead of <strong>cart</strong> as follows:</p>
+
+<pre><code class="language-data">POST /api/service_orders/cart/service_requests
+</code></pre>
+
+<pre><code class="language-data">POST /api/service_orders/:id/service_requests
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"add"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"service_template_href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/service_templates/3"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"Basic_Host_Name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"sample_service_order_host_name_2"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"Basic_Host_Ip"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"192.168.120.102"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"service_template_href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/service_templates/3"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"Basic_Host_Name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"sample_service_order_host_name_3"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"Basic_Host_Bad_Ip"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"192.168.120.103"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="err">...</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p><strong>Note</strong>: * POST /api/service_orders is atomic, requests are validated
+for all requests before adding them. * POST
+/api/service_orders/cart/service_requests will add the requests one by
+one, the action responses have the <strong>success</strong> field for each requests
+reflecting the success or failure of each request.</p>
+
+<h3 id="removing-service-requests">
+<a class="anchor" href="#removing-service-requests" aria-hidden="true"><span class="octicon octicon-link"></span></a>Removing Service Requests</h3>
+
+<p>Removing requests from the shopping cart is available via the <em>remove</em>
+action:</p>
+
+<pre><code class="language-data">POST /api/service_orders/cart/service_requests
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"remove"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/service_orders/6/service_requests/56"</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/service_orders/6/service_requests/57"</span><span class="w"> </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="clearing-service-orders">
+<a class="anchor" href="#clearing-service-orders" aria-hidden="true"><span class="octicon octicon-link"></span></a>Clearing Service Orders</h3>
+
+<p>Clearing the shopping cart can be done via the <em>clear</em> action:</p>
+
+<pre><code class="language-data">POST /api/service_orders/cart
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"clear"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="copying-service-orders">
+<a class="anchor" href="#copying-service-orders" aria-hidden="true"><span class="octicon octicon-link"></span></a>Copying Service Orders</h3>
+
+<p>A service order can be copied into a new service order via the <em>copy</em>
+action:</p>
+
+<pre><code class="language-data">POST /api/service_orders/:id
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+   </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"copy"</span><span class="p">,</span><span class="w">
+   </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"new_service_order_name"</span><span class="w">
+   </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Service orders can also be copied in bulk as follows:</p>
+
+<pre><code class="language-data">POST /api/service_orders/:id
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+   </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"copy"</span><span class="p">,</span><span class="w">
+   </span><span class="nl">"resources"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+      </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/service_orders/1"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"new_service_order_name_1"</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/service_orders/2"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"new_service_order_name_2"</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="err">...</span><span class="w">
+   </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="deleting-service-orders">
+<a class="anchor" href="#deleting-service-orders" aria-hidden="true"><span class="octicon octicon-link"></span></a>Deleting Service Orders</h3>
+
+<p>Deleting the shopping cart can be done via the <em>delete</em> action:</p>
+
+<pre><code class="language-data">POST /api/service_orders/cart
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+   </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"delete"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>or simply via the DELETE method:</p>
+
+<pre><code class="language-data">DELETE /api/service_orders/cart
+</code></pre>
+
+<h3 id="ordering-service-orders">
+<a class="anchor" href="#ordering-service-orders" aria-hidden="true"><span class="octicon octicon-link"></span></a>Ordering Service Orders</h3>
+
+<p>Ordering the shopping cart is done via the <em>order</em> action as follows:</p>
+
+<pre><code class="language-data">POST /api/service_orders/cart
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+   </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"order"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+

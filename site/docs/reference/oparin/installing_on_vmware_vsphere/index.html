@@ -1,0 +1,849 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h1"><a href="#installing-on-vmware-vsphere">Installing on VMware vSphere</a>
+<ul>
+<li class="toc-entry toc-h2"><a href="#installing-manageiq">Installing ManageIQ</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#obtaining-the-appliance">Obtaining the appliance</a></li>
+<li class="toc-entry toc-h3"><a href="#uploading-the-appliance-on-vmware-vsphere">Uploading the Appliance on VMware vSphere</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#configuring-manageiq">Configuring ManageIQ</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#accessing-the-appliance-console">Accessing the Appliance Console</a></li>
+<li class="toc-entry toc-h3"><a href="#configuring-a-database">Configuring a Database</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#configuring-an-external-database">Configuring an External Database</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#configure-messaging">Configure Messaging</a></li>
+<li class="toc-entry toc-h3"><a href="#configuring-a-worker-appliance">Configuring a Worker Appliance</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#additional-configuration-for-appliances-on-vmware-vsphere">Additional Configuration for Appliances on VMware vSphere</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#installing-vmware-vddk-on-manageiq">Installing VMware VDDK on ManageIQ</a></li>
+<li class="toc-entry toc-h3"><a href="#tuning-appliance-performance">Tuning Appliance Performance</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#logging-in-after-installing-manageiq">Logging In After Installing ManageIQ</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#changing-the-default-login-password">Changing the Default Login Password</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-entry toc-h1"><a href="#appendix">Appendix</a></li>
+<li class="toc-entry toc-h1"><a href="#appliance-console-command-line-interface-cli">Appliance Console Command-Line Interface (CLI)</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#database-configuration-options">Database Configuration Options</a></li>
+<li class="toc-entry toc-h4"><a href="#v2_key-options">v2_key Options</a></li>
+<li class="toc-entry toc-h4"><a href="#ipa-server-options">IPA Server Options</a></li>
+<li class="toc-entry toc-h4"><a href="#certificate-options">Certificate Options</a></li>
+<li class="toc-entry toc-h4"><a href="#other-options">Other Options</a></li>
+</ul>
+</li>
+</ul><h1 id="installing-on-vmware-vsphere">
+<a class="anchor" href="#installing-on-vmware-vsphere" aria-hidden="true"><span class="octicon octicon-link"></span></a>Installing on VMware vSphere</h1>
+
+<h2 id="installing-manageiq">
+<a class="anchor" href="#installing-manageiq" aria-hidden="true"><span class="octicon octicon-link"></span></a>Installing ManageIQ</h2>
+
+<p>Installing ManageIQ consists of the following steps:</p>
+
+<ol>
+  <li>
+    <p>Downloading the appliance for your environment as a virtual machine
+image template.</p>
+  </li>
+  <li>
+    <p>Setting up a virtual machine based on the appliance.</p>
+  </li>
+  <li>
+    <p>Configuring the ManageIQ appliance.</p>
+  </li>
+</ol>
+
+<p>After you have completed all the procedures in this guide, you will have
+a working environment on which additional customizations and
+configurations can be performed.</p>
+
+<h3 id="obtaining-the-appliance">
+<a class="anchor" href="#obtaining-the-appliance" aria-hidden="true"><span class="octicon octicon-link"></span></a>Obtaining the appliance</h3>
+
+<h3 id="uploading-the-appliance-on-vmware-vsphere">
+<a class="anchor" href="#uploading-the-appliance-on-vmware-vsphere" aria-hidden="true"><span class="octicon octicon-link"></span></a>Uploading the Appliance on VMware vSphere</h3>
+
+<p>Uploading the ManageIQ appliance file onto VMware vSphere systems
+has the following requirements:</p>
+
+<ul>
+  <li>
+    <p>44 GB of space on the chosen vSphere datastore.</p>
+  </li>
+  <li>
+    <p>12 GB RAM.</p>
+  </li>
+  <li>
+    <p>4 VCPUs.</p>
+  </li>
+  <li>
+    <p>Administrator access to the vSphere Client.</p>
+  </li>
+  <li>
+    <p>Depending on your infrastructure, allow time for the upload.</p>
+  </li>
+</ul>
+
+<p><strong>Note:</strong></p>
+
+<p>These are the procedural steps as of the time of writing. For more
+information, consult the “Deploying an OVF or OVA Template” topic in the <a href="https://docs.vmware.com/en/VMware-vSphere/7.0/com.vmware.vsphere.vm_admin.doc/GUID-17BEDA21-43F6-41F4-8FB2-E01D275FE9B4.html">VMware documentation</a>.</p>
+
+<p>Use the following procedure to upload the ManageIQ appliance OVF template from your local file system using the vSphere Client.</p>
+
+<ol>
+  <li>
+    <p>In the vSphere Client, select menu:File[Deploy OVF Template]. The
+Deploy OVF Template wizard appears.</p>
+  </li>
+  <li>
+    <p>Specify the source location and click <strong>Next</strong>.</p>
+
+    <ul>
+      <li>
+        <p>Select <strong>Deploy from File</strong> to browse your file system for the
+OVF template, for example <code class="language-plaintext highlighter-rouge">manageiq-vsphere-ivanchuk-4.ova</code>.</p>
+      </li>
+      <li>
+        <p>Select <strong>Deploy from URL</strong> to specify a URL to an OVF template
+located on the internet.</p>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p>View the <strong>OVF Template Details</strong> page and click <strong>Next</strong>.</p>
+  </li>
+  <li>
+    <p>Select the deployment configuration from the drop-down menu and
+click <strong>Next</strong>. The option selected typically controls the memory
+settings, number of CPUs and reservations, and application-level
+configuration parameters.</p>
+  </li>
+  <li>
+    <p>Select the host or cluster on which you want to deploy the OVF
+template and click <strong>Next</strong>.</p>
+  </li>
+  <li>
+    <p>Select the host on which you want to run the appliance, and click <strong>Next</strong>.</p>
+  </li>
+  <li>
+    <p>Navigate to, and select the resource pool where you want to run the
+ManageIQ appliance and click <strong>Next</strong>.</p>
+  </li>
+  <li>
+    <p>Select a datastore to store the deployed ManageIQ appliance,
+and click Next. Ensure to select a datastore large enough to
+accommodate the virtual machine and all of its virtual disk files.</p>
+  </li>
+  <li>
+    <p>Select the disk format to store the virtual machine virtual disks,
+and click <strong>Next</strong>.</p>
+
+    <ul>
+      <li>
+        <p>Select <strong>Thin Provisioned</strong> if the storage is allocated on
+demand as data is written to the virtual disks.</p>
+      </li>
+      <li>
+        <p>Select <strong>Thick Provisioned</strong> if all storage is immediately
+allocated.</p>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p>For each network specified in the OVF template, select a network by
+right-clicking the <strong>Destination Network</strong> column in your
+infrastructure to set up the network mapping and click <strong>Next</strong>.</p>
+  </li>
+  <li>
+    <p>The <strong>IP Allocation</strong> page does not require any configuration
+changes. Leave the default settings in the <strong>IP Allocation</strong> page
+and click <strong>Next</strong>.</p>
+  </li>
+  <li>
+    <p>Set the user-configurable properties and click <strong>Next</strong>. The
+properties to enter depend on the selected IP allocation scheme. For
+example, you are prompted for IP related information for the
+deployed virtual machines only in the case of a fixed IP allocation
+scheme.</p>
+  </li>
+  <li>
+    <p>Review your settings and click <strong>Finish</strong>.</p>
+  </li>
+</ol>
+
+<p>The progress of the import task appears in the vSphere Client Status
+panel.</p>
+
+<h2 id="configuring-manageiq">
+<a class="anchor" href="#configuring-manageiq" aria-hidden="true"><span class="octicon octicon-link"></span></a>Configuring ManageIQ</h2>
+
+<p>After installing ManageIQ and running it for the first
+time, you must perform some basic configuration. You must complete these steps:</p>
+
+<ol>
+  <li>
+    <p>Add a disk to the infrastructure that is hosting your appliance.</p>
+  </li>
+  <li>
+    <p>Configure the database.</p>
+  </li>
+  <li>
+    <p>Configure messaging</p>
+  </li>
+</ol>
+
+<p>Configure the appliance by using the internal appliance console.</p>
+
+<h3 id="accessing-the-appliance-console">
+<a class="anchor" href="#accessing-the-appliance-console" aria-hidden="true"><span class="octicon octicon-link"></span></a>Accessing the Appliance Console</h3>
+
+<ol>
+  <li>
+    <p>Start the appliance and open a terminal console.</p>
+  </li>
+  <li>
+    <p>Enter the <code class="language-plaintext highlighter-rouge">appliance_console</code> command. The ManageIQ appliance
+summary screen displays.</p>
+  </li>
+  <li>
+    <p>Press <code class="language-plaintext highlighter-rouge">Enter</code> to manually configure settings.</p>
+  </li>
+  <li>
+    <p>Press the number for the item you want to change, and press <code class="language-plaintext highlighter-rouge">Enter</code>.
+The options for your selection are displayed.</p>
+  </li>
+  <li>
+    <p>Follow the prompts to make the changes.</p>
+  </li>
+  <li>
+    <p>Press <code class="language-plaintext highlighter-rouge">Enter</code> to accept a setting where applicable.</p>
+  </li>
+</ol>
+
+<p><strong>Note:</strong></p>
+
+<p>The ManageIQ appliance console automatically logs out
+after five minutes of inactivity.</p>
+
+<h3 id="configuring-a-database">
+<a class="anchor" href="#configuring-a-database" aria-hidden="true"><span class="octicon octicon-link"></span></a>Configuring a Database</h3>
+
+<p>ManageIQ uses a database to store information about the
+environment. Before using ManageIQ, configure the database
+options for it; ManageIQ provides the following two
+options for database configuration:</p>
+
+<ul>
+  <li>Configure the appliance to use an external PostgreSQL database</li>
+</ul>
+
+<h4 id="configuring-an-external-database">
+<a class="anchor" href="#configuring-an-external-database" aria-hidden="true"><span class="octicon octicon-link"></span></a>Configuring an External Database</h4>
+
+<p>Based on your setup, you will choose to configure the appliance to use
+an external PostgreSQL database. For example, we can only have one
+database in a single region. However, a region can be segmented into
+multiple zones, such as database zone, user interface zone, and
+reporting zone, where each zone provides a specific function. The
+appliances in these zones must be configured to use an external
+database.</p>
+
+<p>The <code class="language-plaintext highlighter-rouge">postgresql.conf</code> file used with ManageIQ databases requires
+specific settings for correct operation. For example, it must correctly
+reclaim table space, control session timeouts, and format the PostgreSQL
+server log for improved system support. It is recommended that external databases use a
+<code class="language-plaintext highlighter-rouge">postgresql.conf</code> file based on the standard file used by the
+ManageIQ appliance.</p>
+
+<p>Ensure you configure the settings in the <code class="language-plaintext highlighter-rouge">postgresql.conf</code> to suit your
+system. For example, customize the <code class="language-plaintext highlighter-rouge">shared_buffers</code> setting according to
+the amount of real storage available in the external system hosting the
+PostgreSQL instance. In addition, depending on the aggregate number of
+appliances expected to connect to the PostgreSQL instance, it may be
+necessary to alter the <code class="language-plaintext highlighter-rouge">max_connections</code> setting.</p>
+
+<p><strong>Note:</strong></p>
+
+<ul>
+  <li>
+    <p>ManageIQ requires PostgreSQL version 10.</p>
+  </li>
+  <li>
+    <p>Because the <code class="language-plaintext highlighter-rouge">postgresql.conf</code> file controls the operation of all
+databases managed by a single instance of PostgreSQL, do not mix
+ManageIQ databases with other types of databases in a single
+PostgreSQL instance.</p>
+  </li>
+</ul>
+
+<ol>
+  <li>
+    <p>Start the appliance and open a terminal console.</p>
+  </li>
+  <li>
+    <p>Enter the <code class="language-plaintext highlighter-rouge">appliance_console</code> command. The ManageIQ appliance
+summary screen displays.</p>
+  </li>
+  <li>
+    <p>Press <strong>Enter</strong> to manually configure settings.</p>
+  </li>
+  <li>
+    <p>Select <strong>Configure Application</strong> from the menu.</p>
+  </li>
+  <li>
+    <p>Choose <strong>Create Region in External Database</strong> for the database location.</p>
+  </li>
+  <li>
+    <p>Enter the database hostname or IP address when prompted.</p>
+  </li>
+  <li>
+    <p>Enter the database name or leave blank for the default
+(<code class="language-plaintext highlighter-rouge">vmdb_production</code>).</p>
+  </li>
+  <li>
+    <p>Enter the database username or leave blank for the default (<code class="language-plaintext highlighter-rouge">root</code>).</p>
+  </li>
+  <li>
+    <p>Enter the chosen database user’s password.</p>
+  </li>
+  <li>
+    <p>Confirm the configuration if prompted.</p>
+  </li>
+</ol>
+
+<p>ManageIQ will then configure the external database.</p>
+
+<h3 id="configure-messaging">
+<a class="anchor" href="#configure-messaging" aria-hidden="true"><span class="octicon octicon-link"></span></a>Configure Messaging</h3>
+
+<p>Configuring messaging is required for appliance setup. It is recommended to configure the broker on the same appliance where your database is configured</p>
+
+<ol>
+  <li>
+    <p>You can either configure the current appliance as a kafka broker, or point the
+appliance to an existing external kafka broker.</p>
+
+    <p>Select the appropriate option either
+<strong>Configure this appliance as a messaging server</strong> or
+<strong>Connect to an external messaging system</strong>
+to connect to an external kafka broker.  You will be asked to fill in the
+required <strong>Message Client Parameters</strong> like IP address and username/password.</p>
+  </li>
+  <li>
+    <p>Select <strong>Proceed</strong> and appliance_console will apply the configuration that you have
+requested then restart evmserverd to pick up the changes.</p>
+  </li>
+</ol>
+
+<h3 id="configuring-a-worker-appliance">
+<a class="anchor" href="#configuring-a-worker-appliance" aria-hidden="true"><span class="octicon octicon-link"></span></a>Configuring a Worker Appliance</h3>
+
+<p>You can use multiple appliances to facilitate horizontal scaling, as
+well as for dividing up work by roles. Accordingly, configure an
+appliance to handle work for one or many roles, with workers within the
+appliance carrying out the duties for which they are configured. You can
+configure a worker appliance through the terminal. The following steps
+demonstrate how to join a worker appliance to an appliance that already
+has a region configured with a database and messaging.</p>
+
+<ol>
+  <li>
+    <p>Start the appliance and open a terminal console.</p>
+  </li>
+  <li>
+    <p>Enter the <code class="language-plaintext highlighter-rouge">appliance_console</code> command. The ManageIQ appliance
+summary screen displays.</p>
+  </li>
+  <li>
+    <p>Press <strong>Enter</strong> to manually configure settings.</p>
+  </li>
+  <li>
+    <p>Select <strong>Configure Application</strong> from the menu.</p>
+  </li>
+  <li>
+    <p>You are prompted to create or fetch a security key. Since this is
+not the first ManageIQ appliance, choose <strong>2) Fetch key from
+remote machine</strong>. For worker and multi-region setups, use this
+option to copy the security key from another appliance.</p>
+
+    <p><strong>Note:</strong></p>
+
+    <p>All ManageIQ appliances in a multi-region deployment
+must use the same key.</p>
+  </li>
+  <li>
+    <p>Choose <strong>Join Region in External Database</strong> for the database location.</p>
+  </li>
+  <li>
+    <p>Enter the database hostname or IP address when prompted.</p>
+  </li>
+  <li>
+    <p>Enter the port number or leave blank for the default (<code class="language-plaintext highlighter-rouge">5432</code>).</p>
+  </li>
+  <li>
+    <p>Enter the database name or leave blank for the default
+(<code class="language-plaintext highlighter-rouge">vmdb_production</code>).</p>
+  </li>
+  <li>
+    <p>Enter the database username or leave blank for the default (<code class="language-plaintext highlighter-rouge">root</code>).</p>
+  </li>
+  <li>
+    <p>Enter the chosen database user’s password.</p>
+  </li>
+  <li>
+    <p>Confirm the configuration if prompted.</p>
+  </li>
+  <li>
+    <p>Choose <strong>Connect to an external messaging system</strong> to connect to the external kafka broker located on the appliance with the external database</p>
+  </li>
+  <li>
+    <p>Enter the necessary <strong>Message Client Parameters</strong> such as the hostname/IP and username/password</p>
+  </li>
+  <li>
+    <p>Confirm the configuration if prompted.</p>
+  </li>
+</ol>
+
+<h2 id="additional-configuration-for-appliances-on-vmware-vsphere">
+<a class="anchor" href="#additional-configuration-for-appliances-on-vmware-vsphere" aria-hidden="true"><span class="octicon octicon-link"></span></a>Additional Configuration for Appliances on VMware vSphere</h2>
+
+<h3 id="installing-vmware-vddk-on-manageiq">
+<a class="anchor" href="#installing-vmware-vddk-on-manageiq" aria-hidden="true"><span class="octicon octicon-link"></span></a>Installing VMware VDDK on ManageIQ</h3>
+
+<div class="important">
+
+Execution of SmartState Analysis on virtual machines within a VMware
+environment requires the Virtual Disk Development Kit (VDDK). This
+version of ManageIQ supports VDDK versions 6.0, 6.5, and
+6.7.
+
+</div>
+
+<p>To install VMware VDDK:</p>
+
+<ol>
+  <li>
+    <p>Download the required VDDK version
+(<code class="language-plaintext highlighter-rouge">VMware-vix-disklib-[version].x86_64.tar.gz</code>) from the VMware
+website.</p>
+
+    <p><strong>Note:</strong></p>
+
+    <ul>
+      <li>
+        <p>If you do not already have a login ID to VMware, then you will
+need to create one. At the time of this writing, the file can be
+found by navigating to menu:Downloads[vSphere]. Select the
+version from the drop-down list, then click the <strong>Drivers &amp;
+Tools</strong> tab. Expand <strong>Automation Tools and SDKs</strong>, and click
+<strong>Go to Downloads</strong> next to the <strong>VMware vSphere Virtual Disk
+Development Kit</strong> version. Alternatively, find the file by
+searching for it using the <strong>Search</strong> on the VMware site.</p>
+      </li>
+      <li>
+        <p>See VMware documentation for information about their policy
+concerning backward and forward compatibility for VDDK.</p>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p>Download and copy the <code class="language-plaintext highlighter-rouge">VMware-vix-disklib-[version].x86_64.tar.gz</code>
+file to the <code class="language-plaintext highlighter-rouge">/root</code> directory of the appliance.</p>
+  </li>
+  <li>
+    <p>Start an SSH session into the appliance.</p>
+  </li>
+  <li>
+    <p>Extract and install the <code class="language-plaintext highlighter-rouge">VMware-vix-disklib-[version].x86_64.tar.gz</code>
+file using the following commands:</p>
+
+    <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code># cd /root
+# tar -xvf VMware-vix-disklib-[version].x86_64.tar.gz
+# cp vmware-vix-disklib-distrib/ -rf /usr/lib/vmware-vix-disklib/
+# ln -s /usr/lib/vmware-vix-disklib/lib64/libvixDiskLib.so /usr/lib/libvixDiskLib.so
+# ln -s /usr/lib/vmware-vix-disklib/lib64/libvixDiskLib.so.6 /usr/lib/libvixDiskLib.so.6
+# ln -s /usr/lib/vmware-vix-disklib/lib64/libvixDiskLib.so.6.7.0 /usr/lib/libvixDiskLib.so.6.7.0
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Run <code class="language-plaintext highlighter-rouge">ldconfig</code> to instruct ManageIQ to find the newly
+installed VDDK library.</p>
+
+    <p><strong>Note:</strong></p>
+
+    <p>Use the following command to verify the VDDK files are listed and
+accessible to the appliance:</p>
+
+    <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code># ldconfig -p | grep vix
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Restart the ManageIQ appliance.</p>
+  </li>
+</ol>
+
+<p>The VDDK is now installed on the ManageIQ appliance. This
+enables use of the SmartState Analysis server role on the appliance.</p>
+
+<h3 id="tuning-appliance-performance">
+<a class="anchor" href="#tuning-appliance-performance" aria-hidden="true"><span class="octicon octicon-link"></span></a>Tuning Appliance Performance</h3>
+
+<p>By default, the ManageIQ appliance uses the <code class="language-plaintext highlighter-rouge">tuned</code>
+service and its <code class="language-plaintext highlighter-rouge">virtual-guest</code> profile to optimize performance. In most
+cases, this profile provides the best performance for the appliance.</p>
+
+<p>However on some VMware setups (for example, with a large vCenter
+database), the following additional tuning may further improve appliance
+performance:</p>
+
+<ul>
+  <li>
+    <p>When using the <code class="language-plaintext highlighter-rouge">virtual-guest</code> profile in <code class="language-plaintext highlighter-rouge">tuned</code>, edit the
+<code class="language-plaintext highlighter-rouge">vm.swappiness</code> setting to <code class="language-plaintext highlighter-rouge">1</code> in the <code class="language-plaintext highlighter-rouge">tuned.conf</code> file from the
+default of <code class="language-plaintext highlighter-rouge">vm.swappiness = 30</code>.</p>
+  </li>
+  <li>
+    <p>Use the <code class="language-plaintext highlighter-rouge">noop</code> scheduler instead. See the <a href="https://kb.vmware.com/s/article/2011861">VMware
+documentation</a> for more
+details on the best scheduler for your environment. See <a href="https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/performance_tuning_guide/sect-red_hat_enterprise_linux-performance_tuning_guide-storage_and_file_systems-configuration_tools#sect-Red_Hat_Enterprise_Linux-Performance_Tuning_Guide-Configuration_tools-Setting_the_default_IO_scheduler">Setting the
+Default I/O
+Scheduler</a>
+in the Red Hat Enterprise Linux <em>Performance Tuning Guide</em> for
+instructions on changing the default I/O scheduler.</p>
+  </li>
+</ul>
+
+<h2 id="logging-in-after-installing-manageiq">
+<a class="anchor" href="#logging-in-after-installing-manageiq" aria-hidden="true"><span class="octicon octicon-link"></span></a>Logging In After Installing ManageIQ</h2>
+
+<p>Once ManageIQ is installed, you can log in and perform
+administration tasks.</p>
+
+<p>Log in to ManageIQ for the first time after installing by:</p>
+
+<ol>
+  <li>
+    <p>Browse to the URL for the login screen. (<a href="https://xx.xx.xx.xx">https://xx.xx.xx.xx</a> on
+the virtual machine instance)</p>
+  </li>
+  <li>
+    <p>Enter the default credentials (Username: <strong>admin</strong> | Password:
+<strong>smartvm</strong>) for the initial login.</p>
+  </li>
+  <li>
+    <p>Click <strong>Login</strong>.</p>
+  </li>
+</ol>
+
+<h3 id="changing-the-default-login-password">
+<a class="anchor" href="#changing-the-default-login-password" aria-hidden="true"><span class="octicon octicon-link"></span></a>Changing the Default Login Password</h3>
+
+<p>Change your password to ensure more private and secure access to
+ManageIQ.</p>
+
+<ol>
+  <li>
+    <p>Browse to the URL for the login screen. (<a href="https://xx.xx.xx.xx">https://xx.xx.xx.xx</a> on
+the virtual machine instance)</p>
+  </li>
+  <li>
+    <p>Click <strong>Update Password</strong> beneath the <strong>Username</strong> and <strong>Password</strong>
+text fields.</p>
+  </li>
+  <li>
+    <p>Enter your current <strong>Username</strong> and <strong>Password</strong> in the text fields.</p>
+  </li>
+  <li>
+    <p>Input a new password in the <strong>New Password</strong> field.</p>
+  </li>
+  <li>
+    <p>Repeat your new password in the <strong>Verify Password</strong> field.</p>
+  </li>
+  <li>
+    <p>Click <strong>Login</strong>.</p>
+  </li>
+</ol>
+
+<h1 id="appendix">
+<a class="anchor" href="#appendix" aria-hidden="true"><span class="octicon octicon-link"></span></a>Appendix</h1>
+
+<h1 id="appliance-console-command-line-interface-cli">
+<a class="anchor" href="#appliance-console-command-line-interface-cli" aria-hidden="true"><span class="octicon octicon-link"></span></a>Appliance Console Command-Line Interface (CLI)</h1>
+
+<p>Currently, the <code class="language-plaintext highlighter-rouge">appliance_console_cli</code> feature is a subset of the full functionality of the <code class="language-plaintext highlighter-rouge">appliance_console</code> itself, and covers functions most likely to be scripted by using the command-line interface (CLI).</p>
+
+<ol>
+  <li>
+    <p>After starting the ManageIQ appliance, log in with a user name of <code class="language-plaintext highlighter-rouge">root</code> and the default password of <code class="language-plaintext highlighter-rouge">smartvm</code>. This displays the Bash prompt for the root user.</p>
+  </li>
+  <li>
+    <p>Enter the <code class="language-plaintext highlighter-rouge">appliance_console_cli</code> or <code class="language-plaintext highlighter-rouge">appliance_console_cli --help</code> command to see a list of options available with the command, or simply enter <code class="language-plaintext highlighter-rouge">appliance_console_cli --option &lt;argument&gt;</code> directly to use a specific option.</p>
+  </li>
+</ol>
+
+<h4 id="database-configuration-options">
+<a class="anchor" href="#database-configuration-options" aria-hidden="true"><span class="octicon octicon-link"></span></a>Database Configuration Options</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+      <th> </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Option</td>
+      <td>Description</td>
+    </tr>
+    <tr>
+      <td>–region (-r)</td>
+      <td>region number (create a new region in the database - requires database credentials passed)</td>
+    </tr>
+    <tr>
+      <td>–internal (-i)</td>
+      <td>internal database (create a database on the current appliance)</td>
+    </tr>
+    <tr>
+      <td>–dbdisk</td>
+      <td>database disk device path (for configuring an internal database)</td>
+    </tr>
+    <tr>
+      <td>–hostname (-h)</td>
+      <td>database hostname</td>
+    </tr>
+    <tr>
+      <td>–port</td>
+      <td>database port (defaults to <code class="language-plaintext highlighter-rouge">5432</code>)</td>
+    </tr>
+    <tr>
+      <td>–username (-U)</td>
+      <td>database username (defaults to <code class="language-plaintext highlighter-rouge">root</code>)</td>
+    </tr>
+    <tr>
+      <td>–password (-p)</td>
+      <td>database password</td>
+    </tr>
+    <tr>
+      <td>–dbname (-d)</td>
+      <td>database name (defaults to <code class="language-plaintext highlighter-rouge">vmdb_production</code>)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 caption="Table 1. Database Configuration Options" caption-side="top" id="v2_key-options">
+<a class="anchor" href="#v2_key-options" aria-hidden="true"><span class="octicon octicon-link"></span></a>v2_key Options</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+      <th> </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Option</td>
+      <td>Description</td>
+    </tr>
+    <tr>
+      <td>–key (-k)</td>
+      <td>create a new v2_key</td>
+    </tr>
+    <tr>
+      <td>–fetch-key (-K)</td>
+      <td>fetch the v2_key from the given host</td>
+    </tr>
+    <tr>
+      <td>–force-key (-f)</td>
+      <td>create or fetch the key even if one exists</td>
+    </tr>
+    <tr>
+      <td>–sshlogin</td>
+      <td>ssh username for fetching the v2_key (defaults to <code class="language-plaintext highlighter-rouge">root</code>)</td>
+    </tr>
+    <tr>
+      <td>–sshpassword</td>
+      <td>ssh password for fetching the v2_key</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 caption="Table 2. v2_key Options" caption-side="top" id="ipa-server-options">
+<a class="anchor" href="#ipa-server-options" aria-hidden="true"><span class="octicon octicon-link"></span></a>IPA Server Options</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+      <th> </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Option</td>
+      <td>Description</td>
+    </tr>
+    <tr>
+      <td>–host (-H)</td>
+      <td>set the appliance hostname to the given name</td>
+    </tr>
+    <tr>
+      <td>–ipaserver (-e)</td>
+      <td>IPA server FQDN</td>
+    </tr>
+    <tr>
+      <td>–ipaprincipal (-n)</td>
+      <td>IPA server principal (default: <code class="language-plaintext highlighter-rouge">admin</code>)</td>
+    </tr>
+    <tr>
+      <td>–ipapassword (-w)</td>
+      <td>IPA server password</td>
+    </tr>
+    <tr>
+      <td>–ipadomain (-o)</td>
+      <td>IPA server domain (optional). Will be based on the appliance domain name if not specified.</td>
+    </tr>
+    <tr>
+      <td>–iparealm (-l)</td>
+      <td>IPA server realm (optional). Will be based on the domain name of the ipaserver if not specified.</td>
+    </tr>
+    <tr>
+      <td>–uninstall-ipa (-u)</td>
+      <td>uninstall IPA client</td>
+    </tr>
+  </tbody>
+</table>
+
+<p caption="Table 3. IPA Server Options" caption-side="top"><strong>Note</strong>:</p>
+
+<ul>
+  <li>
+    <p>In order to configure authentication through an IPA server, in addition to using <strong>Configure External Authentication (httpd)</strong> in the <code class="language-plaintext highlighter-rouge">appliance_console</code>, external authentication can be optionally configured via the <code class="language-plaintext highlighter-rouge">appliance_console_cli</code> (command-line interface).</p>
+  </li>
+  <li>
+    <p>Specifying <strong>–host</strong> will update the hostname of the appliance. If this step was already performed via the <code class="language-plaintext highlighter-rouge">appliance_console</code> and the necessary updates that are made to <code class="language-plaintext highlighter-rouge">/etc/hosts</code> if DNS is not properly configured, the <strong>–host</strong> option can be omitted.</p>
+  </li>
+</ul>
+
+<h4 id="certificate-options">
+<a class="anchor" href="#certificate-options" aria-hidden="true"><span class="octicon octicon-link"></span></a>Certificate Options</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+      <th> </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Option</td>
+      <td>Description</td>
+    </tr>
+    <tr>
+      <td>–ca (-c)</td>
+      <td>CA name used for certmonger (default: <code class="language-plaintext highlighter-rouge">ipa</code>)</td>
+    </tr>
+    <tr>
+      <td>–postgres-client-cert (-g)</td>
+      <td>install certs for postgres client</td>
+    </tr>
+    <tr>
+      <td>–postgres-server-cert</td>
+      <td>install certs for postgres server</td>
+    </tr>
+    <tr>
+      <td>–http-cert</td>
+      <td>install certs for http server (to create certs/httpd* values for a unique key)</td>
+    </tr>
+    <tr>
+      <td>–extauth-opts (-x)</td>
+      <td>external authentication options</td>
+    </tr>
+  </tbody>
+</table>
+
+<p caption="Table 4. Certificate Options" caption-side="top"><strong>Note</strong>: The certificate options augment the functionality of the <code class="language-plaintext highlighter-rouge">certmonger</code> tool and enable creating a certificate signing request (CSR), and specifying <code class="language-plaintext highlighter-rouge">certmonger</code> the directories to store the keys.</p>
+
+<h4 id="other-options">
+<a class="anchor" href="#other-options" aria-hidden="true"><span class="octicon octicon-link"></span></a>Other Options</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+      <th> </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Option</td>
+      <td>Description</td>
+    </tr>
+    <tr>
+      <td>–logdisk (-l)</td>
+      <td>log disk path</td>
+    </tr>
+    <tr>
+      <td>–tmpdisk</td>
+      <td>initialize the given device for temp storage (volume mounted at <code class="language-plaintext highlighter-rouge">/var/www/miq_tmp</code>)</td>
+    </tr>
+    <tr>
+      <td>–verbose (-v)</td>
+      <td>print more debugging info</td>
+    </tr>
+  </tbody>
+</table>
+
+<p caption="Table 5. Other Options" caption-side="top"><strong>Example Usage.</strong></p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>$ ssh root@appliance.test.company.com
+</code></pre></div></div>
+
+<p>To create a new database locally on the server by using <code class="language-plaintext highlighter-rouge">/dev/sdb</code>:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code># appliance_console_cli --internal --dbdisk /dev/sdb --region 0 --password smartvm
+</code></pre></div></div>
+
+<p>To copy the v2_key from a host <em>some.example.com</em> to local machine:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code># appliance_console_cli --fetch-key some.example.com --sshlogin root --sshpassword smartvm
+</code></pre></div></div>
+
+<p>You could combine the two to join a region where <em>db.example.com</em> is the appliance hosting the database:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code># appliance_console_cli --fetch-key db.example.com --sshlogin root --sshpassword smartvm --hostname db.example.com --password mydatabasepassword
+</code></pre></div></div>
+
+<p>To configure external authentication:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code># appliance_console_cli --host appliance.test.company.com
+                        --ipaserver ipaserver.test.company.com
+                        --ipadomain test.company.com
+                        --iparealm TEST.COMPANY.COM
+                        --ipaprincipal admin
+                        --ipapassword smartvm1
+</code></pre></div></div>
+
+<p>To uninstall external authentication:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code># appliance_console_cli  --uninstall-ipa
+</code></pre></div></div>
+
+

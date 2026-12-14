@@ -1,0 +1,249 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#ipaad-trust-authentication">IPA/AD Trust Authentication</a></li>
+<li class="toc-entry toc-h2"><a href="#requirements">Requirements</a></li>
+<li class="toc-entry toc-h2"><a href="#set-up-and-configure-an-ipa-server-for-ad-trust-authentication">Set up and configure an IPA server for AD Trust Authentication</a></li>
+<li class="toc-entry toc-h2"><a href="#enable-the-miq-appliance-to-use-the-configued-ipa-server">Enable the MiQ Appliance to use the configued IPA server</a></li>
+<li class="toc-entry toc-h2"><a href="#configure-the-miq-appliance-to-use-external-authentication">Configure the MiQ appliance to use external authentication</a></li>
+<li class="toc-entry toc-h2"><a href="#create-groups-on-the-miq-appliance">Create groups on the MiQ appliance</a></li>
+<li class="toc-entry toc-h2"><a href="#use-ad-trust-authentication">Use AD Trust Authentication</a></li>
+</ul><h2 id="ipaad-trust-authentication">
+<a class="anchor" href="#ipaad-trust-authentication" aria-hidden="true"><span class="octicon octicon-link"></span></a>IPA/AD Trust Authentication</h2>
+
+<p>Active Directory (AD) Trust Authentication on the Appliance is supported
+with External Authentication to IPA.</p>
+
+<p>In this guide we will cover how to manually configure an Appliance’s
+external authentication to work with AD Trust Authentication using IPA.
+This provides IPA Users access to the Appliance Administrative UI and
+the REST API using their AD credentials.</p>
+
+<ol>
+  <li>
+    <p><a href="#requirements">Requirements</a></p>
+  </li>
+  <li>
+    <p><a href="#configure-ipa-ad-trust-server">Set up and configure an IPA server for AD Trust
+Authentication</a></p>
+  </li>
+  <li>
+    <p><a href="#enable-external-auth">Enable the MiQ Appliance to use the configued IPA
+server</a></p>
+  </li>
+  <li>
+    <p><a href="#configure-admin-ui">Configure the MiQ appliance to use external
+authentication</a></p>
+  </li>
+  <li>
+    <p><a href="#create-group-ui">Create groups on the MiQ appliance</a></p>
+  </li>
+  <li>
+    <p><a href="#use-ad-trust">Use AD Trust Authentication</a></p>
+  </li>
+</ol>
+
+<h2 id="requirements">
+<a class="anchor" href="#requirements" aria-hidden="true"><span class="octicon octicon-link"></span></a>Requirements</h2>
+
+<p>The following is needed in order to enable AD Trust Authentication to
+the Appliance:</p>
+
+<ul>
+  <li>
+    <p>A CentOS/RHEL 7.2 based MiQ Appliance</p>
+  </li>
+  <li>
+    <p>Windows Server 2008 R2 or later with configured AD DC and DNS
+installed locally on the DC</p>
+  </li>
+</ul>
+
+<h2 id="set-up-and-configure-an-ipa-server-for-ad-trust-authentication">
+<a class="anchor" href="#set-up-and-configure-an-ipa-server-for-ad-trust-authentication" aria-hidden="true"><span class="octicon octicon-link"></span></a>Set up and configure an IPA server for AD Trust Authentication</h2>
+
+<ul>
+  <li>Configure an IPA Server based on FreeIPA 3.3.3 or later</li>
+</ul>
+
+<p>Instructions for setting up and configuring cross-realm trust between an
+IPA domain and an AD (Active Directory) domain can be found at
+<a href="http://www.freeipa.org/page/Active_Directory_trust_setup">freeipa.org Active Directory Trust
+Setup</a></p>
+
+<ul>
+  <li>Add necessary user attributes to the SSSD configuration on the IPA
+server</li>
+</ul>
+
+<p>The SSSD configuration file on the IPA Server must be updated to list
+needed user attributes.</p>
+
+<p>Add the following entry to the SSSD configuration file
+/etc/sssd/sssd.conf</p>
+
+<p><strong>Note</strong>: Starting with SSSD version 1.15.2, which will be available in
+CentOS version 7.4, SSSD will provide the domain name as a user
+attribute. The below examples show how to set <em>ldap_user_extra_attrs</em>
+and <em>user_attributes</em> to take advantage of this new feature. If running
+an appliance built with CentOS version prior to CentOS 7.4 do not
+include <em>domainname</em> for these attributes.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="o">[</span>ifp]
+user_attributes <span class="o">=</span> +mail, +givenname, +sn, +displayname, +domainname
+</code></pre></div></div>
+
+<p>and update <em>ldap_user_extra_attrs</em> to include <em>domainname</em> where
+appropriate.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="o">[</span>domain/example.com]
+ldap_user_extra_attrs <span class="o">=</span> mail, givenname, sn, displayname, domainname
+</code></pre></div></div>
+
+<ul>
+  <li>DNS Configuration Significance</li>
+</ul>
+
+<p>Special care should be made when configuring DNS as improper DNS
+configurations can result in poor performance and improper
+functionality. For more details refer to the following documents:</p>
+
+<ul>
+  <li>
+    <p><a href="http://www.freeipa.org/page/Active_Directory_trust_setup#DNS_configuration">freeipa.org Active Directory Trust Setup/DNS
+configuration</a></p>
+  </li>
+  <li>
+    <p><a href="http://www.freeipa.org/page/DNS">freeipa.org DNS</a></p>
+  </li>
+  <li>
+    <p><a href="https://www.freeipa.org/page/Howto/DNSSEC">freeipa.org DNSSEC</a></p>
+  </li>
+</ul>
+
+<h2 id="enable-the-miq-appliance-to-use-the-configued-ipa-server">
+<a class="anchor" href="#enable-the-miq-appliance-to-use-the-configued-ipa-server" aria-hidden="true"><span class="octicon octicon-link"></span></a>Enable the MiQ Appliance to use the configued IPA server</h2>
+
+<p>Use the Appliance Console to enable external authentication to the IPA
+Server.</p>
+
+<ol>
+  <li>
+    <p>Log in to console as <em>root</em></p>
+  </li>
+  <li>
+    <p>Run <em>appliance_console</em></p>
+  </li>
+  <li>
+    <p>Summary screen should show <strong>External Auth</strong> as <em>not configured</em>,
+Press any key</p>
+  </li>
+  <li>
+    <p>From the Advanced Setting menu, select the menu item <strong>Configure
+External Authentication (httpd)</strong></p>
+  </li>
+  <li>
+    <p>Enter the FQDN of the IPA Server, i.e. <em>ipaserver.test.company.com</em></p>
+  </li>
+  <li>
+    <p>Enter the IPA Server domain, i.e. <em>test.company.com</em></p>
+  </li>
+  <li>
+    <p>Enter the IPA Server realm, i.e. <em>TEST.COMPANY.COM</em></p>
+  </li>
+  <li>
+    <p>Press enter to select the default IPA Server Principal, i.e. <em>admin</em></p>
+  </li>
+  <li>
+    <p>Enter the Password of the IPA Server Principal</p>
+  </li>
+  <li>
+    <p>Review details, and Enter <strong>y</strong> to proceed.</p>
+  </li>
+</ol>
+
+<h2 id="configure-the-miq-appliance-to-use-external-authentication">
+<a class="anchor" href="#configure-the-miq-appliance-to-use-external-authentication" aria-hidden="true"><span class="octicon octicon-link"></span></a>Configure the MiQ appliance to use external authentication</h2>
+
+<p>Log in to the MiQ appliance as admin, then in
+<em>Settings→Configuration→Server→Authentication</em></p>
+
+<ul>
+  <li>
+    <p>Set mode to External (httpd)</p>
+  </li>
+  <li>
+    <p>Check: <em>Get User Groups from External Authentication (httpd)</em></p>
+  </li>
+  <li>
+    <p><em>Optionally</em> Check: <em>Enable Single Signon</em></p>
+  </li>
+  <li>
+    <p>Click Save.</p>
+  </li>
+</ul>
+
+<p>The above steps need to be done on each UI and WebService enabled
+appliance.</p>
+
+<p>in <em>Settings→Configuration→Access Control</em></p>
+
+<ul>
+  <li>Make sure the user’s groups are created on the Appliance and
+appropriate roles assigned to those groups.</li>
+</ul>
+
+<h2 id="create-groups-on-the-miq-appliance">
+<a class="anchor" href="#create-groups-on-the-miq-appliance" aria-hidden="true"><span class="octicon octicon-link"></span></a>Create groups on the MiQ appliance</h2>
+
+<p>The below steps need to be done on each UI and WebService enabled
+appliance.</p>
+
+<p>Log in to the MiQ appliance as admin, then in
+<em>Settings→Configuration→Access Control→Groups→Configuration→Add a
+new Group</em></p>
+
+<ul>
+  <li>
+    <p>Check: <em>(Look Up LDAP Groups)</em></p>
+  </li>
+  <li>
+    <p>Enter the AD user as the <em>User to Look Up</em> i.e.
+<em>ipauser@ipaserver.test.company.com</em></p>
+  </li>
+  <li>
+    <p>Click Retrieve.</p>
+  </li>
+  <li>
+    <p>Choose a group from the <em>LDAP Groups for User</em> dropdown.</p>
+  </li>
+  <li>
+    <p>Assign the appropriate roles to the group</p>
+  </li>
+  <li>
+    <p>Click Add.</p>
+  </li>
+</ul>
+
+<h2 id="use-ad-trust-authentication">
+<a class="anchor" href="#use-ad-trust-authentication" aria-hidden="true"><span class="octicon octicon-link"></span></a>Use AD Trust Authentication</h2>
+
+<p>Once the above is done, the user simply needs to specify their AD
+Username and Password when:</p>
+
+<ul>
+  <li>
+    <p>Logging into the Appliance Administrative UI</p>
+  </li>
+  <li>
+    <p>Accessing the REST API</p>
+  </li>
+  <li>
+    <p>Using the Self Service UI</p>
+  </li>
+  <li>
+    <p>Using the Single Sign On (SSO) to access the MiQ appliance after
+generating a Kerberos ticket by using kinit with AD credentials.</p>
+  </li>
+</ul>
+

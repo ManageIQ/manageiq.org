@@ -1,0 +1,94 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#network-routers">Network Routers</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#querying-network-routers">Querying Network Routers</a></li>
+<li class="toc-entry toc-h3"><a href="#deleting-network-routers">Deleting Network Routers</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#request">Request:</a></li>
+<li class="toc-entry toc-h4"><a href="#response">Response:</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul><h2 id="network-routers">
+<a class="anchor" href="#network-routers" aria-hidden="true"><span class="octicon octicon-link"></span></a>Network Routers</h2>
+
+<p>Management of Network Routers is provided via the following collection:</p>
+
+<pre><code class="language-data">/api/network_routers
+</code></pre>
+
+<p>The following actions are available on Network Routers:</p>
+
+<ul>
+  <li>
+    <p><a href="#querying-network-routers">Querying Network Routers</a></p>
+  </li>
+  <li>
+    <p><a href="#deleting-network-routers">Deleting Network Routers</a></p>
+  </li>
+</ul>
+
+<h3 id="querying-network-routers">
+<a class="anchor" href="#querying-network-routers" aria-hidden="true"><span class="octicon octicon-link"></span></a>Querying Network Routers</h3>
+
+<p>Querying all Network Routers in the system is simply:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/network_routers
+</code></pre></div></div>
+
+<p>Getting details on a specific Network Router:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/network_routers/:id
+</code></pre></div></div>
+
+<h3 id="deleting-network-routers">
+<a class="anchor" href="#deleting-network-routers" aria-hidden="true"><span class="octicon octicon-link"></span></a>Deleting Network Routers</h3>
+
+<p>Network Routers can be deleted via either the <strong>delete</strong> POST action or
+via the DELETE HTTP method.</p>
+
+<h4 id="request">
+<a class="anchor" href="#request" aria-hidden="true"><span class="octicon octicon-link"></span></a>Request:</h4>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/network_routers/101
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"delete"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="response">
+<a class="anchor" href="#response" aria-hidden="true"><span class="octicon octicon-link"></span></a>Response:</h4>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"success"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"message"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Deleting Networking Router id:101 name: 'test_network_router'"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"task_id"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"33"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"task_href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/tasks/33"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>or simply:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>DELETE /api/network_routers/101
+</code></pre></div></div>
+
+<p>Deleting multiple Network Routers can be done as follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/network_routers
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"delete"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/network_routers/101"</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/network_routers/102"</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="err">...</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+

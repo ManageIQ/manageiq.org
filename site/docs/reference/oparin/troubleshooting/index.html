@@ -1,0 +1,109 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h1"><a href="#troubleshooting">Troubleshooting</a>
+<ul>
+<li class="toc-entry toc-h2"><a href="#logging">Logging</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#appliance-logging">Appliance Logging</a></li>
+<li class="toc-entry toc-h3"><a href="#podified-logging">Podified Logging</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul><h1 id="troubleshooting">
+<a class="anchor" href="#troubleshooting" aria-hidden="true"><span class="octicon octicon-link"></span></a>Troubleshooting</h1>
+
+<h2 id="logging">
+<a class="anchor" href="#logging" aria-hidden="true"><span class="octicon octicon-link"></span></a>Logging</h2>
+
+<p>ManageIQ has extensive logging to assist in troubleshooting issues or just seeing what is being worked on.</p>
+
+<h3 id="appliance-logging">
+<a class="anchor" href="#appliance-logging" aria-hidden="true"><span class="octicon octicon-link"></span></a>Appliance Logging</h3>
+
+<p>On appliances logging is managed using the built-in systemd-journal system.  Journald uses database-like binary files to store log lines along with extensive metadata.</p>
+
+<p>There is a <code class="language-plaintext highlighter-rouge">journalctl</code> command-line utility which can be used to query the journal.  Documentation for journalctl can be found at https://man7.org/linux/man-pages/man1/journalctl.1.html</p>
+
+<p>If you want to tail the main <code class="language-plaintext highlighter-rouge">evm</code> logs then you can use <code class="language-plaintext highlighter-rouge">journalctl -f -t evm</code>.  Other logs (e.g.: <code class="language-plaintext highlighter-rouge">automation</code> or <code class="language-plaintext highlighter-rouge">api</code>) can be viewed by using their syslog_identifier e.g. <code class="language-plaintext highlighter-rouge">journalctl -f -t automation</code>.  You can also view multiple logs by using <code class="language-plaintext highlighter-rouge">journalctl -f -t evm -t automation -t api</code>.</p>
+
+<p><code class="language-plaintext highlighter-rouge">journalctl</code> allows you to do much more like view logs for a specific unit (aka worker), for a time range, and for a group of workers (e.g. every generic worker).</p>
+
+<p>Here are some helpful examples:</p>
+
+<p>Viewing:</p>
+<ul>
+  <li>View all logs: <code class="language-plaintext highlighter-rouge">journalctl</code>
+</li>
+  <li>View all logs, most recent first: <code class="language-plaintext highlighter-rouge">journalctl -r</code>
+</li>
+  <li>View all logs since the last boot: <code class="language-plaintext highlighter-rouge">journalctl -b</code>
+</li>
+  <li>View all logs from the previous boot: <code class="language-plaintext highlighter-rouge">journalctl -b -1</code>
+</li>
+  <li>View all logs from a time range: <code class="language-plaintext highlighter-rouge">journalctl --since "1 hour ago"</code>
+</li>
+  <li>View all logs with extra metadata: <code class="language-plaintext highlighter-rouge">journalctl --output verbose</code>
+</li>
+  <li>Tail all logs: <code class="language-plaintext highlighter-rouge">journalctl -f</code>
+</li>
+</ul>
+
+<p>Filtering:</p>
+<ul>
+  <li>Filter warnings: <code class="language-plaintext highlighter-rouge">journalctl -f -p warning</code>
+</li>
+  <li>Filter errors: <code class="language-plaintext highlighter-rouge">journalctl -f -p err</code>
+</li>
+  <li>Filter warnings and errors: <code class="language-plaintext highlighter-rouge">journalctl -f -p err -p warning</code>
+</li>
+  <li>Logs for a specific unit: <code class="language-plaintext highlighter-rouge">journalctl -f -u manageiq-generic@51113329-8942-4a4c-98d6-1e532656c569.service</code>
+</li>
+  <li>Logs for a group of workers: <code class="language-plaintext highlighter-rouge">journalctl -f -u manageiq-generic.slice</code>
+</li>
+  <li>Logs matching a pattern: <code class="language-plaintext highlighter-rouge">journalctl -g '(Started|Stopping) EVM server''</code> (accepts perl compatible regular expressions)</li>
+  <li>Logs for a specific identifier: <code class="language-plaintext highlighter-rouge">journalctl -f -t evm</code>
+</li>
+</ul>
+
+<p>Other:</p>
+<ul>
+  <li>Export to a file: <code class="language-plaintext highlighter-rouge">journalctl --output export &gt; export.log</code>
+</li>
+  <li>Rotate the current journal to an archive: <code class="language-plaintext highlighter-rouge">journalctl --rotate</code>
+</li>
+  <li>Clear out all archived journals: <code class="language-plaintext highlighter-rouge">journalctl --vacuum-time=1s</code>
+</li>
+  <li>Clear out journal archives over a day old: <code class="language-plaintext highlighter-rouge">journalctl --vacuum-time=1d</code>
+</li>
+</ul>
+
+<p>Almost all of these can be combined together where they don’t conflict (e.g. <code class="language-plaintext highlighter-rouge">-f</code> can’t be used with <code class="language-plaintext highlighter-rouge">-r</code>)</p>
+
+<h3 id="podified-logging">
+<a class="anchor" href="#podified-logging" aria-hidden="true"><span class="octicon octicon-link"></span></a>Podified Logging</h3>
+
+<p>When running in podified all logs are output to the container’s stdout which is picked up by Kubernetes/OpenShift and made available via <code class="language-plaintext highlighter-rouge">kubectl logs</code>/<code class="language-plaintext highlighter-rouge">oc logs</code>.</p>
+
+<p>The log output format is in JSON and includes extra metadata like the log-level, timestamp:</p>
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"@timestamp"</span><span class="p">:</span><span class="s2">"2020-01-01T12:34:56.789012"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"pid"</span><span class="p">:</span><span class="mi">12345</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"tid"</span><span class="p">:</span><span class="s2">"6789abcdef01"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"level"</span><span class="p">:</span><span class="s2">"info"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"message"</span><span class="p">:</span><span class="s2">"MIQ(Class#method) Example message"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>You can also pass a label selector to <code class="language-plaintext highlighter-rouge">oc logs</code> with <code class="language-plaintext highlighter-rouge">-l</code> so for example to tail all generic pods: <code class="language-plaintext highlighter-rouge">oc logs -f -l name=1-generic</code></p>
+
+<p>If you prefer to view the container JSON logs in the standard MIQ format you can use the <code class="language-plaintext highlighter-rouge">unjson_logs</code> utility.  This utility is in <code class="language-plaintext highlighter-rouge">/var/www/miq/vmdb/tools/unjson_logs</code></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>oc logs <span class="nt">-l</span> <span class="nv">name</span><span class="o">=</span>1-ui | tools/unjson_logs
+<span class="o">[</span><span class="nt">----</span><span class="o">]</span> I, <span class="o">[</span>2022-06-16T15:40:21.095098 <span class="c">#7:b4e4c]  INFO -- production: Started GET "/ems_infra/56?display=vms" for 127.0.0.1 at 2022-06-16 15:40:21 +0000</span>
+<span class="o">[</span><span class="nt">----</span><span class="o">]</span> I, <span class="o">[</span>2022-06-16T15:40:21.100999 <span class="c">#7:b4e4c]  INFO -- production: Processing by EmsInfraController#show as HTML</span>
+<span class="o">[</span><span class="nt">----</span><span class="o">]</span> I, <span class="o">[</span>2022-06-16T15:40:21.101242 <span class="c">#7:b4e4c]  INFO -- production:   Parameters: {"display"=&gt;"vms", "id"=&gt;"56"}</span>
+</code></pre></div></div>
+
+

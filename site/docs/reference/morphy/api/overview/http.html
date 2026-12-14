@@ -1,0 +1,454 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#http-basics">HTTP Basics</a></li>
+<li class="toc-entry toc-h2"><a href="#rest-api-entry-point">REST API Entry Point</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#response">Response:</a></li>
+<li class="toc-entry toc-h3"><a href="#entry-point-details">Entry Point Details</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#supported-content-types">Supported Content Types</a></li>
+<li class="toc-entry toc-h2"><a href="#url-paths">URL Paths</a></li>
+<li class="toc-entry toc-h2"><a href="#methods-and-related-urls">Methods and related URLs</a></li>
+<li class="toc-entry toc-h2"><a href="#updating-resources">Updating resources</a></li>
+<li class="toc-entry toc-h2"><a href="#modifying-resource-attributes">Modifying Resource attributes</a></li>
+<li class="toc-entry toc-h2"><a href="#return-codes">Return Codes</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#success">Success</a></li>
+<li class="toc-entry toc-h3"><a href="#client-errors">Client Errors</a></li>
+<li class="toc-entry toc-h3"><a href="#server-errors">Server Errors</a></li>
+</ul>
+</li>
+</ul><h2 id="http-basics">
+<a class="anchor" href="#http-basics" aria-hidden="true"><span class="octicon octicon-link"></span></a>HTTP Basics</h2>
+
+<ul>
+  <li>
+    <p><a href="#rest-api-entry-point">REST Entry Point</a></p>
+
+    <ul>
+      <li><a href="#entry-point-details">Entry Point Details</a></li>
+    </ul>
+  </li>
+  <li>
+    <p><a href="#supported-content-types">Supported Content Types</a></p>
+  </li>
+  <li>
+    <p><a href="#url-paths">URL Paths</a></p>
+  </li>
+  <li>
+    <p><a href="#methods-and-related-urls">Methods and related URLs</a></p>
+  </li>
+  <li>
+    <p><a href="#updating-resources">Updating resources</a></p>
+  </li>
+  <li>
+    <p><a href="#return-codes">Return Codes</a></p>
+  </li>
+</ul>
+
+<h2 id="rest-api-entry-point">
+<a class="anchor" href="#rest-api-entry-point" aria-hidden="true"><span class="octicon octicon-link"></span></a>REST API Entry Point</h2>
+
+<p>The REST API is made available via the /api URL prefix. It can be
+accessed on the Appliance server directly via HTTP using the default
+port as follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>http://localhost:3000/api
+</code></pre></div></div>
+
+<p>Or external to the Appliance as follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>https://&lt;applianceHost_fqdn&gt;/api
+</code></pre></div></div>
+
+<h3 id="response">
+<a class="anchor" href="#response" aria-hidden="true"><span class="octicon octicon-link"></span></a>Response:</h3>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"API"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"description"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"REST API"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"version"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"2.3.0"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"versions"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"2.3.0"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/v2.3.0"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">],</span><span class="w">
+  </span><span class="err">...</span><span class="w">
+  </span><span class="nl">"collections"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="err">...</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"providers"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/providers"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"description"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Providers"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="err">...</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"vms"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/vms"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"description"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Virtual Machines"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="err">...</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<ul>
+  <li>
+    <p>Version is the Current API version, accessible via either of the
+following:</p>
+  </li>
+  <li>
+    <p>/api/</p>
+  </li>
+  <li>
+    <p>/api/v2.0.0/</p>
+  </li>
+  <li>
+    <p>Versions lists current and any earlier API versions that are still
+exposed via their respective entry points:</p>
+  </li>
+  <li>
+    <p>/api/v<strong>Version</strong>/</p>
+  </li>
+</ul>
+
+<h3 id="entry-point-details">
+<a class="anchor" href="#entry-point-details" aria-hidden="true"><span class="octicon octicon-link"></span></a>Entry Point Details</h3>
+
+<p>An authenticated request of the entry point:</p>
+
+<pre><code class="language-data">GET /api
+</code></pre>
+
+<p>returns the following structure:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"API"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"REST API"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.3.0"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"versions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.3.0"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/v2.3.0"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">],</span><span class="w">
+  </span><span class="nl">"settings"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"identity"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"userid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"admin"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Administrator"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"user_href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/users/1"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"group"</span><span class="p">:</span><span class="w"> </span><span class="s2">"EvmGroup-super_administrator"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"group_href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/groups/2"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"role"</span><span class="p">:</span><span class="w"> </span><span class="s2">"EvmRole-super_administrator"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"role_href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/roles/1"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"tenant"</span><span class="p">:</span><span class="w"> </span><span class="s2">"My Company"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"groups"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+      </span><span class="s2">"EvmGroup-super_administrator"</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"server_info"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"master"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"build"</span><span class="p">:</span><span class="w"> </span><span class="s2">"20161104133757_01d7244"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"appliance"</span><span class="p">:</span><span class="w"> </span><span class="s2">"EVM"</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"product_info"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ManageIQ"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"name_full"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ManageIQ"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"copyright"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Copyright (c) 2016 ManageIQ. Sponsored by Red Hat Inc."</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"support_website"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://www.manageiq.org"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"support_website_text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ManageIQ.org"</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"collections"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"actions"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/actions"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Actions"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="err">...</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"vms"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/vms"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Virtual Machines"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"zones"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/zones"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Zones"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Where <strong>settings</strong> and <strong>identity</strong> are specific to the authenticated
+user.</p>
+
+<h2 id="supported-content-types">
+<a class="anchor" href="#supported-content-types" aria-hidden="true"><span class="octicon octicon-link"></span></a>Supported Content Types</h2>
+
+<p>Requests:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Accept: application/json
+</code></pre></div></div>
+
+<p>Responses:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Content-Type: application/json
+</code></pre></div></div>
+
+<h2 id="url-paths">
+<a class="anchor" href="#url-paths" aria-hidden="true"><span class="octicon octicon-link"></span></a>URL Paths</h2>
+
+<p>The recommended convention for URLs is to use alternate collection /
+resource path segments, relative to the API entry point as described in
+the following example:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>URL</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>/api</td>
+      <td>The REST API entry point</td>
+    </tr>
+    <tr>
+      <td>/api/v<strong>Version</strong>
+</td>
+      <td>The REST entry point for a specific version of the REST API</td>
+    </tr>
+    <tr>
+      <td>/api/:collection</td>
+      <td>A top-level collection</td>
+    </tr>
+    <tr>
+      <td>/api/:collection/:id</td>
+      <td>A specific resource of that collection</td>
+    </tr>
+    <tr>
+      <td>/api/:collection/:id/:subcollection</td>
+      <td>Sub-collection under the specific resource</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="methods-and-related-urls">
+<a class="anchor" href="#methods-and-related-urls" aria-hidden="true"><span class="octicon octicon-link"></span></a>Methods and related URLs</h2>
+
+<p>The basic HTTP Methods used for the API are GET, POST, PUT, PATCH,
+OPTIONS and DELETE.</p>
+
+<table>
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>URL</th>
+<th>Semantic</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>GET /api/:collection</p></td>
+<td><p>Return all resources of the collection</p></td>
+</tr>
+<tr class="even">
+<td><p>GET /api/:collection/:id</p></td>
+<td><p>Return the specific resource</p></td>
+</tr>
+<tr class="odd">
+<td><p>POST /api/:collection</p></td>
+<td><p>Create a resource in the collection</p></td>
+</tr>
+<tr class="even">
+<td><p>POST /api/:collection/:id</p></td>
+<td><p>Perform an Action on a resource in the collection</p></td>
+</tr>
+<tr class="odd">
+<td><p>PUT /api/:collection/:id</p></td>
+<td><p>Update a specific resource</p></td>
+</tr>
+<tr class="even">
+<td><p>PATCH /api/:collection/:id</p></td>
+<td><p>Update a specific resource</p></td>
+</tr>
+<tr class="odd">
+<td><p>OPTIONS /api/:collection</p></td>
+<td>
+<p>Return metadata about the collection</p>
+<p>Please refer to <a href="../appendices/collection_metadata.html">Collection Metadata</a> for details</p>
+</td>
+</tr>
+<tr class="even">
+<td><p>DELETE /api/:collection/:id</p></td>
+<td><p>Delete a specific resource</p></td>
+</tr>
+</tbody>
+</table>
+
+<p>There :collection represent specific Appliance entities like services,
+hosts, vms, etc.</p>
+
+<h2 id="updating-resources">
+<a class="anchor" href="#updating-resources" aria-hidden="true"><span class="octicon octicon-link"></span></a>Updating resources</h2>
+
+<p>As shown in the above table, there are a couple of way to update
+attributes in a resource. These are:</p>
+
+<ul>
+  <li>
+    <p>Update a resource via the PUT HTTP Method</p>
+  </li>
+  <li>
+    <p>Update a resource via a POST Method with an <em>edit</em> action.</p>
+  </li>
+  <li>
+    <p>Update a resource via the PATCH HTTP Method</p>
+  </li>
+</ul>
+
+<p>While the PUT is the common method, the PATCH mechanism gives better
+control on which attribute to edit, add as well as remove which is not
+available with the other two methods.</p>
+
+<h2 id="modifying-resource-attributes">
+<a class="anchor" href="#modifying-resource-attributes" aria-hidden="true"><span class="octicon octicon-link"></span></a>Modifying Resource attributes</h2>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>PUT /api/services/42
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"The new Service name"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"description"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"A Description for the new Service"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/services/42
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"edit"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"A new Service name"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"description"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"A Description for the new Service"</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>PATCH /api/services/42
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">[</span><span class="w">
+  </span><span class="p">{</span><span class="w"> </span><span class="nl">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"edit"</span><span class="p">,</span><span class="w"> </span><span class="nl">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"name"</span><span class="p">,</span><span class="w"> </span><span class="nl">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"A new Service name"</span><span class="w"> </span><span class="p">},</span><span class="w">
+  </span><span class="p">{</span><span class="w"> </span><span class="nl">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"add"</span><span class="p">,</span><span class="w"> </span><span class="nl">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"description"</span><span class="p">,</span><span class="w"> </span><span class="nl">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"A Description for the new Service"</span><span class="w"> </span><span class="p">},</span><span class="w">
+  </span><span class="p">{</span><span class="w"> </span><span class="nl">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"remove"</span><span class="p">,</span><span class="w"> </span><span class="nl">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"display"</span><span class="w"> </span><span class="p">}</span><span class="w">
+</span><span class="p">]</span><span class="w">
+</span></code></pre></div></div>
+
+<h2 id="return-codes">
+<a class="anchor" href="#return-codes" aria-hidden="true"><span class="octicon octicon-link"></span></a>Return Codes</h2>
+
+<ul>
+  <li>
+    <p><a href="#success">Success</a></p>
+  </li>
+  <li>
+    <p><a href="#client-errors">Client Errors</a></p>
+  </li>
+  <li>
+    <p><a href="#server-errors">Server Errors</a></p>
+  </li>
+</ul>
+
+<h3 id="success">
+<a class="anchor" href="#success" aria-hidden="true"><span class="octicon octicon-link"></span></a>Success</h3>
+
+<ul>
+  <li>
+    <p><strong>200 OK</strong> - The request has succeeded without errors, this code
+should be returned for example when retrieving a collection or a
+single resource.</p>
+  </li>
+  <li>
+    <p><strong>201 Created</strong> - The request has been fulfilled and resulted in a
+<strong>new resource being created</strong>. The resource is available before
+this status code is returned. The response includes the HTTP body of
+the newly created resource.</p>
+  </li>
+  <li>
+    <p><strong>202 Accepted</strong> - The request has been accepted for processing, but
+the processing has not been completed. Like, resource is not fully
+available yet. This status code is usually returned when the
+resource creation happens asynchronously. In this case the HTTP
+response includes a pointer to <em>monitor</em> or a <em>job</em> where the client
+can query to get the current status of the request and the estimate
+on when the request will be actually fulfilled.</p>
+  </li>
+  <li>
+    <p><strong>204 No Content</strong> - The server has fulfilled the request but does
+not need to return an entity-body, and might want to return updated
+meta information. This HTTP response is commonly used for the DELETE
+requests, as the resource that was deleted does not exists anymore.</p>
+  </li>
+</ul>
+
+<h3 id="client-errors">
+<a class="anchor" href="#client-errors" aria-hidden="true"><span class="octicon octicon-link"></span></a>Client Errors</h3>
+
+<ul>
+  <li>
+    <p><strong>400 Bad Request</strong> - The request could not be understood by the
+server due to malformed syntax. The client SHOULD NOT repeat the
+request without modifications. In REST API this status code should
+be returned to client when the client use the wrong combination of
+attributes, like expanding the non-existing collection, or using the
+pagination parameter incorrectly. Another use-case could be creating
+or performing actions on the resource, when the wrong JSON
+serialization of the resource or action is used.</p>
+  </li>
+  <li>
+    <p><strong>401 Unauthorized</strong> - The request requires user authentication. The
+response MUST include a <em>Authenticate</em> header field containing a
+challenge applicable to the requested resource. If the request
+include <em>Authenticate</em> header, then this HTTP status code might
+indicate that the current user is <strong>not authorized</strong> to perform
+given action or to access given resource.</p>
+  </li>
+  <li>
+    <p><strong>403 Forbidden</strong> - The server understood the request, but is
+refusing to fulfill it. Authorization will not help in this case.
+This HTTP status code might indicate that the action performed is
+not supported for this resource or collection.</p>
+  </li>
+  <li>
+    <p><strong>404 Not Found</strong> - In this case, the server has not found anything
+that matches with the URL.</p>
+  </li>
+  <li>
+    <p><strong>415 Unsupported Media Type</strong> - The server is refusing to service
+the request because the entity of the request is in a format not
+supported by the requested resource for the requested method. This
+error must be returned, when the client is explicitly asking for
+format other than JSON (application/json).</p>
+  </li>
+</ul>
+
+<h3 id="server-errors">
+<a class="anchor" href="#server-errors" aria-hidden="true"><span class="octicon octicon-link"></span></a>Server Errors</h3>
+
+<ul>
+  <li>
+<strong>500 Internal Server Error</strong> - The server encountered an unexpected
+condition which prevented it from fulfilling the request. This error
+code must be used when an exception is raised in the application and
+the exception has nothing to do with the client request.</li>
+</ul>
+

@@ -1,0 +1,243 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#service-queries">Service Queries</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#querying-pictures-pertaining-to-services">Querying Pictures pertaining to services</a></li>
+<li class="toc-entry toc-h3"><a href="#querying-provision-dialogs-on-services-and-service-requests">Querying Provision Dialogs on services and service requests</a></li>
+<li class="toc-entry toc-h3"><a href="#querying-resource-actions">Querying Resource Actions</a></li>
+<li class="toc-entry toc-h3"><a href="#querying-service-and-provision-dialogs">Querying Service and Provision Dialogs</a></li>
+<li class="toc-entry toc-h3"><a href="#querying-service-dialogs">Querying Service Dialogs</a></li>
+<li class="toc-entry toc-h3"><a href="#querying-users-that-ordered-services">Querying Users that ordered services</a></li>
+<li class="toc-entry toc-h3"><a href="#querying-vms-of-services">Querying VMs of Services</a></li>
+<li class="toc-entry toc-h3"><a href="#querying-orchestration-stacks-of-services">Querying Orchestration Stacks of Services</a></li>
+</ul>
+</li>
+</ul><h2 id="service-queries">
+<a class="anchor" href="#service-queries" aria-hidden="true"><span class="octicon octicon-link"></span></a>Service Queries</h2>
+
+<p>Queries to services and related service dialogs are provided via the
+following collections:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Path</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>/api/services</td>
+      <td>Services</td>
+    </tr>
+    <tr>
+      <td>/api/service_requests</td>
+      <td>Service Requests</td>
+    </tr>
+    <tr>
+      <td>/api/service_templates</td>
+      <td>Service Templates</td>
+    </tr>
+    <tr>
+      <td>/api/service_dialogs</td>
+      <td>Service Dialogs</td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li>
+    <p><a href="#querying-pictures">Querying Pictures</a></p>
+  </li>
+  <li>
+    <p><a href="#querying-provision-dialogs">Querying Provision Dialogs</a></p>
+  </li>
+  <li>
+    <p><a href="#querying-resource-actions">Querying Resource Actions</a></p>
+  </li>
+  <li>
+    <p><a href="#querying-service-provision-dialogs">Querying Service and Provision
+Dialogs</a></p>
+  </li>
+  <li>
+    <p><a href="#querying-service-dialogs">Querying Service Dialogs</a></p>
+  </li>
+  <li>
+    <p><a href="#querying-users">Querying Users</a></p>
+  </li>
+  <li>
+    <p><a href="#querying-vms">Querying VMs</a></p>
+  </li>
+  <li>
+    <p><a href="#querying-orchestration-stacks">Querying Orchestration Stacks</a></p>
+  </li>
+</ul>
+
+<h3 id="querying-pictures-pertaining-to-services">
+<a class="anchor" href="#querying-pictures-pertaining-to-services" aria-hidden="true"><span class="octicon octicon-link"></span></a>Querying Pictures pertaining to services</h3>
+
+<p>Access to pictures for service related collections is made available
+with the <em>picture</em> virtual attribute and related <em>image_href</em>
+attribute.</p>
+
+<p>Querying all resources:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/services?expand=resources&amp;attributes=picture,picture.image_href
+
+GET /api/service_requests?expand=resources&amp;attributes=picture,picture.image_href
+
+GET /api/service_templates?expand=resources&amp;attributes=picture,picture.image_href
+</code></pre></div></div>
+
+<p>Querying specific resources:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/services/:id?attributes=picture,picture.image_href
+
+GET /api/service_requests/:id?attributes=picture,picture.image_href
+
+GET /api/service_templates/:id?attributes=picture,picture.image_href
+</code></pre></div></div>
+
+<h3 id="querying-provision-dialogs-on-services-and-service-requests">
+<a class="anchor" href="#querying-provision-dialogs-on-services-and-service-requests" aria-hidden="true"><span class="octicon octicon-link"></span></a>Querying Provision Dialogs on services and service requests</h3>
+
+<p>Querying provision dialogs on ordered services and related
+service_requests is provided by the <em>provision_dialog</em> virtual
+attribute:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/services/:id?attributes=provision_dialog
+
+GET /api/service_requests/:id?attributes=provision_dialog
+</code></pre></div></div>
+
+<h3 id="querying-resource-actions">
+<a class="anchor" href="#querying-resource-actions" aria-hidden="true"><span class="octicon octicon-link"></span></a>Querying Resource Actions</h3>
+
+<p>Querying resource_actions is provided as a subcollection of
+service_templates as follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/service_templates/:id/resource_actions
+</code></pre></div></div>
+
+<p>This allows queries like:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/service_templates/:id/resource_actions
+GET /api/service_templates/:id/resource_actions/:resource_action_id
+GET /api/service_templates/:id/resource_actions?expand=resources
+GET /api/service_templates/:id/resource_actions?expand=resources&amp;filter[]=action='Provision'
+</code></pre></div></div>
+
+<h3 id="querying-service-and-provision-dialogs">
+<a class="anchor" href="#querying-service-and-provision-dialogs" aria-hidden="true"><span class="octicon octicon-link"></span></a>Querying Service and Provision Dialogs</h3>
+
+<p>Access to service and provision dialogs is provided by the primary
+collections:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>/api/service_dialogs</td>
+    </tr>
+    <tr>
+      <td>/api/provision_dialogs</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="querying-service-dialogs">
+<a class="anchor" href="#querying-service-dialogs" aria-hidden="true"><span class="octicon octicon-link"></span></a>Querying Service Dialogs</h3>
+
+<p>Service dialogs can be queried directly from the primary collection:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/service_dialogs
+GET /api/service_dialogs/:id
+GET /api/service_dialogs/:id?resource_action_id=:ra_id
+                            &amp;target_id=:target_id
+                            &amp;target_type=:target_type
+</code></pre></div></div>
+
+<div class="note">
+
+Above :target\_type would be a valid resource type containing the
+service dialog like *service\_template* or *service*.
+
+</div>
+
+<p>Or from the Service Template where they are defined and from the related
+ordered services as follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/service_templates/:id/service_dialogs
+GET /api/service_templates/:id/service_dialogs/:service_dialog_id
+
+GET /api/services/:id/service_dialogs
+GET /api/services/:id/service_dialogs/:service_dialog_id
+</code></pre></div></div>
+
+<h3 id="querying-users-that-ordered-services">
+<a class="anchor" href="#querying-users-that-ordered-services" aria-hidden="true"><span class="octicon octicon-link"></span></a>Querying Users that ordered services</h3>
+
+<p>This is made available via the <em>user</em> virtual attribute which reflect
+the user object.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/services/:id?attributes=user
+
+GET /api/service_requests/:id?attributes=user
+</code></pre></div></div>
+
+<p>Optionally, specific user attribute can also be queried as follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/services/:id?attributes=user.name,user.email
+GET /api/services/:id?attributes=user.name,user.email
+</code></pre></div></div>
+
+<h3 id="querying-vms-of-services">
+<a class="anchor" href="#querying-vms-of-services" aria-hidden="true"><span class="octicon octicon-link"></span></a>Querying VMs of Services</h3>
+
+<p>This is made available via the <em>vms</em> subcollection of services as
+follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/services/:id/vms
+
+GET /api/services/:id?expand=vms
+</code></pre></div></div>
+
+<p>It is also possible to fetch additional attributes for the vms of a
+service all within the same request by using the <em>vms.</em> prefix in the
+attributes specification as follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/services/:id?expand=vms&amp;attributes=vms.num_cpu
+</code></pre></div></div>
+
+<p>Accessing decorators for VM resources is also made available here as
+follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/services/:id?expand=vms
+                     &amp;attributes=vms.num_cpu
+                     &amp;decorators=vms.supports_console?,vms.supports_cockpit?,vms.supports_vnc_console?
+</code></pre></div></div>
+
+<h3 id="querying-orchestration-stacks-of-services">
+<a class="anchor" href="#querying-orchestration-stacks-of-services" aria-hidden="true"><span class="octicon octicon-link"></span></a>Querying Orchestration Stacks of Services</h3>
+
+<p>This is made available via the <em>orchestration_stacks</em> subcollection of
+services as follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/services/:id/orchestration_stacks
+</code></pre></div></div>
+
+<p>Fetching the orchestration stacks in addition to the service as follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/services/:id?expand=orchestration_stacks
+</code></pre></div></div>
+
+<p>Accessing a specific orchestration stack of a service as follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/services/:id/orchestration_stacks/:orchestration_stack_id
+</code></pre></div></div>
+

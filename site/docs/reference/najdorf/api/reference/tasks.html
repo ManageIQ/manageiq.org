@@ -1,0 +1,70 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#tasks">Tasks</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#querying-tasks">Querying Tasks</a></li>
+<li class="toc-entry toc-h3"><a href="#deleting-tasks">Deleting Tasks</a></li>
+</ul>
+</li>
+</ul><h2 id="tasks">
+<a class="anchor" href="#tasks" aria-hidden="true"><span class="octicon octicon-link"></span></a>Tasks</h2>
+
+<p>Management of Tasks is available via the following endpoint:</p>
+
+<pre><code class="language-data">/api/tasks
+</code></pre>
+
+<h3 id="querying-tasks">
+<a class="anchor" href="#querying-tasks" aria-hidden="true"><span class="octicon octicon-link"></span></a>Querying Tasks</h3>
+
+<p>Querying all Tasks:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/tasks
+</code></pre></div></div>
+
+<p>Getting details of a specific Task:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/tasks/:id
+</code></pre></div></div>
+
+<p>The following actions are available on tasks:</p>
+
+<ul>
+  <li><a href="#deleting-tasks">Deleting Tasks</a></li>
+</ul>
+
+<h3 id="deleting-tasks">
+<a class="anchor" href="#deleting-tasks" aria-hidden="true"><span class="octicon octicon-link"></span></a>Deleting Tasks</h3>
+
+<p>Tasks can be deleted via either the <strong>delete</strong> POST action or the DELETE
+HTTP method.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/tasks/101
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"delete"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>or simply:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>DELETE /api/tasks/101
+</code></pre></div></div>
+
+<p>Deleting multiple Tasks can be done as follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/tasks
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"delete"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/tasks/101"</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/tasks/102"</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="err">...</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+

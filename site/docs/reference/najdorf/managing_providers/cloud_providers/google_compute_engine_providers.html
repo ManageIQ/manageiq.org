@@ -1,0 +1,266 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h1"><a href="#google-compute-engine-providers">Google Compute Engine Providers</a></li>
+<li class="toc-entry toc-h1"><a href="#adding-google-compute-engine-providers">Adding Google Compute Engine Providers</a></li>
+<li class="toc-entry toc-h1"><a href="#enabling-google-compute-engine-events">Enabling Google Compute Engine Events</a>
+<ul>
+<li class="toc-entry toc-h2"><a href="#configuring-google-compute-engine-to-export-events">Configuring Google Compute Engine to Export Events</a></li>
+<li class="toc-entry toc-h2"><a href="#viewing-google-compute-engine-events-in-manageiq">Viewing Google Compute Engine Events in ManageIQ</a></li>
+</ul>
+</li>
+</ul><h1 id="google-compute-engine-providers">
+<a class="anchor" href="#google-compute-engine-providers" aria-hidden="true"><span class="octicon octicon-link"></span></a>Google Compute Engine Providers</h1>
+
+<h1 id="adding-google-compute-engine-providers">
+<a class="anchor" href="#adding-google-compute-engine-providers" aria-hidden="true"><span class="octicon octicon-link"></span></a>Adding Google Compute Engine Providers</h1>
+
+<p>After initial installation and creation of a ManageIQ
+environment, add a Google Compute Engine provider by following this
+procedure.</p>
+
+<p><strong>Prerequisites.</strong></p>
+
+<p>To add a Google Compute Engine provider to ManageIQ, you need:</p>
+
+<ul>
+  <li>
+    <p>A Google Cloud Platform account</p>
+  </li>
+  <li>
+    <p>A Google Compute Engine project with the Google Compute Engine API
+enabled</p>
+  </li>
+  <li>
+    <p>A service account JSON key for your project</p>
+
+    <p><strong>Note:</strong></p>
+
+    <p>You can generate a private JSON key for your project in menu:IAM &amp;
+Admin[Service Accounts] in Google Cloud Platform. This key is used
+to authenticate against your provider.</p>
+
+    <p>For additional information, see the <a href="https://cloud.google.com/storage/docs/authentication">Google Cloud Platform</a> documentation.</p>
+  </li>
+</ul>
+
+<!-- end list -->
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Compute &gt; Clouds &gt; Providers</strong>.</p>
+  </li>
+  <li>
+    <p>Click <strong>Configuration</strong>, then click
+<img src="../images/1862.png" alt="1862"> (<strong>Add a New Cloud Provider</strong>).</p>
+  </li>
+  <li>
+    <p>Enter a <strong>Name</strong> for the provider.</p>
+  </li>
+  <li>
+    <p>From the <strong>Type</strong> list, select <strong>Google Compute Engine</strong>.</p>
+  </li>
+  <li>
+    <p>Select your <strong>Preferred Region</strong> from the list.</p>
+  </li>
+  <li>
+    <p>Enter your Google Compute Engine Project ID for <strong>Project</strong>.</p>
+  </li>
+  <li>
+    <p>Select the appropriate <strong>Zone</strong> if you have more than one available.
+Red Hat recommends creating a new zone for your Google Compute Engine provider.</p>
+  </li>
+  <li>
+    <p>Copy your project’s <strong>Service Account</strong> JSON key contents to the <strong>Service Account JSON</strong> field.</p>
+  </li>
+  <li>
+    <p>Click <strong>Validate</strong> to validate the credentials.</p>
+  </li>
+  <li>
+    <p>Click <strong>Add</strong>.</p>
+  </li>
+</ol>
+
+<p><strong>Note:</strong></p>
+
+<p>Make sure that NTP synchronization is enabled and working. When clocks are not synchronized, the following error will be raised:</p>
+
+<p><code class="language-plaintext highlighter-rouge">Credential validation was not successful: Authorization failed. Server message: { "error" : "invalid_grant", "error_description" : "Invalid JWT: Token must be a short-lived token and in a reasonable timeframe" }</code></p>
+
+<h1 id="enabling-google-compute-engine-events">
+<a class="anchor" href="#enabling-google-compute-engine-events" aria-hidden="true"><span class="octicon octicon-link"></span></a>Enabling Google Compute Engine Events</h1>
+
+<p>After adding Google Compute Engine as a provider in ManageIQ,
+enable events for the provider so that you can monitor the system from
+ManageIQ.</p>
+
+<p>Events are set up on a per-project basis by using Google Stackdriver
+logging combined with Google Pub/Sub. Stackdriver logging is a service
+that aggregates and exposes log events from Google services and
+applications. Stackdriver exports the log events to Google Pub/Sub, a
+messaging service. This section describes how to export activity log
+entries for a Google Compute Engine project so that events are captured
+in ManageIQ.</p>
+
+<ul>
+  <li>
+    <p>You must have owner permission on the project you are exporting.</p>
+  </li>
+  <li>
+    <p>The Google Cloud Pub/Sub API must be enabled for your project. To
+enable the API:</p>
+  </li>
+</ul>
+
+<!-- end list -->
+
+<ol>
+  <li>
+    <p>In Google Cloud Platform, select your project from the top menu bar.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/gce-products-services.png" alt="gce products services"> to
+show the <strong>Products and Services</strong> menu. Click <strong>API Manager</strong> to go
+to <a href="https://console.cloud.google.com/apis/library/">https://console.cloud.google.com/apis/library/</a>.</p>
+  </li>
+  <li>
+    <p>In the API Manager <strong>Overview</strong> tab, search for <code class="language-plaintext highlighter-rouge">Pub/Sub</code> in the
+<strong>Google APIs</strong> search bar and select <strong>Google Cloud Pub/Sub API</strong>
+from the results. Click the <strong>Enable</strong> button.</p>
+  </li>
+  <li>
+    <p>If Google Cloud Pub/Sub API is already enabled, the <strong>Enable</strong>
+button will not show, and instead <strong>Google Cloud Pub/Sub API</strong> will
+be listed under <strong>Enabled APIs</strong>.</p>
+  </li>
+</ol>
+
+<!-- end list -->
+
+<ul>
+  <li>The Stackdriver logging service must have permission to publish to
+your project’s Pub/Sub service. To add the required permissions:</li>
+</ul>
+
+<!-- end list -->
+
+<ol>
+  <li>
+    <p>In Google Cloud Platform, select your project and browse to <img src="../images/gce-products-services.png" alt="gce
+products services"> menu:Products
+and Services[IAM &amp; Admin &gt; IAM] to go to
+<a href="https://console.cloud.google.com/iam-admin/iam/">https://console.cloud.google.com/iam-admin/iam/</a>.</p>
+  </li>
+  <li>
+    <p>Assign <strong>Logs Configuration Writer</strong> permissions to your project:</p>
+
+    <ol>
+      <li>
+        <p>If the <code class="language-plaintext highlighter-rouge">cloud-logs@system.gserviceaccount.com</code> account is
+already listed under <strong>Members</strong>, ensure <strong>Logs Configuration
+Writer</strong> is selected under <strong>Role(s)</strong>.</p>
+      </li>
+      <li>
+        <p>If the <code class="language-plaintext highlighter-rouge">cloud-logs@system.gserviceaccount.com</code> account is not
+listed under <strong>Members</strong>:</p>
+
+        <ol>
+          <li>
+            <p>Click <strong>Add</strong> to add the permissions.</p>
+          </li>
+          <li>
+            <p>In the dialog box, enter
+<code class="language-plaintext highlighter-rouge">cloud-logs@system.gserviceaccount.com</code> in <strong>Members</strong> to
+add the Google APIs service account to the permissions list.</p>
+          </li>
+          <li>
+            <p>In the <strong>Select a Role</strong> dropdown, select menu:Logging[Logs
+Configuration Writer] and click <strong>Add</strong>.</p>
+          </li>
+        </ol>
+      </li>
+    </ol>
+  </li>
+</ol>
+
+<h2 id="configuring-google-compute-engine-to-export-events">
+<a class="anchor" href="#configuring-google-compute-engine-to-export-events" aria-hidden="true"><span class="octicon octicon-link"></span></a>Configuring Google Compute Engine to Export Events</h2>
+
+<p>After you have completed the steps from
+<a href="#GCE_event_prerequisites">itemizedlist_title</a>, set up your Google
+Compute Engine project to export events to ManageIQ with the
+following steps:</p>
+
+<ol>
+  <li>
+    <p>In Google Cloud Platform, click <img src="../images/gce-products-services.png" alt="gce products
+services"> to show the <strong>Products
+and Services</strong> menu, and click <strong>Logging</strong> to go to
+<a href="https://console.cloud.google.com/logs/">https://console.cloud.google.com/logs/</a>.</p>
+  </li>
+  <li>
+    <p>Select your project from the top menu bar.</p>
+  </li>
+  <li>
+    <p>Click <strong>Exports</strong> from the <strong>Logging</strong> menu.</p>
+  </li>
+  <li>
+    <p>In the <strong>Select service</strong> list, select <strong>Compute Engine</strong>.</p>
+  </li>
+  <li>
+    <p>Under <strong>Export these sources</strong>, click <strong>Add item</strong>, and select
+<code class="language-plaintext highlighter-rouge">compute.googleapis.com/activity_log</code> from the list.</p>
+  </li>
+  <li>
+    <p>Under <strong>Select export destinations</strong>, click the <strong>Publish to Cloud
+Pub/Sub topic</strong> dropdown and click <strong>Add new topic…​</strong></p>
+  </li>
+  <li>
+    <p>In the <strong>Create Cloud Pub/Sub Topic</strong> dialog, enter
+<code class="language-plaintext highlighter-rouge">manageiq-activity-log</code> as the <strong>Name</strong>. Click <strong>Create</strong>.</p>
+
+    <p><img src="../images/gce-exports.png" alt="gce exports"></p>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+<p>When changes occur to Google Compute Engine instances, ManageIQ
+is now notified and reports these changes as events.</p>
+
+<p><strong>Note:</strong></p>
+
+<p>For additional information about Google Compute Engine, see the Google
+Cloud Platform documentation:</p>
+
+<ul>
+  <li>
+    <p>For information on setting up a cloud logging export on Google Cloud
+Platform, see
+<a href="https://cloud.google.com/logging/docs/export/configure_export">https://cloud.google.com/logging/docs/export/configure_export</a>.</p>
+  </li>
+  <li>
+    <p>For information on Google Cloud Pub/Sub API operations and costs,
+see <a href="https://cloud.google.com/pubsub/">https://cloud.google.com/pubsub/</a>.</p>
+  </li>
+</ul>
+
+<h2 id="viewing-google-compute-engine-events-in-manageiq">
+<a class="anchor" href="#viewing-google-compute-engine-events-in-manageiq" aria-hidden="true"><span class="octicon octicon-link"></span></a>Viewing Google Compute Engine Events in ManageIQ</h2>
+
+<p>In ManageIQ, view events for your Google Compute Engine project
+by following these steps:</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Compute &gt; Clouds &gt; Providers</strong> and select your
+Google Compute Engine project.</p>
+  </li>
+  <li>
+    <p>Click menu: <strong>Monitoring &gt; Timelines</strong> on the provider summary page to
+see an events timeline for the project.</p>
+  </li>
+</ol>
+
+

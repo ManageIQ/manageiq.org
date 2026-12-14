@@ -1,0 +1,94 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#metric-rollups">Metric Rollups</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#getting-60-daily-metric-rollups">Getting 60 Daily Metric Rollups</a></li>
+<li class="toc-entry toc-h3"><a href="#getting-hourly-metric-rollups-for-a-range-of-dates">Getting Hourly Metric Rollups for a range of Dates</a></li>
+<li class="toc-entry toc-h3"><a href="#getting-hourly-metric-rollups-for-a-service">Getting Hourly Metric Rollups for a Service</a></li>
+<li class="toc-entry toc-h3"><a href="#getting-30-daily-metric-rollups-for-a-vm">Getting 30 Daily Metric Rollups for a Vm</a></li>
+</ul>
+</li>
+</ul><h2 id="metric-rollups">
+<a class="anchor" href="#metric-rollups" aria-hidden="true"><span class="octicon octicon-link"></span></a>Metric Rollups</h2>
+
+<p>Querying of Metric Rollups is made available via the following
+collection:</p>
+
+<pre><code class="language-data">/api/metric_rollups
+</code></pre>
+
+<p>Supported query parameters:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th>Examples</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>resource_type</td>
+      <td>VmOrTemplate, Service or any resource type that supports Metric Rollups</td>
+    </tr>
+    <tr>
+      <td>resource_ids</td>
+      <td>[id1,id2,id3, …​]</td>
+    </tr>
+    <tr>
+      <td>capture_interval</td>
+      <td>hourly, daily</td>
+    </tr>
+    <tr>
+      <td>start_date</td>
+      <td>2018-01-10, 2018-01-10T11:20:00Z</td>
+    </tr>
+    <tr>
+      <td>end_date</td>
+      <td>2018-01-17, 2017-12-31T23:59:00Z</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="getting-60-daily-metric-rollups">
+<a class="anchor" href="#getting-60-daily-metric-rollups" aria-hidden="true"><span class="octicon octicon-link"></span></a>Getting 60 Daily Metric Rollups</h3>
+
+<pre><code class="language-data">GET /api/metric_rollups?resource_type=VmOrTemplate
+                      &amp;resource_ids=[101,102,103]
+                      &amp;capture_interval=daily
+                      &amp;start_date='2017-10-01'
+                      &amp;limit=60
+</code></pre>
+
+<h3 id="getting-hourly-metric-rollups-for-a-range-of-dates">
+<a class="anchor" href="#getting-hourly-metric-rollups-for-a-range-of-dates" aria-hidden="true"><span class="octicon octicon-link"></span></a>Getting Hourly Metric Rollups for a range of Dates</h3>
+
+<pre><code class="language-data">GET /api/metric_rollups?resource_type=Service
+                      &amp;resource_ids=[55,56]
+                      &amp;capture_interval=hourly
+                      &amp;start_date='2017-11-15'
+                      &amp;end_date='2017-11-18'
+</code></pre>
+
+<p>Metric rollups can also be obtained for a specific resource as a
+subcollection:</p>
+
+<pre><code class="language-data">/api/vms/:id/metric_rollups
+</code></pre>
+
+<pre><code class="language-data">/api/services/:id/metric_rollups
+</code></pre>
+
+<h3 id="getting-hourly-metric-rollups-for-a-service">
+<a class="anchor" href="#getting-hourly-metric-rollups-for-a-service" aria-hidden="true"><span class="octicon octicon-link"></span></a>Getting Hourly Metric Rollups for a Service</h3>
+
+<pre><code class="language-data">GET /api/services/57/metric_rollups?capture_interval=hourly&amp;start_date='2017-06-15'
+</code></pre>
+
+<h3 id="getting-30-daily-metric-rollups-for-a-vm">
+<a class="anchor" href="#getting-30-daily-metric-rollups-for-a-vm" aria-hidden="true"><span class="octicon octicon-link"></span></a>Getting 30 Daily Metric Rollups for a Vm</h3>
+
+<pre><code class="language-data">GET /api/vms/104/metric_rollups?capture_interval=daily&amp;start_date='2017-01-01'&amp;limit=30
+</code></pre>
+

@@ -1,0 +1,3270 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h1"><a href="#policies-and-profiles-guide">Policies and Profiles Guide</a>
+<ul>
+<li class="toc-entry toc-h2"><a href="#policies">Policies</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#control-policies">Control Policies</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#creating-control-policies">Creating Control Policies</a></li>
+<li class="toc-entry toc-h4"><a href="#editing-basic-information-scope-and-notes-for-a-policy">Editing Basic Information, Scope, and Notes for a Policy</a></li>
+<li class="toc-entry toc-h4"><a href="#copying-a-policy">Copying a Policy</a></li>
+<li class="toc-entry toc-h4"><a href="#deleting-a-policy">Deleting a Policy</a></li>
+<li class="toc-entry toc-h4"><a href="#creating-a-new-policy-condition">Creating a New Policy Condition</a></li>
+<li class="toc-entry toc-h4"><a href="#editing-policy-condition-assignments">Editing Policy Condition Assignments</a></li>
+<li class="toc-entry toc-h4"><a href="#editing-policy-event-assignments">Editing Policy Event Assignments</a></li>
+<li class="toc-entry toc-h4"><a href="#assigning-an-action-to-an-event">Assigning an Action to an Event</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#compliance-policies">Compliance Policies</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#creating-a-compliance-policy">Creating a Compliance Policy</a></li>
+<li class="toc-entry toc-h4"><a href="#creating-a-compliance-condition-to-check-host-file-contents">Creating a Compliance Condition to Check Host File Contents</a></li>
+<li class="toc-entry toc-h4"><a href="#checking-for-compliance">Checking for Compliance</a>
+<ul>
+<li class="toc-entry toc-h5"><a href="#scheduling-a-compliance-check">Scheduling a Compliance Check</a></li>
+<li class="toc-entry toc-h5"><a href="#checking-a-virtual-machine-for-compliance-from-the-summary-screen">Checking a Virtual Machine for Compliance from the Summary Screen</a></li>
+<li class="toc-entry toc-h5"><a href="#checking-a-host-for-compliance-from-the-summary-screen">Checking a Host for Compliance from the Summary Screen</a></li>
+<li class="toc-entry toc-h5"><a href="#checking-a-replicator-for-compliance-from-the-summary-screen">Checking a Replicator for Compliance from the Summary Screen</a></li>
+<li class="toc-entry toc-h5"><a href="#checking-a-pod-for-compliance-from-the-summary-screen">Checking a Pod for Compliance from the Summary Screen</a></li>
+<li class="toc-entry toc-h5"><a href="#checking-a-container-node-for-compliance-from-the-summary-screen">Checking a Container Node for Compliance from the Summary Screen</a></li>
+<li class="toc-entry toc-h5"><a href="#checking-a-container-image-for-compliance-from-the-summary-screen">Checking a Container Image for Compliance from the Summary Screen</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#conditions">Conditions</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#creating-a-condition">Creating a Condition</a></li>
+<li class="toc-entry toc-h3"><a href="#editing-a-condition">Editing a Condition</a></li>
+<li class="toc-entry toc-h3"><a href="#copying-a-condition">Copying a Condition</a></li>
+<li class="toc-entry toc-h3"><a href="#deleting-a-condition">Deleting a Condition</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#actions">Actions</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#custom-actions">Custom Actions</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#creating-an-assign-profile-to-analysis-task-action">Creating an Assign Profile to Analysis Task Action</a></li>
+<li class="toc-entry toc-h4"><a href="#creating-a-snapshot-action">Creating a Snapshot Action</a></li>
+<li class="toc-entry toc-h4"><a href="#deleting-snapshots-by-age">Deleting Snapshots by Age</a></li>
+<li class="toc-entry toc-h4"><a href="#evaluating-an-alert">Evaluating an Alert</a></li>
+<li class="toc-entry toc-h4"><a href="#creating-an-inherit-tag-action">Creating an Inherit Tag Action</a></li>
+<li class="toc-entry toc-h4"><a href="#creating-a-cpu-reconfigure-action">Creating a CPU Reconfigure Action</a></li>
+<li class="toc-entry toc-h4"><a href="#creating-a-memory-reconfigure-action">Creating a Memory Reconfigure Action</a></li>
+<li class="toc-entry toc-h4"><a href="#creating-a-remove-tag-action">Creating a Remove Tag Action</a></li>
+<li class="toc-entry toc-h4"><a href="#creating-an-ansible-playbook-run-action">Creating an Ansible Playbook Run Action</a></li>
+<li class="toc-entry toc-h4"><a href="#creating-an-e-mail-action">Creating an E-mail Action</a></li>
+<li class="toc-entry toc-h4"><a href="#creating-an-snmp-action">Creating an SNMP Action</a></li>
+<li class="toc-entry toc-h4"><a href="#creating-a-set-custom-attribute-action">Creating a Set Custom Attribute Action</a></li>
+<li class="toc-entry toc-h4"><a href="#creating-a-tag-action">Creating a Tag Action</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#editing-an-action">Editing an Action</a></li>
+<li class="toc-entry toc-h3"><a href="#deleting-an-action">Deleting an Action</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#policy-profiles">Policy Profiles</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#creating-policy-profiles">Creating Policy Profiles</a></li>
+<li class="toc-entry toc-h3"><a href="#deleting-a-policy-profile">Deleting a Policy Profile</a></li>
+<li class="toc-entry toc-h3"><a href="#simulating-policy">Simulating Policy</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#simulating-policy-profiles-on-virtual-machines">Simulating Policy Profiles on Virtual Machines</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#assigning-policy-profiles">Assigning Policy Profiles</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#assigning-policy-profiles-to-an-infrastructure-provider">Assigning Policy Profiles to an Infrastructure Provider</a></li>
+<li class="toc-entry toc-h4"><a href="#removing-policy-profiles-from-an-infrastructure-provider">Removing Policy Profiles from an Infrastructure Provider</a></li>
+<li class="toc-entry toc-h4"><a href="#assigning-policy-profiles-to-a-cluster">Assigning Policy Profiles to a Cluster</a></li>
+<li class="toc-entry toc-h4"><a href="#removing-policy-profiles-from-a-cluster">Removing Policy Profiles from a Cluster</a></li>
+<li class="toc-entry toc-h4"><a href="#assigning-policy-profiles-to-a-host">Assigning Policy Profiles to a Host</a></li>
+<li class="toc-entry toc-h4"><a href="#removing-policy-profiles-from-a-host">Removing Policy Profiles from a Host</a></li>
+<li class="toc-entry toc-h4"><a href="#assigning-policy-profiles-to-a-virtual-machine">Assigning Policy Profiles to a Virtual Machine</a></li>
+<li class="toc-entry toc-h4"><a href="#removing-policy-profiles-from-a-virtual-machine">Removing Policy Profiles from a Virtual Machine</a></li>
+<li class="toc-entry toc-h4"><a href="#assigning-policy-profiles-to-a-resource-pool">Assigning Policy Profiles to a Resource Pool</a></li>
+<li class="toc-entry toc-h4"><a href="#removing-policy-profiles-from-a-resource-pool">Removing Policy Profiles from a Resource Pool</a></li>
+<li class="toc-entry toc-h4"><a href="#assigning-policy-profiles-to-a-cloud-provider">Assigning Policy Profiles to a Cloud Provider</a></li>
+<li class="toc-entry toc-h4"><a href="#removing-policy-profiles-from-a-cloud-provider">Removing Policy Profiles from a Cloud Provider</a></li>
+<li class="toc-entry toc-h4"><a href="#assigning-policy-profiles-to-a-network-provider">Assigning Policy Profiles to a Network Provider</a></li>
+<li class="toc-entry toc-h4"><a href="#removing-policy-profiles-from-a-network-provider">Removing Policy Profiles from a Network Provider</a></li>
+<li class="toc-entry toc-h4"><a href="#assigning-policy-profiles-to-a-container-provider">Assigning Policy Profiles to a Container Provider</a></li>
+<li class="toc-entry toc-h4"><a href="#removing-policy-profiles-from-a-container-provider">Removing Policy Profiles from a Container Provider</a></li>
+<li class="toc-entry toc-h4"><a href="#assigning-policy-profiles-to-a-replicator">Assigning Policy Profiles to a Replicator</a></li>
+<li class="toc-entry toc-h4"><a href="#removing-policy-profiles-from-a-replicator">Removing Policy Profiles from a Replicator</a></li>
+<li class="toc-entry toc-h4"><a href="#assigning-policy-profiles-to-a-pod">Assigning Policy Profiles to a Pod</a></li>
+<li class="toc-entry toc-h4"><a href="#removing-policy-profiles-from-a-pod">Removing Policy Profiles from a Pod</a></li>
+<li class="toc-entry toc-h4"><a href="#assigning-policy-profiles-to-a-container-node">Assigning Policy Profiles to a Container Node</a></li>
+<li class="toc-entry toc-h4"><a href="#removing-policy-profiles-from-a-container-node">Removing Policy Profiles from a Container Node</a></li>
+<li class="toc-entry toc-h4"><a href="#assigning-policy-profiles-to-a-container-image">Assigning Policy Profiles to a Container Image</a></li>
+<li class="toc-entry toc-h4"><a href="#removing-policy-profiles-from-a-container-image">Removing Policy Profiles from a Container Image</a></li>
+<li class="toc-entry toc-h4"><a href="#assigning-policy-profiles-to-an-instance">Assigning Policy Profiles to an Instance</a></li>
+<li class="toc-entry toc-h4"><a href="#removing-policy-profiles-from-an-instance">Removing Policy Profiles from an Instance</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#disabling-a-policy-in-a-policy-profile">Disabling a Policy in a Policy Profile</a></li>
+<li class="toc-entry toc-h3"><a href="#viewing-policy-simulation---resultant-set-of-policy-rsop">Viewing Policy Simulation - Resultant Set of Policy (RSOP)</a></li>
+<li class="toc-entry toc-h3"><a href="#exporting-and-importing-analysis-profiles">Exporting and Importing Analysis Profiles</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-entry toc-h1"><a href="#appendix">Appendix</a></li>
+<li class="toc-entry toc-h1"><a href="#events">Events</a></li>
+</ul><h1 id="policies-and-profiles-guide">
+<a class="anchor" href="#policies-and-profiles-guide" aria-hidden="true"><span class="octicon octicon-link"></span></a>Policies and Profiles Guide</h1>
+
+<h2 id="policies">
+<a class="anchor" href="#policies" aria-hidden="true"><span class="octicon octicon-link"></span></a>Policies</h2>
+
+<p>Policies are used to manage your virtual environment. There are two
+types of policies available: compliance and control. Compliance policies
+are used to harden your virtual infrastructure, making sure that your
+security requirements are adhered to. Control policies are used to check
+for a specific condition and perform an action based on the outcome. For
+example:</p>
+
+<ul>
+  <li>
+    <p>Prevent virtual machines from running without an administrator
+account.</p>
+  </li>
+  <li>
+    <p>Prevent virtual machines from starting if certain patches are not
+applied.</p>
+  </li>
+  <li>
+    <p>Configure the behavior of a production virtual machine to only start
+if it is running on a production host.</p>
+  </li>
+  <li>
+    <p>Force a SmartState Analysis when a host is added or removed from a
+cluster.</p>
+  </li>
+</ul>
+
+<h3 id="control-policies">
+<a class="anchor" href="#control-policies" aria-hidden="true"><span class="octicon octicon-link"></span></a>Control Policies</h3>
+
+<p>A control policy is a combination of an event, a condition, and an action. This combination provides management capabilities in your virtual environment.</p>
+
+<ul>
+  <li>
+    <p>An event is a trigger to check a condition.</p>
+  </li>
+  <li>
+    <p>A condition is a test that is triggered by an event.</p>
+  </li>
+  <li>
+    <p>An action is an execution that occurs if a condition is met.</p>
+  </li>
+</ul>
+
+<h4 id="creating-control-policies">
+<a class="anchor" href="#creating-control-policies" aria-hidden="true"><span class="octicon octicon-link"></span></a>Creating Control Policies</h4>
+
+<p>Create control policies by combining an event, a condition, and an action. Plan carefully the purpose of your policy before you create the policy. You can also use a scope expression that is tested immediately when the policy is triggered by an event. If the item is out of scope, then the policy does not continue on to the conditions, and none of the associated actions run.</p>
+
+<p>This procedure describes how to create a control policy, its underlying conditions, and assign its events and actions in one process. Conditions and custom actions can be created separately as well. Those procedures are described in later sections in conditions and actions. Also, a description of all events is provided in events.</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Control &gt; Explorer</strong>.</p>
+  </li>
+  <li>
+    <p>Click the <strong>Policies</strong> accordion, and select <strong>Control Policies</strong>.</p>
+  </li>
+  <li>
+    <p>Select either <strong>Host Control Policies</strong> or <strong>VM Control Policies</strong> or <strong>Replicator Control Policies</strong> or <strong>Pod Control Policies</strong> or <strong>Container Node Control Policies</strong> or <strong>Container Image Control Policies</strong>.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1847.png" alt="image"><strong>Configuration</strong>, <img src="../images/1862.png" alt="image"><strong>Add a New Host / VM / Replicator / Pod / Node / Image Control Policy</strong>.</p>
+  </li>
+  <li>
+    <p>Type in a <strong>Description</strong>.</p>
+
+    <p><img src="../images/1849.png" alt="image"></p>
+  </li>
+  <li>
+    <p>Uncheck <strong>Active</strong> if you do not want this policy to be processed even when assigned to a resource.</p>
+  </li>
+  <li>
+    <p>You can enter a <strong>Scope</strong> here (You can also create a scope as part of a condition, or not use one at all). If the host or virtual machine is not included in the scope, no actions are run.</p>
+  </li>
+  <li>
+    <p>In the <strong>Notes</strong> area, add a detailed explanation of the policy.</p>
+  </li>
+  <li>
+    <p>Click <strong>Add</strong>. You are brought to the page where you add conditions and events to your new policy.</p>
+
+    <p><img src="../images/1850.png" alt="image"></p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1847.png" alt="image"><strong>Configuration</strong> to associate conditions, events, and actions with the policy.</p>
+  </li>
+</ol>
+
+<h4 id="editing-basic-information-scope-and-notes-for-a-policy">
+<a class="anchor" href="#editing-basic-information-scope-and-notes-for-a-policy" aria-hidden="true"><span class="octicon octicon-link"></span></a>Editing Basic Information, Scope, and Notes for a Policy</h4>
+
+<p>As your enterprise’s needs change, you can change the name of a policy or its scope. If the items that are being evaluated are out of scope, policy processing stops and no actions run.</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Control &gt; Explorer</strong>.</p>
+  </li>
+  <li>
+    <p>Click the <strong>Policies</strong> accordion, and select the policy to edit.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1847.png" alt="image"><strong>Configuration</strong>, <img src="../images/1851.png" alt="image"><strong>Edit Basic Info, Scope, and Notes</strong>.</p>
+  </li>
+  <li>
+    <p>In the <strong>Scope</strong> area, create a general condition based on a simple attribute. Or, click an existing expression to edit it. Based on what you choose, different options appear. Configuring a <strong>Scope</strong> is optional for a policy.</p>
+
+    <p><img src="../images/1853.png" alt="image"></p>
+
+    <ul>
+      <li>
+        <p>Click <strong>Field</strong> to create criteria based on field values.</p>
+
+        <p><img src="../images/1854.png" alt="image"></p>
+      </li>
+      <li>
+        <p>Click <strong>Count of</strong> to create criteria based on the count of something, such as the number of snapshots for a virtual
+machine, or the number of virtual machines on a host.</p>
+
+        <p><img src="../images/1855.png" alt="image"></p>
+      </li>
+      <li>
+        <p>Click <strong>Tag</strong> to create criteria based on tags that are assigned to your resources. For example, you can check the power state of a virtual machine or see whether it is tagged as production.</p>
+
+        <p><img src="../images/1856.png" alt="image"></p>
+      </li>
+      <li>
+        <p>Click <strong>Find</strong> to seek a particular value, and then check a property. For example, finding the <strong>Admin</strong> account and
+checking that it is enabled. Use the following check commands:</p>
+
+        <ul>
+          <li>
+            <p><strong>Check Any</strong>: The result is true if one or more of the find results satisfy the check condition.</p>
+          </li>
+          <li>
+            <p><strong>Check All</strong>: All of the find results must match for a true result.</p>
+          </li>
+          <li>
+            <p><strong>Check Count</strong>: If the result satisfies the expression in check count, the result is true.</p>
+
+            <p><img src="../images/1857.png" alt="image"></p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p>Click <strong>Registry</strong> to create criteria based on registry values. For example, you can check whether DCOM is enabled on a Windows System. Note that this applies only to Windows operating systems. Registry will only be available if you are editing a VM Control Policy.</p>
+
+        <p><img src="../images/1858.png" alt="image"></p>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p>Click <img src="../images/1863.png" alt="image"><strong>Commit Expression Element Changes</strong> to add the scope.</p>
+  </li>
+  <li>
+    <p>In the <strong>Notes</strong> area, make the required changes.</p>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+<h4 id="copying-a-policy">
+<a class="anchor" href="#copying-a-policy" aria-hidden="true"><span class="octicon octicon-link"></span></a>Copying a Policy</h4>
+
+<p>You can copy a policy if its contents are similar to a new one that you want to create, then change the condition or event associated with it. This enables you to make new policies efficiently.</p>
+
+<ol>
+  <li>
+    <p>Navigate to menu: <strong>Control &gt; Explorer</strong>.</p>
+  </li>
+  <li>
+    <p>Click the <strong>Policies</strong> accordion, and select the policy that you want to copy.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1847.png" alt="image_1847"><strong>Configuration</strong>, and an option to copy the policy appears; for example, <img src="../images/1859.png" alt="image_1859"> <strong>Copy this Image Policy</strong>.</p>
+
+    <p><img src="../images/1860.png" alt="image_1860"></p>
+  </li>
+  <li>
+    <p>Click <strong>OK</strong> to confirm.</p>
+  </li>
+</ol>
+
+<p>The new policy is created with a prefix of <strong>Copy of</strong> in its description, and it can be viewed in the Policy accordion.</p>
+
+<p><img src="../images/1860-cppolicy.png" alt="image_1860-cppolicy"></p>
+
+<h4 id="deleting-a-policy">
+<a class="anchor" href="#deleting-a-policy" aria-hidden="true"><span class="octicon octicon-link"></span></a>Deleting a Policy</h4>
+
+<p>You can remove policies that you no longer need. You can remove only the policies that aren’t assigned to a policy profile.</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Control &gt; Explorer</strong>.</p>
+  </li>
+  <li>
+    <p>Click the <strong>Policies</strong> accordion, and select the policy that you want to remove.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1847.png" alt="image"><strong>Configuration</strong>, <img src="../images/1861.png" alt="image"><strong>Delete this Host/VM and Instance/Replicator/Pod/Node/Image Policy</strong>.</p>
+  </li>
+  <li>
+    <p>Click <strong>OK</strong> to confirm.</p>
+  </li>
+</ol>
+
+<h4 id="creating-a-new-policy-condition">
+<a class="anchor" href="#creating-a-new-policy-condition" aria-hidden="true"><span class="octicon octicon-link"></span></a>Creating a New Policy Condition</h4>
+
+<p>If you have not created a condition to use with this policy, you can create one directly from inside the policy. A condition can contain two elements: a scope, and an expression. The expression is mandatory, but the scope is optional. A scope is a general attribute that is quickly checked before evaluating a more complex expression. You can create a scope at either the policy or condition level.</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Control &gt; Explorer</strong>.</p>
+  </li>
+  <li>
+    <p>Click the <strong>Policies</strong> accordion, and select the policy that you want to create a new condition for.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1847.png" alt="image_1847"><strong>Configuration</strong>, <img src="../images/1862.png" alt="image"><strong>Create a new Condition assigned to this Policy</strong>.</p>
+  </li>
+  <li>
+    <p>Type in a <strong>Description</strong> for the condition. It must be unique to all the conditions.</p>
+
+    <p><img src="../images/1864.png" alt="image_1864"></p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1851.png" alt="image_1851"><strong>Edit this Scope</strong> in the <strong>Scope</strong> area to create a general expression based on a simple attribute, such as operating system version. Based on what you choose, different options display. <strong>Scope</strong> is optional.</p>
+
+    <ul>
+      <li>
+        <p>Click <strong>Field</strong> to create criteria based on field values.</p>
+
+        <p><img src="../images/1865.png" alt="image_1865"></p>
+      </li>
+      <li>
+        <p>Click <strong>Count of</strong> to create criteria based on the count of something, such as the number of snapshots for a virtual machine, or the number of virtual machines on a host.</p>
+
+        <p><img src="../images/1866.png" alt="image_1866"></p>
+      </li>
+      <li>
+        <p>Click <strong>Tag</strong> to create criteria based on tags that are assigned to your resources. For example, you can check the power state of a virtual machine or see whether it is tagged as production.</p>
+
+        <p><img src="../images/1867.png" alt="image_1867"></p>
+      </li>
+      <li>
+        <p>Click <strong>Find</strong> to seek a particular value, and then check a property. For example, finding the Admin account and checking that it is enabled. Use the following check commands:</p>
+
+        <ul>
+          <li>
+            <p><strong>Check Any</strong>: The result is true if one or more of the find results satisfy the check condition.</p>
+          </li>
+          <li>
+            <p><strong>Check All</strong>: All of the find results must match for a true result.</p>
+          </li>
+          <li>
+            <p><strong>Check Count</strong>: If the result satisfies the expression in check count, the result is true.</p>
+
+            <p><img src="../images/1868.png" alt="image_1868"></p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p>Click <strong>Registry</strong> to create criteria based on registry values. For example, you can check whether DCOM is enabled on a Windows System. This applies only to Windows operating systems. Registry is only available if you are creating a VM Control Policy.</p>
+
+        <p><img src="../images/1869.png" alt="image_1869"></p>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p>Click <img src="../images/1863.png" alt="image_1863"><strong>Commit expression element changes</strong> to add the scope.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1851.png" alt="image_1851"><strong>Edit this Expression</strong> in the <strong>Expression</strong> area. Based on what you choose, options display according to the choices that are presented in the <strong>Scope</strong> area.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1863.png" alt="image_1863"><strong>Commit Expression Element Changes</strong> to add the expression.</p>
+  </li>
+  <li>
+    <p>In <strong>Notes</strong>, type in a detailed explanation of the condition.</p>
+  </li>
+  <li>
+    <p>Click <strong>Add</strong>.</p>
+  </li>
+</ol>
+
+<p>The condition is created and is assigned directly to the policy.
+<strong>Note</strong>: The condition can be assigned to other policies.</p>
+
+<h4 id="editing-policy-condition-assignments">
+<a class="anchor" href="#editing-policy-condition-assignments" aria-hidden="true"><span class="octicon octicon-link"></span></a>Editing Policy Condition Assignments</h4>
+
+<p>Use this procedure to use a condition that was created either separately or as part of another policy. You can also remove a condition from a policy that no longer applies.</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Control &gt; Explorer</strong>.</p>
+  </li>
+  <li>
+    <p>Click the <strong>Policies</strong> accordion, and select the policy that you want to assign conditions to.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1847.png" alt="image"><strong>Configuration</strong>, <img src="../images/1851.png" alt="image"><strong>Edit this Policy’s Condition assignments</strong>.</p>
+  </li>
+  <li>
+    <p>From the <strong>Condition Selection</strong> area, you can assign conditions to the policy, remove all conditions from the policy, or remove specific conditions from the policy.</p>
+
+    <p><img src="../images/1879.png" alt="image"></p>
+
+    <ul>
+      <li>
+        <p>To add one or several conditions, select all the conditions that you want to apply from the <strong>Available Conditions</strong> box. Use <code class="language-plaintext highlighter-rouge">Ctrl</code> to add multiple conditions to a policy. Then, click <img src="../images/1876.png" alt="image"><strong>Move selected Conditions into this Policy</strong>.</p>
+      </li>
+      <li>
+        <p>Click <img src="../images/1877.png" alt="image"><strong>Remove all Conditions from this Policy</strong> to unassign any conditions from this policy.</p>
+      </li>
+      <li>
+        <p>To remove one or some conditions, select all the conditions that you want to remove from the <strong>Policy Conditions</strong> box. Use <code class="language-plaintext highlighter-rouge">Ctrl</code> to select multiple conditions. Then, click <img src="../images/1878.png" alt="image"><strong>Remove selected Conditions from this Policy</strong>.</p>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+<h4 id="editing-policy-event-assignments">
+<a class="anchor" href="#editing-policy-event-assignments" aria-hidden="true"><span class="octicon octicon-link"></span></a>Editing Policy Event Assignments</h4>
+
+<p>The policy evaluates its scopes and conditions when specified events occur in your virtual infrastructure. This procedure helps you to select those events and the actions that occur based on the evaluation of the scopes and conditions for the policy.</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Control &gt; Explorer</strong>.</p>
+  </li>
+  <li>
+    <p>Click the <strong>Policies</strong> accordion and select the control policy that you want to assign events to.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1847.png" alt="image"><strong>Configuration</strong>, <img src="../images/1851.png" alt="image"><strong>Edit this Policy’s Event assignments</strong>.</p>
+  </li>
+  <li>
+    <p>Check all the events that you want to assign to this policy.</p>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+<h4 id="assigning-an-action-to-an-event">
+<a class="anchor" href="#assigning-an-action-to-an-event" aria-hidden="true"><span class="octicon octicon-link"></span></a>Assigning an Action to an Event</h4>
+
+<p>This procedure describes how to assign an action to an event.</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Control &gt; Explorer</strong>.</p>
+  </li>
+  <li>
+    <p>Click the <strong>Policies</strong> accordion, and select the policy that you want to assign actions to.</p>
+  </li>
+  <li>
+    <p>From the <strong>Events</strong> area, click the description of the event you want to assign an action to.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1847.png" alt="image"><strong>Configuration</strong>, <img src="../images/1851.png" alt="image"><strong>Edit Actions for this Policy Event</strong>.</p>
+  </li>
+  <li>
+    <p>Select all the appropriate actions from the <strong>Available Actions</strong> box, inside the <strong>Order of Actions if ALL Conditions are True</strong>. These are the actions that take place if the resources meet the Condition of the Policy.</p>
+
+    <p><img src="../images/1882.png" alt="image"></p>
+
+    <p><strong>Note:</strong></p>
+
+    <p>Each selected action can be executed synchronously or asynchronously; synchronous actions will not start until the previous synchronous action is completed, and asynchronous action allows the next action to start whether the first action has completed or not. Also, at least one ManageIQ server in the ManageIQ zone must have the notifier server role that is enabled for the trap to be sent.</p>
+  </li>
+  <li>
+    <p>Click the add button <img src="../images/1876.png" alt="image">, then:</p>
+
+    <ul>
+      <li>
+        <p>Click the action, then click <img src="../images/1883.png" alt="image"><strong>Set selected Actions to Asynchronous</strong> to make it asynchronous.</p>
+      </li>
+      <li>
+        <p>Click the action, then click <img src="../images/1884.png" alt="image"><strong>Set selected Actions to Synchronous</strong> to make it synchronous. If creating a synchronous action, use the up and down arrows to identify in what order you want the actions to run.</p>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p>Select all the actions from the appropriate <strong>Available Actions</strong> box, inside of the <strong>Order of Actions if ANY Conditions are False</strong>. These are the actions that take place if the resources do not meet the condition of the policy.</p>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+<h3 id="compliance-policies">
+<a class="anchor" href="#compliance-policies" aria-hidden="true"><span class="octicon octicon-link"></span></a>Compliance Policies</h3>
+
+<p>Compliance policies are designed to secure your environment by checking conditions that you create. These conditions can include the same conditions that you would use in a control policy, and most of the procedures are the same. However, a compliance policy automatically assigns the mark as a compliant action when the entity type (virtual machine or host, for example) to which the policy applies passes all of the conditions. If any of the conditions are not met, then the virtual machine or host is marked as non-compliant. The compliance status is shown in the summary screen for the entity type and on the compare and drift screens.</p>
+
+<h4 id="creating-a-compliance-policy">
+<a class="anchor" href="#creating-a-compliance-policy" aria-hidden="true"><span class="octicon octicon-link"></span></a>Creating a Compliance Policy</h4>
+
+<p>Create compliance policies by assigning or creating a condition. ManageIQ automatically assigns the events and actions to the compliance policy as opposed to a control policy where you must define this yourself. The entity type (VM or host, for example) compliance check event is assigned to the compliance policy. A compliance policy runs the mark as compliant action when the virtual machine or host passes all of the conditions. If any of the conditions are not met, then the virtual machine or host is marked as non-compliant.</p>
+
+<p>Carefully plan the purpose of your policy before creating it. You can also use a scope expression that is tested immediately when the compliance check event triggers the policy. If the item is out of scope, then the policy does not continue on to the conditions, and none of the associated actions run.</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Control &gt; Explorer</strong>.</p>
+  </li>
+  <li>
+    <p>Click the <strong>Policies</strong> accordion, and select <strong>Compliance Policies</strong>.</p>
+  </li>
+  <li>
+    <p>Select either <strong>Host Compliance Policies</strong> or <strong>VM Compliance Policies</strong> or <strong>Replicator Compliance Policies</strong> or <strong>Pod Compliance Policies</strong> or <strong>Container Node Compliance Policies</strong> or <strong>Container Image Compliance Policies</strong>.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1847.png" alt="image"><strong>Configuration</strong>, <img src="../images/1862.png" alt="image"><strong>Add a new Compliance Policy</strong>.</p>
+  </li>
+  <li>
+    <p>Type in a <strong>Description</strong> for the policy.</p>
+
+    <p><img src="../images/1935.png" alt="image"></p>
+  </li>
+  <li>
+    <p>Uncheck <strong>Active</strong> if you do not want this policy to be processed even when assigned to a resource.</p>
+  </li>
+  <li>
+    <p>You can enter a scope here. (You can also create a scope as part of a condition, or not use one at all.) If the host or virtual machine is not included in the scope, no actions run.</p>
+  </li>
+  <li>
+    <p>In the <strong>Notes</strong> area, add a detailed explanation of the policy.</p>
+  </li>
+  <li>
+    <p>Click <strong>Add</strong>.</p>
+  </li>
+</ol>
+
+<p>You must add one or several conditions:</p>
+
+<ul>
+  <li>
+    <p>You can create a new condition by clicking <img src="../images/1847.png" alt="image"><strong>Configuration</strong>, <img src="../images/1862.png" alt="image"><strong>Create a new Condition assigned to this Policy</strong>, as described in <a href="#creating-a-new-policy-condition">Creating a New Policy Condition</a>.</p>
+  </li>
+  <li>
+    <p>You can use an existing condition by clicking <img src="../images/1847.png" alt="image"><strong>Configuration</strong>, <img src="../images/1851.png" alt="image"><strong>Edit this Policy’s Condition assignments</strong>, as described in <a href="#editing-policy-condition-assignments">Editing Policy Condition Assignments</a>.</p>
+  </li>
+</ul>
+
+<p>By default, if any of the conditions are false, the virtual machine is marked as non-compliant. To add other actions, such as sending an email if the virtual machine fails the compliance test:</p>
+
+<ol>
+  <li>
+    <p>Click the <strong>Compliance Check</strong> event under the policy (exact name depends on entity type, for example <strong>VM Compliance Check</strong>.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1847.png" alt="image"><strong>Configuration</strong>, <img src="../images/1851.png" alt="image"><strong>Edit Actions for this Policy Event</strong>.</p>
+  </li>
+  <li>
+    <p>Select <strong>Stop Virtual Machine</strong> and <strong>Send Email</strong> from the <strong>Available Actions</strong> area in <strong>Order of Actions if ANY conditions
+ are False</strong>. (<strong>Mark as Non-Compliant</strong> should already be selected.)</p>
+
+    <p><img src="../images/1933.png" alt="image"></p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1876.png" alt="image"><strong>Move selected Actions into this Event</strong>.</p>
+  </li>
+  <li>
+    <p>Click <strong>Add</strong>.</p>
+  </li>
+</ol>
+
+<p>You can now make this part of a policy profile. After assigning the policy profile to the virtual machine, you can check it for its compliance status either on a schedule or on demand.</p>
+
+<h4 id="creating-a-compliance-condition-to-check-host-file-contents">
+<a class="anchor" href="#creating-a-compliance-condition-to-check-host-file-contents" aria-hidden="true"><span class="octicon octicon-link"></span></a>Creating a Compliance Condition to Check Host File Contents</h4>
+
+<p>ManageIQ Control provides the ability to create a compliance condition that checks file contents. Use this to be sure that internal operating system settings meet your security criteria. Regular expressions are used to create the search pattern. Test your regular expressions thoroughly before using them in a production environment.</p>
+
+<p>Note that to search file contents you need to have collected the file using a host analysis profile.</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Control &gt; Explorer</strong>.</p>
+  </li>
+  <li>
+    <p>Click the <strong>Conditions</strong> accordion, and select <strong>Host Conditions</strong>.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1847.png" alt="image"><strong>Configuration</strong>, <img src="../images/1862.png" alt="image"><strong>Add a New Host Condition</strong>.</p>
+  </li>
+  <li>
+    <p>In <strong>Basic Information</strong>, type in a <strong>Description</strong> for the condition.</p>
+
+    <p><img src="../images/1937.png" alt="image"></p>
+  </li>
+  <li>
+    <p>Editing the <strong>Scope</strong> area is not necessary for this procedure. Skip editing any <strong>Scope</strong> conditions.</p>
+  </li>
+  <li>
+    <p>If the <strong>Expression</strong> area is not automatically opened, click <img src="../images/1851.png" alt="image"><strong>Edit this Expression</strong>, then edit the condition area to create a general condition based on a simple attribute. Based on what you choose, different options appear.</p>
+
+    <ul>
+      <li>
+        <p>Click <strong>Find</strong>, then <strong>Host.Files : Name</strong>, and the parameters to select the file that you want to check.</p>
+      </li>
+      <li>
+        <p>Click <strong>Check Any</strong>, <strong>Contents</strong>, <strong>Regular Expression Matches</strong>, and type the expression. For example, if you want to
+make sure that permit root login is set to no, type <code class="language-plaintext highlighter-rouge">^\s*PermitRootLogin\s+no</code>.</p>
+
+        <p><img src="../images/1936.png" alt="image"></p>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p>Click <img src="../images/1863.png" alt="image"><strong>Commit expression element changes</strong> to add the expression.</p>
+  </li>
+  <li>
+    <p>In <strong>Notes</strong> area, type in a detailed explanation of the condition.</p>
+  </li>
+  <li>
+    <p>Click <strong>Add</strong>.</p>
+  </li>
+</ol>
+
+<h4 id="checking-for-compliance">
+<a class="anchor" href="#checking-for-compliance" aria-hidden="true"><span class="octicon octicon-link"></span></a>Checking for Compliance</h4>
+
+<p>After you have created your compliance policies and assigned them to a policy profile, you can check compliance in two ways. You can either schedule the compliance check or perform the check directly from the summary screen.</p>
+
+<p>The compliance check runs all compliance policies that are assigned to the host or virtual machine. If the item fails any of the checks, it is marked as non-compliant in the item’s summary screen.</p>
+
+<p><strong>Note:</strong></p>
+
+<p>To schedule, you must have <code class="language-plaintext highlighter-rouge">EvmRole-administrator</code> access to the ManageIQ server.</p>
+
+<h5 id="scheduling-a-compliance-check">
+<a class="anchor" href="#scheduling-a-compliance-check" aria-hidden="true"><span class="octicon octicon-link"></span></a>Scheduling a Compliance Check</h5>
+
+<ol>
+  <li>
+    <p>Click <img src="../images/config-gear.png" alt="config gear"><strong>Configuration</strong>.</p>
+  </li>
+  <li>
+    <p>Click the <strong>Settings</strong> accordion, and select <strong>Schedules</strong>.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1847.png" alt="image"><strong>Configuration</strong>, <img src="../images/1862.png" alt="image"><strong>Add a new Schedule</strong>.</p>
+  </li>
+  <li>
+    <p>In the <strong>Adding a new Schedule</strong> area, type in a name and description for the schedule.</p>
+
+    <p><img src="../images/1940.png" alt="image"></p>
+  </li>
+  <li>
+    <p>Select <strong>Active</strong> if you want to enable this scan.</p>
+  </li>
+  <li>
+    <p>From the <strong>Action</strong> dropdown, select the type of compliance check you want to schedule. Depending on the type of analysis you choose, you are presented with one of the following group boxes:</p>
+
+    <ul>
+      <li>
+        <p>If you choose <strong>VM Compliance Check</strong>, you are presented with <strong>VM Selection</strong> where you can choose to check all VMs, all VMs for a specific provider, all VMs for a cluster, all VMs for a specific host, a single VM, or you can select VMs by using a global filter.</p>
+
+        <p><img src="../images/1939.png" alt="image"></p>
+      </li>
+      <li>
+        <p>If you choose <strong>Host Compliance Check</strong>, you are presented with <strong>Host Selection</strong> where you can choose to analyze all hosts, all hosts for a specific provider, all hosts for a cluster, a single host, or you can select hosts by using a global filter.</p>
+      </li>
+      <li>
+        <p>If you choose <strong>Container Image Compliance Check</strong>, you are presented with <strong>Image Selection</strong> where you can choose to
+analyze all images, all images for a specific provider, or a single image.</p>
+      </li>
+    </ul>
+  </li>
+</ol>
+
+<p><strong>Note:</strong></p>
+
+<p>You can schedule a host analysis only for connected virtual machines, not repository virtual machines that were discovered through that host. Since repository virtual machines do not retain a relationship with the host that discovered them, there is no current way to scan them through the scheduling feature. The host is shown because it might have connected virtual machines in the future when the schedule is set to run.</p>
+
+<ol>
+  <li>
+    <p>From the <strong>Run</strong> menu, select how often you want the analysis to run. Your options after that depend on which run option you choose.</p>
+
+    <p><img src="../images/1938.png" alt="image_1938"></p>
+
+    <ul>
+      <li>
+        <p>Select <strong>Once</strong> to have the analysis run just one time.</p>
+      </li>
+      <li>
+        <p>Select <strong>Hourly</strong> to run the analysis hourly. You’re prompted to select how many hours you want between each analysis.</p>
+      </li>
+      <li>
+        <p>Select <strong>Daily</strong> to run the analysis daily. You’re prompted to select how many days you want between each analysis.</p>
+      </li>
+      <li>
+        <p>Select <strong>Weekly</strong> to run the analysis weekly. You’re prompted to select how many weeks you want between each analysis.</p>
+      </li>
+      <li>
+        <p>Select <strong>Monthly</strong> to run the analysis monthly. You’re prompted to select how many months you want between each analysis.</p>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p>Select the time zone for the schedule.</p>
+  </li>
+  <li>
+    <p>Type or select a date to begin the schedule in <strong>Starting Date</strong>.</p>
+  </li>
+  <li>
+    <p>Select a starting time based on a 24-hour clock in the selected time zone.</p>
+  </li>
+  <li>
+    <p>Click <strong>Add</strong>.</p>
+  </li>
+</ol>
+
+<h5 id="checking-a-virtual-machine-for-compliance-from-the-summary-screen">
+<a class="anchor" href="#checking-a-virtual-machine-for-compliance-from-the-summary-screen" aria-hidden="true"><span class="octicon octicon-link"></span></a>Checking a Virtual Machine for Compliance from the Summary Screen</h5>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Compute &gt; Infrastructure &gt; Virtual Machines</strong>, select the virtual machine that you want to check for compliance.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1941.png" alt="image"><strong>Policy</strong>, and then <img src="../images/1942.png" alt="image"><strong>Check Compliance of Last Known Configuration</strong>.</p>
+  </li>
+  <li>
+    <p>A confirmation message appears. Click <strong>OK</strong>.</p>
+  </li>
+  <li>
+    <p>To view the compliance history, click the virtual machine. Under <strong>Compliance</strong>, if <strong>History</strong> is <strong>Available</strong>, click it to see its compliance history.</p>
+
+    <p><img src="../images/1943.png" alt="image"></p>
+  </li>
+</ol>
+
+<h5 id="checking-a-host-for-compliance-from-the-summary-screen">
+<a class="anchor" href="#checking-a-host-for-compliance-from-the-summary-screen" aria-hidden="true"><span class="octicon octicon-link"></span></a>Checking a Host for Compliance from the Summary Screen</h5>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Compute &gt; Infrastructure &gt; Hosts</strong>, click the host that you want to check for compliance.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1941.png" alt="image"><strong>Policy</strong>, and then <img src="../images/1942.png" alt="image"><strong>Check Compliance of Last Known
+ Configuration</strong> or <img src="../images/1942.png" alt="image"><strong>Analyze then Check Compliance</strong>.</p>
+  </li>
+  <li>
+    <p>To view the compliance history, click <strong>Available</strong> next to <strong>History</strong>.</p>
+
+    <p><img src="../images/1945.png" alt="image"></p>
+  </li>
+</ol>
+
+<h5 id="checking-a-replicator-for-compliance-from-the-summary-screen">
+<a class="anchor" href="#checking-a-replicator-for-compliance-from-the-summary-screen" aria-hidden="true"><span class="octicon octicon-link"></span></a>Checking a Replicator for Compliance from the Summary Screen</h5>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Compute &gt; Containers &gt; Replicators</strong>, select the replicator that you want to check for compliance.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1941.png" alt="image"><strong>Policy</strong>, and then <img src="../images/1942.png" alt="image"><strong>Check Compliance of Last Known Configuration</strong>.</p>
+  </li>
+  <li>
+    <p>A confirmation message appears. Click <strong>OK</strong>.</p>
+  </li>
+  <li>
+    <p>. To view the compliance history, click the replicator. Under <strong>Compliance</strong>, if <strong>History</strong> is <strong>Available</strong>, click to see its compliance history.</p>
+
+    <p><img src="../images/1943.png" alt="image"></p>
+  </li>
+</ol>
+
+<h5 id="checking-a-pod-for-compliance-from-the-summary-screen">
+<a class="anchor" href="#checking-a-pod-for-compliance-from-the-summary-screen" aria-hidden="true"><span class="octicon octicon-link"></span></a>Checking a Pod for Compliance from the Summary Screen</h5>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Compute &gt; Containers &gt; Pods</strong>, select the pod that you want to check for compliance.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1941.png" alt="image"><strong>Policy</strong>, and then <img src="../images/1942.png" alt="image"><strong>Check Compliance of Last Known
+ Configuration</strong>.</p>
+  </li>
+  <li>
+    <p>A confirmation message appears. Click <strong>OK</strong>.</p>
+  </li>
+  <li>
+    <p>To view the compliance history, click the pod. Under <strong>Compliance</strong>, if <strong>History</strong> is <strong>Available</strong>, click to see its
+ compliance history.</p>
+
+    <p><img src="../images/1943.png" alt="image"></p>
+  </li>
+</ol>
+
+<h5 id="checking-a-container-node-for-compliance-from-the-summary-screen">
+<a class="anchor" href="#checking-a-container-node-for-compliance-from-the-summary-screen" aria-hidden="true"><span class="octicon octicon-link"></span></a>Checking a Container Node for Compliance from the Summary Screen</h5>
+
+<ol>
+  <li>
+    <p>Browse to menu: Compute &gt; Containers &gt; Container Nodes**, click the node that you want to check for compliance.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1941.png" alt="image"><strong>Policy</strong>, and then <img src="../images/1942.png" alt="image"><strong>Check Compliance of Last Known
+ Configuration</strong>.</p>
+  </li>
+  <li>
+    <p>A confirmation message appears. Click <strong>OK</strong>.</p>
+  </li>
+  <li>
+    <p>To view the compliance history, click the node. Under <strong>Compliance</strong>, if <strong>History</strong> is <strong>Available</strong>, click to see its
+ compliance history.</p>
+
+    <p><img src="../images/1943.png" alt="image"></p>
+  </li>
+</ol>
+
+<h5 id="checking-a-container-image-for-compliance-from-the-summary-screen">
+<a class="anchor" href="#checking-a-container-image-for-compliance-from-the-summary-screen" aria-hidden="true"><span class="octicon octicon-link"></span></a>Checking a Container Image for Compliance from the Summary Screen</h5>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Compute &gt; Infrastructure &gt; Container Images</strong>, select the container image that you want to check for compliance.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1941.png" alt="image"><strong>Policy</strong>, and then <img src="../images/1942.png" alt="image"><strong>Check Compliance of Last Known
+ Configuration</strong>.</p>
+  </li>
+  <li>
+    <p>A confirmation message appears. Click <strong>OK</strong>.</p>
+  </li>
+  <li>
+    <p>To view the compliance history, click the container image. Under <strong>Compliance</strong>, if <strong>History</strong> is <strong>Available</strong>, click to see its compliance history.</p>
+
+    <p><img src="../images/1943.png" alt="image"></p>
+  </li>
+</ol>
+
+<h2 id="conditions">
+<a class="anchor" href="#conditions" aria-hidden="true"><span class="octicon octicon-link"></span></a>Conditions</h2>
+
+<p>Conditions are tests that are performed on attributes of virtual machines. A condition can contain two elements, a scope, and an expression. The expression is mandatory, but the scope is optional. A scope is a general attribute that is quickly checked before evaluating a more complex expression. For example, you might use a scope to check the operating system, and use an expression to check for a specific set of applications or security patches that only apply to the operating system referenced in the scope. If no conditions, scope, or expression, are defined for a policy, the policy is considered unconditional and returns a true value.</p>
+
+<h3 id="creating-a-condition">
+<a class="anchor" href="#creating-a-condition" aria-hidden="true"><span class="octicon octicon-link"></span></a>Creating a Condition</h3>
+
+<p>You can create a condition either from within a policy screen or by going directly to the expression editor in the ManageIQ console. You need to define a description and an expression element. The expression element defines what criteria you want to use to test the condition.</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Control &gt; Explorer</strong>.</p>
+  </li>
+  <li>
+    <p>Click the <strong>Conditions</strong> accordion, and select either <strong>Host / Node Conditions</strong> or <strong>VM and Instance Conditions</strong> or <strong>Replicator Conditions</strong> or <strong>Pod</strong> or <strong>Node Conditions</strong> or <strong>Image Conditions</strong>.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1847.png" alt="image_1847"> <strong>Configuration</strong>, then <img src="../images/1862.png" alt="image_1862"><strong>Add a New Host / VM / Replicator / Pod / Node / Image Condition</strong>.</p>
+  </li>
+  <li>
+    <p>Enter a <strong>Description</strong> for the condition.</p>
+
+    <p><img src="../images/1886.png" alt="image_1886"></p>
+  </li>
+  <li>
+    <p>Click <strong>Edit this Scope</strong> in the <strong>Scope</strong> area to create a general condition based on a simple attribute. Based on what you choose, different options appear. Creating a scope is optional.</p>
+
+    <p><img src="../images/1887.png" alt="image_1887"></p>
+
+    <ul>
+      <li>
+        <p>Click <strong>Field</strong> to create criteria based on field values.</p>
+
+        <p><img src="../images/1888.png" alt="image_1888"></p>
+      </li>
+      <li>
+        <p>Click <strong>Count of</strong> to create criteria based on the count of something, such as the number of network adapters on the host.</p>
+
+        <p><img src="../images/1889.png" alt="image_1889"></p>
+      </li>
+      <li>
+        <p>Click <strong>Tag</strong> to create criteria based on tags that are assigned to your resources. For example, you can check the power state of a virtual machine or see whether it is tagged as production.</p>
+
+        <p><img src="../images/1890.png" alt="image_1890"></p>
+      </li>
+      <li>
+        <p>Click <strong>Find</strong> to seek a particular value, and then check a property. For example, finding the Admin account and checking that it is enabled. Use the following check commands:</p>
+
+        <ul>
+          <li>
+            <p><strong>Check Any</strong>: The result is true if one or more of the find results satisfy the check condition.</p>
+          </li>
+          <li>
+            <p><strong>Check All</strong>: All of the find results must match for a true result.</p>
+          </li>
+          <li>
+            <p><strong>Check Count</strong>: If the result satisfies the expression in check count, the result is true.</p>
+
+            <p><img src="../images/1891.png" alt="image_1891"></p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p>Click <strong>Registry</strong> to create criteria based on registry values. For example, you can check whether DCOM is enabled on a Windows System. This applies only to Windows operating systems. Registry will only be available if you are creating a VM Condition.</p>
+
+        <p><img src="../images/1892.png" alt="image_1892"></p>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p>Click <img src="../images/1863.png" alt="image_1863"><strong>Commit expression element changes</strong> to add the scope.</p>
+  </li>
+  <li>
+    <p>Click <strong>Edit this Expression</strong> in the <strong>Expression</strong> area to create a general condition based on a simple attribute. Based on what you choose, different options appear.</p>
+
+    <ul>
+      <li>
+        <p>Click <strong>Field</strong> to create criteria based on field values.</p>
+
+        <p><img src="../images/1893.png" alt="image_1893"></p>
+      </li>
+      <li>
+        <p>Click <strong>Count of</strong> to create criteria based on the count of something, such as the number of snapshots for a virtual machine, or the number of virtual machines on a host.</p>
+
+        <p><img src="../images/1894.png" alt="image_1894"></p>
+      </li>
+      <li>
+        <p>Click <strong>Tag</strong> to create criteria based on tags assigned to your resources. For example, you can check the power state of a virtual machine or see whether it is tagged as production.</p>
+
+        <p><img src="../images/1895.png" alt="image_1895"></p>
+      </li>
+      <li>
+        <p>Click <strong>Find</strong> to seek a particular value, and then check a property. For example, finding the Admin account and checking that it is enabled. Use the following check commands.</p>
+
+        <ul>
+          <li>
+            <p><strong>Check Any</strong>: The result is true if one or more of the find results satisfy the check condition.</p>
+          </li>
+          <li>
+            <p><strong>Check All</strong>: All of the find results must match for a true result.</p>
+          </li>
+          <li>
+            <p><strong>Check Count</strong>: If the result satisfies the expression in check count, the result is true.</p>
+
+            <p><img src="../images/1896.png" alt="image_1896"></p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p>Click <strong>Registry</strong> to create criteria based on registry values. For example, you can check whether DCOM is enabled on a Windows System. This applies only to Windows operating systems.</p>
+
+        <p><img src="../images/1897.png" alt="image_1897"></p>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p>Click <img src="../images/1863.png" alt="image"><strong>Commit expression element changes</strong> to add the expression.</p>
+  </li>
+  <li>
+    <p>In <strong>Notes</strong>, type in a detailed explanation of the condition.</p>
+  </li>
+  <li>
+    <p>Click <strong>Add</strong>.</p>
+  </li>
+</ol>
+
+<h3 id="editing-a-condition">
+<a class="anchor" href="#editing-a-condition" aria-hidden="true"><span class="octicon octicon-link"></span></a>Editing a Condition</h3>
+
+<p>Edit a condition to add more expressions to it or modify its properties. You can edit conditions that you created.</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Control &gt; Explorer</strong>.</p>
+  </li>
+  <li>
+    <p>Click the <strong>Conditions</strong> accordion, and click the condition that you want to edit.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1847.png" alt="image"><strong>Configuration</strong>, <img src="../images/1851.png" alt="image"><strong>Edit this Condition</strong>.</p>
+  </li>
+  <li>
+    <p>Click in either the <strong>Scope</strong> or <strong>Expression</strong> area, and click the part of the condition to edit.</p>
+
+    <p><img src="../images/1898.png" alt="image"></p>
+  </li>
+  <li>
+    <p>Make the edits for the current expression.</p>
+
+    <ul>
+      <li>
+        <p>Click <img src="../images/1863.png" alt="image"><strong>Commit expression element changes</strong> to add the changes.</p>
+      </li>
+      <li>
+        <p>Click <img src="../images/1899.png" alt="image"><strong>Undo the previous change</strong> to cancel the last action executed.</p>
+      </li>
+      <li>
+        <p>Click <img src="../images/1900.png" alt="image"><strong>Redo the previous change</strong> to repeat the previous action executed.</p>
+      </li>
+      <li>
+        <p>Click <img src="../images/1901.png" alt="image"><strong>AND with a new expression element</strong> to create a logical AND with a new expression element.</p>
+      </li>
+      <li>
+        <p>Click <img src="../images/1902.png" alt="image"><strong>OR with a new expression element</strong> to create a logical OR with a new expression element.</p>
+      </li>
+      <li>
+        <p>Click <img src="../images/1903.png" alt="image"><strong>Wrap this expression element with a NOT</strong> to create a logical NOT on an expression element.</p>
+      </li>
+      <li>
+        <p>Click <img src="../images/1904.png" alt="image"><strong>Remove this expression element</strong> to take out the current expression element.</p>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p>When you complete all of the changes to the condition, click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+<h3 id="copying-a-condition">
+<a class="anchor" href="#copying-a-condition" aria-hidden="true"><span class="octicon octicon-link"></span></a>Copying a Condition</h3>
+
+<p>You can copy a condition to create a similar condition, then change the values that are associated with it. You can copy the sample conditions that are provided to customize them to your environment.</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Control &gt; Explorer</strong>.</p>
+  </li>
+  <li>
+    <p>Click the <strong>Conditions</strong> accordion, and select the condition that you want to copy.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1847.png" alt="image"> <strong>Configuration</strong>, <img src="../images/1859.png" alt="image"> <strong>Copy this Condition to a new Condition</strong>.</p>
+  </li>
+  <li>
+    <p>Make all the changes that you need for the new condition. The description must be unique to all conditions.</p>
+  </li>
+  <li>
+    <p>Click <strong>Add</strong>.</p>
+  </li>
+</ol>
+
+<h3 id="deleting-a-condition">
+<a class="anchor" href="#deleting-a-condition" aria-hidden="true"><span class="octicon octicon-link"></span></a>Deleting a Condition</h3>
+
+<p>Remove conditions that are no longer applicable. You can delete only the conditions that are not part of a policy. To be able to delete the condition, you must remove the policy first.</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Control &gt; Explorer</strong>.</p>
+  </li>
+  <li>
+    <p>Click the <strong>Conditions</strong> accordion, and click the condition that you want to remove.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1847.png" alt="image_1847"><strong>Configuration</strong>, <img src="../images/1861.png" alt="image_1861"><strong>Delete this VM and Instance Condition</strong>.</p>
+  </li>
+  <li>
+    <p>Click <strong>OK</strong> to confirm.</p>
+  </li>
+</ol>
+
+<h2 id="actions">
+<a class="anchor" href="#actions" aria-hidden="true"><span class="octicon octicon-link"></span></a>Actions</h2>
+
+<p>Actions are performed after the condition is evaluated. Control comes with a set of default actions that you can choose from. You can also create some of your own.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Action</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Cancel vCenter Task</td>
+      <td>Stop current vCenter Task. Due to limitations of vCenter, this applies only to cloning tasks.</td>
+    </tr>
+    <tr>
+      <td>Check Host or VM Compliance</td>
+      <td>Run compliance checks.</td>
+    </tr>
+    <tr>
+      <td>Collect Running Processes on VM Guest OS</td>
+      <td>Collect the list of running processes from the guest operating system.</td>
+    </tr>
+    <tr>
+      <td>Connect All CD-ROM Drives for Virtual Machine</td>
+      <td>Connect all the CD-ROM drives for the virtual machine.</td>
+    </tr>
+    <tr>
+      <td>Connect All Floppy Drives for Virtual Machine</td>
+      <td>Connect all the floppy drives for the virtual machine.</td>
+    </tr>
+    <tr>
+      <td>Connect All Floppy and CD-ROM Drives for Virtual Machine</td>
+      <td>Connect all of the floppy and CD-ROM drives for virtual machine.</td>
+    </tr>
+    <tr>
+      <td>Convert to Template</td>
+      <td>Convert this virtual machine to a template.</td>
+    </tr>
+    <tr>
+      <td>Delete all Snapshots</td>
+      <td>Remove all snapshots for a virtual machine.</td>
+    </tr>
+    <tr>
+      <td>Delete Most Recent Snapshot</td>
+      <td>Removes a virtual machine’s most recent snapshot.</td>
+    </tr>
+    <tr>
+      <td>Delete VM from Disk</td>
+      <td>Remove the virtual machine from disk.</td>
+    </tr>
+    <tr>
+      <td>Disconnect All CD-ROM Drives for Virtual Machine</td>
+      <td>Disconnect all the CD-ROM drives for the virtual machine.</td>
+    </tr>
+    <tr>
+      <td>Disconnect All Floppy Drives for Virtual Machine</td>
+      <td>Disconnect all the floppy drives for the virtual machine.</td>
+    </tr>
+    <tr>
+      <td>Disconnect All Floppy and CD-ROM Drives for Virtual Machine</td>
+      <td>Disconnect all of the floppy and CD-ROM drives for virtual machine.</td>
+    </tr>
+    <tr>
+      <td>Execute an external script</td>
+      <td>Run an external script.</td>
+    </tr>
+    <tr>
+      <td>Generate Audit Event</td>
+      <td>Write an entry to the audit log and to the VMDB.</td>
+    </tr>
+    <tr>
+      <td>Generate log message</td>
+      <td>Write an entry to the ManageIQ log.</td>
+    </tr>
+    <tr>
+      <td>Initiate SmartState Analysis for Host</td>
+      <td>Start a SmartState Analysis for a host.</td>
+    </tr>
+    <tr>
+      <td>Initiate SmartState Analysis for VM</td>
+      <td>Start a SmartState Analysis for a virtual machine.</td>
+    </tr>
+    <tr>
+      <td>Invoke a Custom Automation</td>
+      <td>For use with ManageIQ automate. It enables you to run tasks and notifications automatically.</td>
+    </tr>
+    <tr>
+      <td>Mark as Non-Compliant</td>
+      <td>Used with compliance policies. Mark resource as non-compliant. (Compliance status is viewable in summary screens.)</td>
+    </tr>
+    <tr>
+      <td>Prevent current event from proceeding</td>
+      <td>Stop the current event from continuing.</td>
+    </tr>
+    <tr>
+      <td>Put Virtual Machine Guest OS in Standby</td>
+      <td>Put the virtual machines operating system in standby mode.</td>
+    </tr>
+    <tr>
+      <td>Raise Automation Event</td>
+      <td>Used with ManageIQ automate.</td>
+    </tr>
+    <tr>
+      <td>Refresh data from vCenter</td>
+      <td>Perform a refresh of the vCenter.</td>
+    </tr>
+    <tr>
+      <td>Remove Virtual Machine from Inventory</td>
+      <td>Take the virtual machine out of inventory.</td>
+    </tr>
+    <tr>
+      <td>Retire Virtual Machine</td>
+      <td>Retire the virtual machine. (It remains in inventory, but cannot be started.)</td>
+    </tr>
+    <tr>
+      <td>Show EVM Event on Timeline</td>
+      <td>To show the EVM event on the timeline.</td>
+    </tr>
+    <tr>
+      <td>Shutdown Virtual Machines Guest OS</td>
+      <td>Shut down the virtual machine’s operating system.</td>
+    </tr>
+    <tr>
+      <td>Start Virtual Machine</td>
+      <td>Power on the virtual machine.</td>
+    </tr>
+    <tr>
+      <td>Stop Virtual Machine</td>
+      <td>Power off the virtual machine.</td>
+    </tr>
+    <tr>
+      <td>Suspend Virtual Machine</td>
+      <td>Suspend the virtual machine.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Default Actions and Descriptions</p>
+
+<h3 id="custom-actions">
+<a class="anchor" href="#custom-actions" aria-hidden="true"><span class="octicon octicon-link"></span></a>Custom Actions</h3>
+
+<p>You can create a custom action by using the ManageIQ console. Enter a description and action type. Procedures for each type of action are shown in the following sections. When you create a policy, you can associate actions with specific events.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Custom Action</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Assign Profile to Analysis Task</td>
+      <td>When initiating a Smart State Analysis event, you can assign a specific analysis profile.</td>
+    </tr>
+    <tr>
+      <td>Create a Snapshot</td>
+      <td>Creates a snapshot with a name that you provide.</td>
+    </tr>
+    <tr>
+      <td>Delete Snapshots by Age</td>
+      <td>Removes snapshots based on how old they are.</td>
+    </tr>
+    <tr>
+      <td>Evaluate Alerts</td>
+      <td>Checks for alerts. This is required for the alert to be delivered.</td>
+    </tr>
+    <tr>
+      <td>Inherit Parent Tags</td>
+      <td>Assigns tags from the parent cluster, host, datastore, or resource pool.</td>
+    </tr>
+    <tr>
+      <td>Invoke a Custom Automation</td>
+      <td>For use with ManageIQ automate.</td>
+    </tr>
+    <tr>
+      <td>Reconfigure CPUs</td>
+      <td>Reconfigure the number of CPUs for a virtual machine to the number you specify.</td>
+    </tr>
+    <tr>
+      <td>Reconfigure Memory</td>
+      <td>Reconfigure the amount of memory for a virtual machine to the amount you specify.</td>
+    </tr>
+    <tr>
+      <td>Remove Tags</td>
+      <td>Removes tags from the resource.</td>
+    </tr>
+    <tr>
+      <td>Run Ansible Playbook</td>
+      <td>Run an Ansible playbook against an inventory selection.</td>
+    </tr>
+    <tr>
+      <td>Send an E-mail</td>
+      <td>Send an email to an address that you provide. This type of action can be used in an alert.</td>
+    </tr>
+    <tr>
+      <td>Send an SNMP trap</td>
+      <td>Send an SNMP (Simple Network Management Protocol) trap to the host you specify. This type of action can be used for an alert.</td>
+    </tr>
+    <tr>
+      <td>Set a Custom Attribute in vCenter</td>
+      <td>Set the value of a custom attribute in vCenter.</td>
+    </tr>
+    <tr>
+      <td>Tag</td>
+      <td>Assign a company tag that you specify to a virtual machine.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Custom Actions and Descriptions</p>
+
+<h4 id="creating-an-assign-profile-to-analysis-task-action">
+<a class="anchor" href="#creating-an-assign-profile-to-analysis-task-action" aria-hidden="true"><span class="octicon octicon-link"></span></a>Creating an Assign Profile to Analysis Task Action</h4>
+
+<p>Use this action for assigning specific analysis profiles to virtual machines. You must create an analysis profile before assigning it to an action. You can only assign this action to an analysis start event.</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Control &gt; Explorer</strong>.</p>
+  </li>
+  <li>
+    <p>Click the <strong>Actions</strong> accordion, then click <img src="../images/1847.png" alt="image"><strong>Configuration</strong>, <img src="../images/1862.png" alt="image"><strong>Add a new Action</strong>.</p>
+  </li>
+  <li>
+    <p>Type in a <strong>Description</strong> for the <strong>Action Type</strong>.</p>
+
+    <p><img src="../images/1905.png" alt="image"></p>
+  </li>
+  <li>
+    <p>Select <strong>Assign Profile to Analysis Task</strong> from <strong>Action Type</strong>.</p>
+  </li>
+  <li>
+    <p>Select a profile from the <strong>Analysis profiles</strong>.</p>
+  </li>
+  <li>
+    <p>Click <strong>Add</strong>.</p>
+  </li>
+</ol>
+
+<h4 id="creating-a-snapshot-action">
+<a class="anchor" href="#creating-a-snapshot-action" aria-hidden="true"><span class="octicon octicon-link"></span></a>Creating a Snapshot Action</h4>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Control &gt; Explorer</strong>.</p>
+  </li>
+  <li>
+    <p>Click the <strong>Actions</strong> accordion, then click <img src="../images/1847.png" alt="image"><strong>Configuration</strong>, <img src="../images/1862.png" alt="image"><strong>Add a new Action</strong>.</p>
+  </li>
+  <li>
+    <p>Type in a <strong>Description</strong> for the action.</p>
+
+    <p><img src="../images/1907.png" alt="image"></p>
+  </li>
+  <li>
+    <p>Select <strong>Create a Snapshot</strong> from <strong>Action Type</strong>.</p>
+  </li>
+  <li>
+    <p>Type in a <strong>Snapshot Name</strong>.</p>
+
+    <p><img src="../images/1908.png" alt="image"></p>
+  </li>
+  <li>
+    <p>Click <strong>Add</strong> when you are finished.</p>
+  </li>
+</ol>
+
+<h4 id="deleting-snapshots-by-age">
+<a class="anchor" href="#deleting-snapshots-by-age" aria-hidden="true"><span class="octicon octicon-link"></span></a>Deleting Snapshots by Age</h4>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Control &gt; Explorer</strong>.</p>
+  </li>
+  <li>
+    <p>Click the <strong>Actions</strong> accordion, then click <img src="../images/1847.png" alt="image"><strong>Configuration</strong>, <img src="../images/1862.png" alt="image"><strong>Add a new Action</strong>.</p>
+  </li>
+  <li>
+    <p>Type in a <strong>Description</strong> for the action.</p>
+
+    <p><img src="../images/1909.png" alt="image"></p>
+  </li>
+  <li>
+    <p>Select <strong>Delete Snapshots by Age</strong> from <strong>Action Type</strong>.</p>
+  </li>
+  <li>
+    <p>Select the age of snapshots to delete.</p>
+
+    <p><img src="../images/1910.png" alt="image"></p>
+  </li>
+  <li>
+    <p>Click <strong>Add</strong>.</p>
+  </li>
+</ol>
+
+<h4 id="evaluating-an-alert">
+<a class="anchor" href="#evaluating-an-alert" aria-hidden="true"><span class="octicon octicon-link"></span></a>Evaluating an Alert</h4>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Control &gt; Explorer</strong>.</p>
+  </li>
+  <li>
+    <p>Click the <strong>Actions</strong> accordion, then click <img src="../images/1847.png" alt="image"><strong>Configuration</strong>, <img src="../images/1862.png" alt="image"><strong>Add a new Action</strong>.</p>
+  </li>
+  <li>
+    <p>Type in a <strong>Description</strong> for the action.</p>
+
+    <p><img src="../images/1911.png" alt="image"></p>
+  </li>
+  <li>
+    <p>Select <strong>Evaluate Alerts</strong> from <strong>Action Type</strong>.</p>
+  </li>
+  <li>
+    <p>Select the alerts to be evaluated and click <img src="../images/1876.png" alt="image"> (Move selected Alerts into this Action). Use the <code class="language-plaintext highlighter-rouge">Ctrl</code> key to select multiple alerts.</p>
+
+    <p><img src="../images/1912.png" alt="image"></p>
+  </li>
+  <li>
+    <p>Click <strong>Add</strong>.</p>
+  </li>
+</ol>
+
+<h4 id="creating-an-inherit-tag-action">
+<a class="anchor" href="#creating-an-inherit-tag-action" aria-hidden="true"><span class="octicon octicon-link"></span></a>Creating an Inherit Tag Action</h4>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Control &gt; Explorer</strong>.</p>
+  </li>
+  <li>
+    <p>Click the <strong>Actions</strong> accordion, and click <img src="../images/1847.png" alt="image"><strong>Configuration</strong>, <img src="../images/1862.png" alt="image"><strong>Add a new Action</strong>.</p>
+  </li>
+  <li>
+    <p>Type in a <strong>Description</strong> for the action.</p>
+
+    <p><img src="../images/1913.png" alt="image"></p>
+  </li>
+  <li>
+    <p>Select <strong>Inherit Parent Tag</strong> from <strong>Action Type</strong>.</p>
+  </li>
+  <li>
+    <p>Select the type of parent item to inherit from in <strong>Parent Type</strong>.</p>
+  </li>
+  <li>
+    <p>Check all categories that you want inherited.</p>
+
+    <p><img src="../images/1914.png" alt="image"></p>
+  </li>
+  <li>
+    <p>Click <strong>Add</strong>.</p>
+  </li>
+</ol>
+
+<h4 id="creating-a-cpu-reconfigure-action">
+<a class="anchor" href="#creating-a-cpu-reconfigure-action" aria-hidden="true"><span class="octicon octicon-link"></span></a>Creating a CPU Reconfigure Action</h4>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Control &gt; Explorer</strong>.</p>
+  </li>
+  <li>
+    <p>Click the <strong>Actions</strong> accordion, then click <img src="../images/1847.png" alt="image"><strong>Configuration</strong>, <img src="../images/1862.png" alt="image"><strong>Add a new Action</strong>.</p>
+  </li>
+  <li>
+    <p>Type in a <strong>Description</strong> for the action.</p>
+
+    <p><img src="../images/1915.png" alt="image"></p>
+  </li>
+  <li>
+    <p>Select <strong>Reconfigure CPUs</strong> from <strong>Action Type</strong>.</p>
+  </li>
+  <li>
+    <p>Select a number from <strong>Number of CPUs</strong>.</p>
+
+    <p><img src="../images/1916.png" alt="image"></p>
+  </li>
+  <li>
+    <p>Click <strong>Add</strong>.</p>
+  </li>
+</ol>
+
+<h4 id="creating-a-memory-reconfigure-action">
+<a class="anchor" href="#creating-a-memory-reconfigure-action" aria-hidden="true"><span class="octicon octicon-link"></span></a>Creating a Memory Reconfigure Action</h4>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Control &gt; Explorer</strong>.</p>
+  </li>
+  <li>
+    <p>Click the <strong>Actions</strong> accordion, then click <img src="../images/1847.png" alt="image"><strong>Configuration</strong>, <img src="../images/1862.png" alt="image"><strong>Add a new Action</strong>.</p>
+  </li>
+  <li>
+    <p>Type in a <strong>Description</strong> for the action.</p>
+
+    <p><img src="../images/1917.png" alt="image"></p>
+  </li>
+  <li>
+    <p>Select <strong>Reconfigure Memory</strong> from <strong>Action Type</strong>.</p>
+  </li>
+  <li>
+    <p>Type in a new value for <strong>Memory Size</strong>.</p>
+
+    <p><img src="../images/1918.png" alt="image"></p>
+  </li>
+  <li>
+    <p>Click <strong>Add</strong>.</p>
+  </li>
+</ol>
+
+<h4 id="creating-a-remove-tag-action">
+<a class="anchor" href="#creating-a-remove-tag-action" aria-hidden="true"><span class="octicon octicon-link"></span></a>Creating a Remove Tag Action</h4>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Control &gt; Explorer</strong>.</p>
+  </li>
+  <li>
+    <p>Click the <strong>Actions</strong> accordion, then click <img src="../images/1847.png" alt="image"><strong>Configuration</strong>, <img src="../images/1862.png" alt="image"><strong>Add a new Action</strong>.</p>
+  </li>
+  <li>
+    <p>Type in a <strong>Description</strong> for the action.</p>
+
+    <p><img src="../images/1920.png" alt="image"></p>
+  </li>
+  <li>
+    <p>Select <strong>Remove Tags</strong> from <strong>Action Type</strong>.</p>
+  </li>
+  <li>
+    <p>Check the category of tags you want to remove.</p>
+
+    <p><img src="../images/1919.png" alt="image"></p>
+  </li>
+  <li>
+    <p>Click <strong>Add</strong>.</p>
+  </li>
+</ol>
+
+<h4 id="creating-an-ansible-playbook-run-action">
+<a class="anchor" href="#creating-an-ansible-playbook-run-action" aria-hidden="true"><span class="octicon octicon-link"></span></a>Creating an Ansible Playbook Run Action</h4>
+
+<p>Use this action to run an Ansible Playbook against your inventory. You must first sync a playbook repository and add an Ansible Playbook service catalog item.</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Control &gt; Explorer</strong>.</p>
+  </li>
+  <li>
+    <p>Click the <strong>Actions</strong> accordion, and click <img src="../images/1847.png" alt="image"><strong>Configuration</strong>, <img src="../images/1862.png" alt="image"><strong>Add a new Action</strong>.</p>
+  </li>
+  <li>
+    <p>Type in a <strong>Description</strong> for the action.</p>
+  </li>
+  <li>
+    <p>Select <strong>Run Ansible Playbook</strong> from <strong>Action Type</strong>.</p>
+  </li>
+  <li>
+    <p>Select the playbook catalog item to run from <strong>Playbook Catalog Item</strong>.</p>
+  </li>
+  <li>
+    <p>Check the inventory against which you run the Ansible playbook.</p>
+
+    <ul>
+      <li>If <strong>Specific Hosts</strong> is selected, provide the IP or DNS names.</li>
+    </ul>
+  </li>
+  <li>
+    <p>Click <strong>Add</strong>.</p>
+  </li>
+</ol>
+
+<h4 id="creating-an-e-mail-action">
+<a class="anchor" href="#creating-an-e-mail-action" aria-hidden="true"><span class="octicon octicon-link"></span></a>Creating an E-mail Action</h4>
+
+<p>To send emails from the ManageIQ server, you must have the notifier server role enabled and have defined settings for SMTP email.</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Control &gt; Explorer</strong>.</p>
+  </li>
+  <li>
+    <p>Click the <strong>Actions</strong> accordion, then click <img src="../images/1847.png" alt="image"><strong>Configuration</strong>, <img src="../images/1862.png" alt="image"><strong>Add a new Action</strong>.</p>
+  </li>
+  <li>
+    <p>Type in a <strong>Description</strong> for the action.</p>
+
+    <p><img src="../images/1922.png" alt="image"></p>
+  </li>
+  <li>
+    <p>Select <strong>Send an E-mail</strong> from <strong>Action Type</strong>.</p>
+  </li>
+  <li>
+    <p>Type in a <strong>From E-mail Address</strong> and <strong>To E-mail Address</strong>.</p>
+
+    <p><img src="../images/1921.png" alt="image"></p>
+  </li>
+  <li>
+    <p>Click <strong>Add</strong>.</p>
+  </li>
+</ol>
+
+<h4 id="creating-an-snmp-action">
+<a class="anchor" href="#creating-an-snmp-action" aria-hidden="true"><span class="octicon octicon-link"></span></a>Creating an SNMP Action</h4>
+
+<p>To send SNMP traps from the ManageIQ server, you must have the <code class="language-plaintext highlighter-rouge">Notifier</code> server role and the SNMP daemons enabled.</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Control &gt; Explorer</strong>.</p>
+  </li>
+  <li>
+    <p>Click the <strong>Actions</strong> accordion, then click <img src="../images/1847.png" alt="image"><strong>Configuration</strong>, <img src="../images/1862.png" alt="image"><strong>Add a new Action</strong>.</p>
+  </li>
+  <li>
+    <p>Enter a <strong>Description</strong> for the action.</p>
+  </li>
+  <li>
+    <p>Select <strong>Send an SNMP</strong> Trap from <strong>Action Type</strong>.</p>
+  </li>
+  <li>
+    <p>Type in the IP for the host to send the trap to, select the version of SNMP that you are using, and type in the Trap Object ID. Type in multiple hosts if you require the trap sent to multiple SNMP hosts.</p>
+
+    <ul>
+      <li>
+        <p>If using SNMP V1, you are prompted for a Trap Number. Type 1, 2, or 3, based on the appropriate Suffix Number from table below.</p>
+      </li>
+      <li>
+        <p>If using SNMP V2, you are prompted for a Trap Object ID. Type info, warning, or critical, based on the table below.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Object ID</th>
+              <th>Suffix Number Added to PEN</th>
+              <th>PEN with the Suffix Added</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>info</td>
+              <td>1</td>
+              <td>1.3.6.1.4.1.33482.1</td>
+            </tr>
+            <tr>
+              <td>warn, warning</td>
+              <td>2</td>
+              <td>1.3.6.1.4.1.33482.2</td>
+            </tr>
+            <tr>
+              <td>crit, critical, error</td>
+              <td>3</td>
+              <td>1.3.6.1.4.1.33482.3</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>Trap Object ID and Suffix Number</p>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p>Type in the variables that you require in your message.</p>
+  </li>
+  <li>
+    <p>Click <strong>Add</strong>.</p>
+  </li>
+</ol>
+
+<p><strong>Note</strong>: When adding an SNMP action, be sure to set it as asynchronous.</p>
+
+<h4 id="creating-a-set-custom-attribute-action">
+<a class="anchor" href="#creating-a-set-custom-attribute-action" aria-hidden="true"><span class="octicon octicon-link"></span></a>Creating a Set Custom Attribute Action</h4>
+
+<p>The custom attribute must already exist in vCenter. See vCenter documentation for instructions. In this example, an attribute called ManageIQ policy already exists.</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Control &gt; Explorer</strong>.</p>
+  </li>
+  <li>
+    <p>Click the <strong>Actions</strong> accordion, then click <img src="../images/1847.png" alt="image"><strong>Configuration</strong>, <img src="../images/1862.png" alt="image"><strong>Add a new Action</strong>.</p>
+  </li>
+  <li>
+    <p>Type in a <strong>Description</strong> for the action.</p>
+
+    <p><img src="../images/1926.png" alt="image"></p>
+  </li>
+  <li>
+    <p>Select <strong>Set a Custom Attribute in vCenter</strong> from <strong>Action Type</strong>.</p>
+  </li>
+  <li>
+    <p>Type in the <strong>Attribute Name</strong> and <strong>Value to Set</strong>.</p>
+
+    <p><img src="../images/1925.png" alt="image"></p>
+  </li>
+  <li>
+    <p>Click <strong>Add</strong>.</p>
+  </li>
+</ol>
+
+<h4 id="creating-a-tag-action">
+<a class="anchor" href="#creating-a-tag-action" aria-hidden="true"><span class="octicon octicon-link"></span></a>Creating a Tag Action</h4>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Control &gt; Explorer</strong>.</p>
+  </li>
+  <li>
+    <p>Click the <strong>Actions</strong> accordion, then click <img src="../images/1847.png" alt="image"><strong>Configuration</strong>, <img src="../images/1862.png" alt="image"><strong>Add a new Action</strong>.</p>
+  </li>
+  <li>
+    <p>Type in a <strong>Description</strong> for the action.</p>
+
+    <p><img src="../images/1928.png" alt="image"></p>
+  </li>
+  <li>
+    <p>Select <strong>Tag</strong> from <strong>Action Type</strong>.</p>
+  </li>
+  <li>
+    <p>Click on the appropriate tag to apply from the list provided.</p>
+
+    <p><img src="../images/1927.png" alt="image"></p>
+  </li>
+  <li>
+    <p>Click <strong>Add</strong>.</p>
+  </li>
+</ol>
+
+<h3 id="editing-an-action">
+<a class="anchor" href="#editing-an-action" aria-hidden="true"><span class="octicon octicon-link"></span></a>Editing an Action</h3>
+
+<p>Edit an action to modify its properties. You can’t edit any of the default actions that are supplied with ManageIQ. Only actions that you create can be changed.</p>
+
+<p><strong>Note</strong>: When you view an action, you can see what policies it is assigned to.</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Control &gt; Explorer</strong>.</p>
+  </li>
+  <li>
+    <p>Click the <strong>Actions</strong> accordion, and then click the action that you need to edit.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1847.png" alt="image"><strong>Configuration</strong>, <img src="../images/1851.png" alt="image"><strong>Edit this Action</strong> on the detail view of the action.</p>
+  </li>
+  <li>
+    <p>Make any required changes.</p>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+<p>The action is modified and can be added to a policy. If the action is already party of a policy, the policy is automatically updated.</p>
+
+<h3 id="deleting-an-action">
+<a class="anchor" href="#deleting-an-action" aria-hidden="true"><span class="octicon octicon-link"></span></a>Deleting an Action</h3>
+
+<p>Delete unused actions to keep your environment uncluttered. You can’t delete default actions or actions that are currently assigned to a policy. The delete button is unavailable if the action is in use.</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Control &gt; Explorer</strong>.</p>
+  </li>
+  <li>
+    <p>Click the <strong>Actions</strong> accordion, click the action that you need to remove.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1847.png" alt="image"><strong>Configuration</strong>, <img src="../images/1861.png" alt="image"><strong>Delete this Action</strong> on the detail view of the tree.</p>
+  </li>
+  <li>
+    <p>Click <strong>OK</strong> to confirm.</p>
+  </li>
+</ol>
+
+<h2 id="policy-profiles">
+<a class="anchor" href="#policy-profiles" aria-hidden="true"><span class="octicon octicon-link"></span></a>Policy Profiles</h2>
+
+<p>Policy profiles are groups of policies that you can assign wholesale to virtual machines, providers, clusters, hosts, resource pools, replicators, pods, container nodes, and container images. Policy profiles provide a framework for easily managing and assigning different levels of security, across various types of cloud resources.</p>
+
+<h3 id="creating-policy-profiles">
+<a class="anchor" href="#creating-policy-profiles" aria-hidden="true"><span class="octicon octicon-link"></span></a>Creating Policy Profiles</h3>
+
+<ol>
+  <li>
+    <p>Browse  to menu: <strong>Control &gt; Explorer</strong>.</p>
+  </li>
+  <li>
+    <p>Click on the <strong>Policy Profiles</strong> accordion, then click
+<strong>Configuration</strong>, then
+<img src="../images/1862.png" alt="image"> (<strong>Add a New Policy Profile</strong>).</p>
+  </li>
+  <li>
+    <p>In the <strong>Basic Information</strong> area, type in a unique description for
+the policy profile.</p>
+
+    <p><img src="../images/1931.png" alt="image"></p>
+  </li>
+  <li>
+    <p>From <strong>Available Policies</strong> in the <strong>Policy Selection</strong> area select
+all the policies you need to apply to this policy profile. Use the
+<code class="language-plaintext highlighter-rouge">Ctrl</code> key to select multiple policies.</p>
+
+    <p><img src="../images/1930.png" alt="image"></p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1876.png" alt="image"> to add the <strong>Policies</strong>.</p>
+
+    <p><img src="../images/1929.png" alt="image"></p>
+  </li>
+  <li>
+    <p>Add to the <strong>Notes</strong> area if required.</p>
+  </li>
+  <li>
+    <p>Click <strong>Add</strong>.</p>
+  </li>
+</ol>
+
+<p>The policy profile is added. You can now assign the policy profile to providers, hosts, and repositories. In addition, you can verify that the virtual machine complies with the policy profile by using the <strong>Resultant Set of Policy</strong> feature.</p>
+
+<h3 id="deleting-a-policy-profile">
+<a class="anchor" href="#deleting-a-policy-profile" aria-hidden="true"><span class="octicon octicon-link"></span></a>Deleting a Policy Profile</h3>
+
+<p>Remove policy profiles that you no longer need. This doesn’t remove the policies that are associated with the policy profile.</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Control &gt; Explorer</strong>.</p>
+  </li>
+  <li>
+    <p>Click the <strong>Policy Profile</strong> accordion, and then click the policy profile that you want to remove.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1847.png" alt="image"><strong>Configuration</strong>, <img src="../images/1861.png" alt="image"><strong>Remove this Policy Profile</strong>.</p>
+  </li>
+  <li>
+    <p>Click <strong>OK</strong> to confirm.</p>
+  </li>
+</ol>
+
+<h3 id="simulating-policy">
+<a class="anchor" href="#simulating-policy" aria-hidden="true"><span class="octicon octicon-link"></span></a>Simulating Policy</h3>
+
+<p>Before assigning a policy profile to a virtual machine, use the ManageIQ controls policy simulation feature to determine if a virtual machine passes a policy profile.</p>
+
+<h4 id="simulating-policy-profiles-on-virtual-machines">
+<a class="anchor" href="#simulating-policy-profiles-on-virtual-machines" aria-hidden="true"><span class="octicon octicon-link"></span></a>Simulating Policy Profiles on Virtual Machines</h4>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Compute &gt; Infrastructure &gt; Virtual Machines</strong>, select the virtual machines that you need to evaluate.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1941.png" alt="image"><strong>Policy</strong>, and then click <img src="../images/1947.png" alt="image"><strong>Policy Simulation</strong>.</p>
+  </li>
+  <li>
+    <p>From the <strong>Select a Policy Profile to add</strong> dropdown, click the policy that you need to apply to the selected virtual machines.</p>
+
+    <p><img src="../images/1948.png" alt="image"></p>
+  </li>
+  <li>
+    <p>The virtual machine thumbnail displays in the <strong>Policy Simulation</strong> area.</p>
+
+    <ul>
+      <li>
+        <p>A check sign in the virtual thumbnail shows that the virtual machine passes policy.</p>
+      </li>
+      <li>
+        <p>A minus sign in the virtual thumbnail shows that the virtual machine fails policy.</p>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p>Click a virtual machine in the <strong>Policy Simulation</strong> area to see its details.</p>
+  </li>
+  <li>
+    <p>Expand a policy profile by clicking it to see its member policies and the status of the conditions.</p>
+
+    <ul>
+      <li>
+        <p>Check <strong>Show out of scope items</strong> to show all conditions, whether the virtual machine passes the scope part of the condition. Uncheck it to hide conditions where the scope part fails.</p>
+      </li>
+      <li>
+        <p>Next to <strong>Show policies</strong>, check <strong>Successful</strong> to show policies that are passed and check <strong>Failed</strong> to see the policies that have failed. The default is to show both.</p>
+      </li>
+      <li>
+        <p>Items in green text passed the condition.</p>
+      </li>
+      <li>
+        <p>Items in red text failed the condition.</p>
+      </li>
+      <li>
+        <p>Items in red italics failed the condition, but do not change the outcome of the scope.</p>
+      </li>
+    </ul>
+  </li>
+</ol>
+
+<p>If you evaluate multiple policy profiles, you can see both policy profiles and a tree expanding down to their conditions.</p>
+
+<h3 id="assigning-policy-profiles">
+<a class="anchor" href="#assigning-policy-profiles" aria-hidden="true"><span class="octicon octicon-link"></span></a>Assigning Policy Profiles</h3>
+
+<p>After creating your policy profiles, you are ready to evaluate and assign them.</p>
+
+<ul>
+  <li>
+    <p>Assign a policy profile to a virtual machine to apply the policy profile to a specific virtual machine, independent of its related host, provider, or repository.</p>
+  </li>
+  <li>
+    <p>Assign a policy profile to a provider to apply the policy profile to all virtual machines, hosts, replicators, pods, container nodes or container images registered to that provider.</p>
+  </li>
+  <li>
+    <p>Assign a policy profile to a replicator to apply the policy profile to that specific replicator.</p>
+  </li>
+  <li>
+    <p>Assign a policy profile to a pod to apply the policy profile to that specific pod.</p>
+  </li>
+  <li>
+    <p>Assign a policy profile to a container node to apply the policy profile to that specific node.</p>
+  </li>
+  <li>
+    <p>Assign a policy profile to a container image to apply the policy profile to that specific image.</p>
+  </li>
+  <li>
+    <p>Assign a policy profile to a cluster to apply the policy profile to all virtual machines or hosts assigned to that cluster.</p>
+  </li>
+  <li>
+    <p>Assign a VM policy profile to a host to apply the policy profile to that specific host or all virtual machines registered to that host.</p>
+  </li>
+  <li>
+    <p>Assign a VM policy profile to a resource pool to apply the policy profile to all virtual machines or hosts assigned to that resource pool.</p>
+  </li>
+</ul>
+
+<h4 id="assigning-policy-profiles-to-an-infrastructure-provider">
+<a class="anchor" href="#assigning-policy-profiles-to-an-infrastructure-provider" aria-hidden="true"><span class="octicon octicon-link"></span></a>Assigning Policy Profiles to an Infrastructure Provider</h4>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Compute &gt; Infrastructure &gt; Providers</strong>, verify the
+provider you need to assign the policy profiles to.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1941.png" alt="image"> (<strong>Policy</strong>), and then click
+<img src="../images/1851.png" alt="image">(<strong>Manage Policies</strong>).</p>
+  </li>
+  <li>
+    <p>From the <strong>Select Policy Profiles</strong> area, you can click on the
+triangle next to a desired policy profile to expand it and see its
+member policies.</p>
+  </li>
+  <li>
+    <p>Check the policy profiles you require to apply to the provider. It
+turns blue to show its assignment state has changed.</p>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+<h4 id="removing-policy-profiles-from-an-infrastructure-provider">
+<a class="anchor" href="#removing-policy-profiles-from-an-infrastructure-provider" aria-hidden="true"><span class="octicon octicon-link"></span></a>Removing Policy Profiles from an Infrastructure Provider</h4>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Compute &gt; Infrastructure &gt; Providers</strong>, check the providers that you want to remove the policy profile from.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1941.png" alt="image"><strong>Policy</strong>, and then click <img src="../images/1851.png" alt="image"><strong>Manage Policies</strong>.</p>
+  </li>
+  <li>
+    <p>Uncheck the policy profile that you need to remove. It turns blue to show that its assignment state changed.</p>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+<h4 id="assigning-policy-profiles-to-a-cluster">
+<a class="anchor" href="#assigning-policy-profiles-to-a-cluster" aria-hidden="true"><span class="octicon octicon-link"></span></a>Assigning Policy Profiles to a Cluster</h4>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Compute &gt; Infrastructure &gt; Clusters</strong>, check the clusters that you need to assign policy profiles to.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1941.png" alt="image"><strong>Policy</strong>, and then click <img src="../images/1851.png" alt="image"><strong>Manage Policies</strong>.</p>
+  </li>
+  <li>
+    <p>From the <strong>Select Policy Profiles</strong> area, you can click the triangle next to a desired policy profile to expand it and see its member policies.</p>
+  </li>
+  <li>
+    <p>Check the policy profiles that you need to apply to the cluster. It turns blue to show that its assignment state changed.</p>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+<h4 id="removing-policy-profiles-from-a-cluster">
+<a class="anchor" href="#removing-policy-profiles-from-a-cluster" aria-hidden="true"><span class="octicon octicon-link"></span></a>Removing Policy Profiles from a Cluster</h4>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Compute &gt; Infrastructure &gt; Clusters</strong>, check the clusters that you need to remove the policy profiles from.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1941.png" alt="image"><strong>Policy</strong>, and then click <img src="../images/1851.png" alt="image"><strong>Manage Policies</strong>.</p>
+  </li>
+  <li>
+    <p>From the <strong>Select Policy Profiles</strong> area, you can click the triangle next to a desired policy profile to expand it and see its member policies.</p>
+  </li>
+  <li>
+    <p>Uncheck the policy profiles that you need to remove. It turns blue to show that its assignment state changed.</p>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+<h4 id="assigning-policy-profiles-to-a-host">
+<a class="anchor" href="#assigning-policy-profiles-to-a-host" aria-hidden="true"><span class="octicon octicon-link"></span></a>Assigning Policy Profiles to a Host</h4>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Compute &gt; Infrastructure &gt; Hosts</strong>, check the hosts that you need to assign policy profiles to.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1941.png" alt="image"><strong>Policy</strong>, and then click <img src="../images/1851.png" alt="image"><strong>Manage Policies</strong>.</p>
+  </li>
+  <li>
+    <p>From the <strong>Select Policy Profiles</strong> area, click the triangle next to a desired policy profile to expand it and see its member policies.</p>
+  </li>
+  <li>
+    <p>Check the policy profiles that you need to apply to the host. It turns blue to show that its assignment state changed.</p>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+<h4 id="removing-policy-profiles-from-a-host">
+<a class="anchor" href="#removing-policy-profiles-from-a-host" aria-hidden="true"><span class="octicon octicon-link"></span></a>Removing Policy Profiles from a Host</h4>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Compute &gt; Infrastructure &gt; Hosts</strong>, check the hosts that you need to remove the policy profiles from.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1941.png" alt="image"><strong>Policy</strong>, and then click <img src="../images/1851.png" alt="image"><strong>Manage Policies</strong>.</p>
+  </li>
+  <li>
+    <p>Uncheck the policy profiles that you need to remove. It turns blue to show that its assignment state changed.</p>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+<h4 id="assigning-policy-profiles-to-a-virtual-machine">
+<a class="anchor" href="#assigning-policy-profiles-to-a-virtual-machine" aria-hidden="true"><span class="octicon octicon-link"></span></a>Assigning Policy Profiles to a Virtual Machine</h4>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Compute &gt; Infrastructure &gt; Virtual Machines</strong>, check the virtual machines that you need to assign policy profiles to.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1941.png" alt="image"><strong>Policy</strong>, and then click <img src="../images/1851.png" alt="image"><strong>Manage Policies</strong>.</p>
+  </li>
+  <li>
+    <p>From the <strong>Select Policy Profiles</strong> area, click the triangle next to a desired policy profile to expand it and see its member policies.</p>
+  </li>
+  <li>
+    <p>Check the policy profiles that you need to apply to the host. It turns blue to show that its assignment state changed.</p>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+<h4 id="removing-policy-profiles-from-a-virtual-machine">
+<a class="anchor" href="#removing-policy-profiles-from-a-virtual-machine" aria-hidden="true"><span class="octicon octicon-link"></span></a>Removing Policy Profiles from a Virtual Machine</h4>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Compute &gt; Infrastructure &gt; Virtual Machines</strong>, check the virtual machines that you want to remove the policy profile from.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1941.png" alt="image"><strong>Policy</strong>, and then click <img src="../images/1851.png" alt="image"><strong>Manage Policies</strong>.</p>
+  </li>
+  <li>
+    <p>Uncheck the policy profile that you need to remove. It turns blue to show that its assignment state changed.</p>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+<h4 id="assigning-policy-profiles-to-a-resource-pool">
+<a class="anchor" href="#assigning-policy-profiles-to-a-resource-pool" aria-hidden="true"><span class="octicon octicon-link"></span></a>Assigning Policy Profiles to a Resource Pool</h4>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Compute &gt; Infrastructure &gt; Resource Pools</strong>, check the resource pools that you need to assign policy profiles to.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1941.png" alt="image"><strong>Policy</strong>, and then click <img src="../images/1851.png" alt="image"><strong>Manage Policies</strong>.</p>
+  </li>
+  <li>
+    <p>From the <strong>Select Policy Profiles</strong> area, click the triangle next to a desired policy profile to expand it and see its member policies.</p>
+  </li>
+  <li>
+    <p>Click the policy profiles that you need to apply to the resource pools. It turns blue to show that its assignment state changed.</p>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+<h4 id="removing-policy-profiles-from-a-resource-pool">
+<a class="anchor" href="#removing-policy-profiles-from-a-resource-pool" aria-hidden="true"><span class="octicon octicon-link"></span></a>Removing Policy Profiles from a Resource Pool</h4>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Compute &gt; Infrastructure &gt; Resource Pools</strong>, check the resource pools that you need to remove the policy profiles from.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1941.png" alt="image"><strong>Policy</strong>, and then click <img src="../images/1851.png" alt="image"><strong>Manage Policies</strong>.</p>
+  </li>
+  <li>
+    <p>From the <strong>Select Policy Profiles</strong> area, click the triangle next to a desired policy profile to expand it and see its member policies.</p>
+  </li>
+  <li>
+    <p>Uncheck the policy profiles that you need to remove. It turns blue to show that its assignment state changed.</p>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+<h4 id="assigning-policy-profiles-to-a-cloud-provider">
+<a class="anchor" href="#assigning-policy-profiles-to-a-cloud-provider" aria-hidden="true"><span class="octicon octicon-link"></span></a>Assigning Policy Profiles to a Cloud Provider</h4>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Compute &gt; Clouds &gt; Providers</strong> and check the provider that you need to assign the policy profiles to.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1941.png" alt="image"><strong>Policy</strong>, and then click <img src="../images/1851.png" alt="image"><strong>Manage Policies</strong>.</p>
+  </li>
+  <li>
+    <p>From the <strong>Select Policy Profiles</strong> area, click the triangle next to a wanted policy profile to expand it and see its member policies.</p>
+  </li>
+  <li>
+    <p>Check the policy profiles that you need to apply to the provider. The ones that are different from the previous setting shows in blue.</p>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+<h4 id="removing-policy-profiles-from-a-cloud-provider">
+<a class="anchor" href="#removing-policy-profiles-from-a-cloud-provider" aria-hidden="true"><span class="octicon octicon-link"></span></a>Removing Policy Profiles from a Cloud Provider</h4>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Compute &gt; Clouds &gt; Providers</strong>, check the providers that you need to remove the policy profile from.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1941.png" alt="image"><strong>Policy</strong>, and then click <img src="../images/1851.png" alt="image"><strong>Manage Policies</strong>.</p>
+  </li>
+  <li>
+    <p>From the <strong>Select Policy Profiles</strong> area, click the triangle next to a desired policy profile to expand it and see its member policies.</p>
+  </li>
+  <li>
+    <p>Uncheck the policy profile that you need to remove. It turns blue to show that its assignment state changed.</p>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+<h4 id="assigning-policy-profiles-to-a-network-provider">
+<a class="anchor" href="#assigning-policy-profiles-to-a-network-provider" aria-hidden="true"><span class="octicon octicon-link"></span></a>Assigning Policy Profiles to a Network Provider</h4>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Networks &gt; Providers</strong>, check the network provider that you need to assign the policy profiles to.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1941.png" alt="image"><strong>Policy</strong>, and then click <img src="../images/1851.png" alt="image"><strong>Manage Policies</strong>.</p>
+  </li>
+  <li>
+    <p>From the <strong>Select Policy Profiles</strong> area, click the triangle next to a wanted policy profile to expand it and see its member policies.</p>
+  </li>
+  <li>
+    <p>Check the policy profiles that you need to apply to the provider. The ones that are different from the previous setting shows in blue.</p>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+<h4 id="removing-policy-profiles-from-a-network-provider">
+<a class="anchor" href="#removing-policy-profiles-from-a-network-provider" aria-hidden="true"><span class="octicon octicon-link"></span></a>Removing Policy Profiles from a Network Provider</h4>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Networks &gt; Providers</strong>, check the network providers that you need to remove the policy profiles from.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1941.png" alt="image"><strong>Policy</strong>, and then click <img src="../images/1851.png" alt="image"><strong>Manage Policies</strong>.</p>
+  </li>
+  <li>
+    <p>From the <strong>Select Policy Profiles</strong> area, click the triangle next to a desired policy profile to expand it and see its member policies.</p>
+  </li>
+  <li>
+    <p>Uncheck the policy profile that you need to remove. It turns blue to show that its assignment state changed.</p>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+<h4 id="assigning-policy-profiles-to-a-container-provider">
+<a class="anchor" href="#assigning-policy-profiles-to-a-container-provider" aria-hidden="true"><span class="octicon octicon-link"></span></a>Assigning Policy Profiles to a Container Provider</h4>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Compute &gt; Containers &gt; Providers</strong> and select the provider that you need to assign the policy profiles to.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1941.png" alt="image"><strong>Policy</strong>, and then click <img src="../images/1851.png" alt="image"><strong>Manage Policies</strong>.</p>
+  </li>
+  <li>
+    <p>From the <strong>Select Policy Profiles</strong> area, click the triangle next to a wanted policy profile to expand and see its member policies.</p>
+  </li>
+  <li>
+    <p>Select the policy profiles that you need to apply to the provider. It turns blue to show the selection.</p>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+<h4 id="removing-policy-profiles-from-a-container-provider">
+<a class="anchor" href="#removing-policy-profiles-from-a-container-provider" aria-hidden="true"><span class="octicon octicon-link"></span></a>Removing Policy Profiles from a Container Provider</h4>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Compute &gt; Containers &gt; Providers</strong>, select the container providers that you need to remove the policy profiles from.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1941.png" alt="image"><strong>Policy</strong>, and then click <img src="../images/1851.png" alt="image"><strong>Manage Policies</strong>.</p>
+  </li>
+  <li>
+    <p>From the <strong>Select Policy Profiles</strong> area, click the triangle next to a desired policy profile to expand it and see its member policies.</p>
+  </li>
+  <li>
+    <p>Uncheck the policy profile that you need to remove. It turns blue to show that its assignment state changed.</p>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+<h4 id="assigning-policy-profiles-to-a-replicator">
+<a class="anchor" href="#assigning-policy-profiles-to-a-replicator" aria-hidden="true"><span class="octicon octicon-link"></span></a>Assigning Policy Profiles to a Replicator</h4>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Compute &gt; Containers &gt; Replicators</strong> and select the replicator that you need to assign the policy profiles to.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1941.png" alt="image"><strong>Policy</strong>, and then click <img src="../images/1851.png" alt="image"><strong>Manage Policies</strong>.</p>
+  </li>
+  <li>
+    <p>From the <strong>Select Policy Profiles</strong> area, click the triangle next to a wanted policy profile to expand and see its member policies.</p>
+  </li>
+  <li>
+    <p>Select the policy profiles that you need to apply to the replicator. It turns blue to show the selection.</p>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+<h4 id="removing-policy-profiles-from-a-replicator">
+<a class="anchor" href="#removing-policy-profiles-from-a-replicator" aria-hidden="true"><span class="octicon octicon-link"></span></a>Removing Policy Profiles from a Replicator</h4>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Compute &gt; Containers &gt; Replicators</strong>, select the replicators that you need to remove the policy profiles from.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1941.png" alt="image"><strong>Policy</strong>, and then click <img src="../images/1851.png" alt="image"><strong>Manage Policies</strong>.</p>
+  </li>
+  <li>
+    <p>From the <strong>Select Policy Profiles</strong> area, click the triangle next to a desired policy profile to expand it and see its member policies.</p>
+  </li>
+  <li>
+    <p>Uncheck the policy profile that you need to remove. It turns blue to show that its assignment state changed.</p>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+<h4 id="assigning-policy-profiles-to-a-pod">
+<a class="anchor" href="#assigning-policy-profiles-to-a-pod" aria-hidden="true"><span class="octicon octicon-link"></span></a>Assigning Policy Profiles to a Pod</h4>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Compute &gt; Containers &gt; Pods</strong> and select the pod that you need to assign the policy profiles to.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1941.png" alt="image"><strong>Policy</strong>, and then click <img src="../images/1851.png" alt="image"><strong>Manage Policies</strong>.</p>
+  </li>
+  <li>
+    <p>From the <strong>Select Policy Profiles</strong> area, click the triangle next to a wanted policy profile to expand and see its member policies.</p>
+  </li>
+  <li>
+    <p>Select the policy profiles that you need to apply to the pod. It turns blue to show the selection.</p>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+<h4 id="removing-policy-profiles-from-a-pod">
+<a class="anchor" href="#removing-policy-profiles-from-a-pod" aria-hidden="true"><span class="octicon octicon-link"></span></a>Removing Policy Profiles from a Pod</h4>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Compute &gt; Containers &gt; Pods</strong>, select the pods that you need to remove the policy profiles from.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1941.png" alt="image"><strong>Policy</strong>, and then click <img src="../images/1851.png" alt="image"><strong>Manage Policies</strong>.</p>
+  </li>
+  <li>
+    <p>From the <strong>Select Policy Profiles</strong> area, click the triangle next to a desired policy profile to expand it and see its member policies.</p>
+  </li>
+  <li>
+    <p>Uncheck the policy profile that you need to remove. It turns blue to show that its assignment state changed.</p>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+<h4 id="assigning-policy-profiles-to-a-container-node">
+<a class="anchor" href="#assigning-policy-profiles-to-a-container-node" aria-hidden="true"><span class="octicon octicon-link"></span></a>Assigning Policy Profiles to a Container Node</h4>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Compute &gt; Containers &gt; Container Nodes</strong> and select the container node that you need to assign the policy profiles to.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1941.png" alt="image"><strong>Policy</strong>, and then click <img src="../images/1851.png" alt="image"><strong>Manage Policies</strong>.</p>
+  </li>
+  <li>
+    <p>From the <strong>Select Policy Profiles</strong> area, click the triangle next to a wanted policy profile to expand and see its member policies.</p>
+  </li>
+  <li>
+    <p>Select the policy profiles that you need to apply to the node. It turns blue to show the selection.</p>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+<h4 id="removing-policy-profiles-from-a-container-node">
+<a class="anchor" href="#removing-policy-profiles-from-a-container-node" aria-hidden="true"><span class="octicon octicon-link"></span></a>Removing Policy Profiles from a Container Node</h4>
+
+<ol>
+  <li>
+    <p>Browse to menu: Compute &gt; Containers &gt; Container Nodes**, select the container nodes that you need to remove the policy profiles from.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1941.png" alt="image"><strong>Policy</strong>, and then click <img src="../images/1851.png" alt="image"><strong>Manage Policies</strong>.</p>
+  </li>
+  <li>
+    <p>From the <strong>Select Policy Profiles</strong> area, click the triangle next to a desired policy profile to expand it and see its member policies.</p>
+  </li>
+  <li>
+    <p>Uncheck the policy profile that you need to remove. It turns blue to show that its assignment state changed.</p>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+<h4 id="assigning-policy-profiles-to-a-container-image">
+<a class="anchor" href="#assigning-policy-profiles-to-a-container-image" aria-hidden="true"><span class="octicon octicon-link"></span></a>Assigning Policy Profiles to a Container Image</h4>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Compute &gt; Containers &gt; Container Images</strong> and select the image that you need to assign the policy profiles to.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1941.png" alt="image"><strong>Policy</strong>, and then click <img src="../images/1851.png" alt="image"><strong>Manage Policies</strong>.</p>
+  </li>
+  <li>
+    <p>From the <strong>Select Policy Profiles</strong> area, click the triangle next to a wanted policy profile to expand and see its member policies.</p>
+  </li>
+  <li>
+    <p>Select the policy profiles that you need to apply to the image. It turns blue to show the selection.</p>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+<h4 id="removing-policy-profiles-from-a-container-image">
+<a class="anchor" href="#removing-policy-profiles-from-a-container-image" aria-hidden="true"><span class="octicon octicon-link"></span></a>Removing Policy Profiles from a Container Image</h4>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Compute &gt; Containers &gt; Container Images</strong>, select the container images that you need to remove the policy profiles from.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1941.png" alt="image"><strong>Policy</strong>, and then click <img src="../images/1851.png" alt="image"><strong>Manage Policies</strong>.</p>
+  </li>
+  <li>
+    <p>From the <strong>Select Policy Profiles</strong> area, click the triangle next to a desired policy profile to expand it and see its member policies.</p>
+  </li>
+  <li>
+    <p>Uncheck the policy profile that you need to remove. It turns blue to show that its assignment state changed.</p>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+<h4 id="assigning-policy-profiles-to-an-instance">
+<a class="anchor" href="#assigning-policy-profiles-to-an-instance" aria-hidden="true"><span class="octicon octicon-link"></span></a>Assigning Policy Profiles to an Instance</h4>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Compute &gt; Clouds &gt; Instances</strong>, check the instances that you want to assign policy profiles to.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1941.png" alt="image"><strong>Policy</strong>, and then click <img src="../images/1851.png" alt="image"><strong>Manage Policies</strong>.</p>
+  </li>
+  <li>
+    <p>From the <strong>Select Policy Profiles</strong> area, click the triangle next to a wanted policy profile to expand it and see its member policies.</p>
+  </li>
+  <li>
+    <p>Check the policy profiles that you want to apply to the instances. It turns blue to show that its assignment state changed.</p>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+<h4 id="removing-policy-profiles-from-an-instance">
+<a class="anchor" href="#removing-policy-profiles-from-an-instance" aria-hidden="true"><span class="octicon octicon-link"></span></a>Removing Policy Profiles from an Instance</h4>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Compute &gt; Clouds &gt; Instances</strong>, check the instances that you need to remove the policy profile from.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1941.png" alt="image"><strong>Policy</strong>, and then click <img src="../images/1851.png" alt="image"><strong>Manage Policies</strong>.</p>
+  </li>
+  <li>
+    <p>From the <strong>Select Policy Profiles</strong> area, click the triangle next to a desired policy profile to expand it and see its member policies.</p>
+  </li>
+  <li>
+    <p>Uncheck the policy profile that you need to remove. It turns blue to show that its assignment state changed.</p>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+<h3 id="disabling-a-policy-in-a-policy-profile">
+<a class="anchor" href="#disabling-a-policy-in-a-policy-profile" aria-hidden="true"><span class="octicon octicon-link"></span></a>Disabling a Policy in a Policy Profile</h3>
+
+<p>You can disable one policy in a profile without removing it from the policy, perhaps for trouble shooting purposes or because the policy is not required temporarily.</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Control &gt; Explorer</strong>.</p>
+  </li>
+  <li>
+    <p>Click the <strong>Policies</strong> accordion, then navigate to the policy that you need to disable or navigate to the policy from the policy profile.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1847.png" alt="image"><strong>Configuration</strong>, <img src="../images/1851.png" alt="image"><strong>Edit Basic Info, Scope, Notes</strong>.</p>
+  </li>
+  <li>
+    <p>Uncheck <strong>Active</strong>.</p>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+<h3 id="viewing-policy-simulation---resultant-set-of-policy-rsop">
+<a class="anchor" href="#viewing-policy-simulation---resultant-set-of-policy-rsop" aria-hidden="true"><span class="octicon octicon-link"></span></a>Viewing Policy Simulation - Resultant Set of Policy (RSOP)</h3>
+
+<p>After the Policy Profiles are assigned, you can see the final result of the resolution of all policies based on which Events occur. Based on the result, you can adjust your Policies. To view RSOP, go to the control area in the ManageIQ console.</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Control &gt; Simulation</strong>.</p>
+  </li>
+  <li>
+    <p>From the <strong>Event Selection</strong> area, select a type of event, and then the specific event you need the result for.</p>
+
+    <p><img src="../images/1963.png" alt="image"></p>
+  </li>
+  <li>
+    <p>From the <strong>VM Selection</strong> area, select the virtual machine from a provider, cluster, host, or a single virtual machine.</p>
+
+    <p><img src="../images/1962.png" alt="image"></p>
+  </li>
+  <li>
+    <p>Click <strong>Submit</strong>.</p>
+  </li>
+</ol>
+
+<h3 id="exporting-and-importing-analysis-profiles">
+<a class="anchor" href="#exporting-and-importing-analysis-profiles" aria-hidden="true"><span class="octicon octicon-link"></span></a>Exporting and Importing Analysis Profiles</h3>
+
+<p>ManageIQ SmartState analysis requires an analysis profile to select the files to be scanned by a compliance policy. ManageIQ allows the export and import of SmartState analysis profiles by using the command line and rake commands. As a result, approved configurations can be easily imported into customer environments, without having to manually recreate the profile through the user interface.</p>
+
+<ol>
+  <li>
+    <p>Change to the <code class="language-plaintext highlighter-rouge">vmdb</code> directory:</p>
+
+    <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code> cd /var/www/miq/vmdb
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Create an export directory:</p>
+
+    <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code> $ mkdir exports
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>To export an analysis profile, run:</p>
+
+    <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code> bundle exec rake evm:export:scan_profiles -- --directory exports
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>To import the default analysis profile, run:</p>
+
+    <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code> bundle exec rake evm:import:scan_profiles -- --source exports/host_default.yaml
+</code></pre></div>    </div>
+
+    <p><strong>Note:</strong></p>
+
+    <p>If the default profile exists in ManageIQ, the new profile does not overwrite the old profile. Instead, it duplicates the file items in the default profile.</p>
+  </li>
+</ol>
+
+<h1 id="appendix">
+<a class="anchor" href="#appendix" aria-hidden="true"><span class="octicon octicon-link"></span></a>Appendix</h1>
+
+<h1 id="events">
+<a class="anchor" href="#events" aria-hidden="true"><span class="octicon octicon-link"></span></a>Events</h1>
+
+<p>Events are triggers that cause a condition to be tested. Control provides several Events, that can be divided into functional types. Events cannot be modified.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Category</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Container Operation</td>
+      <td>Events related to container analysis.</td>
+    </tr>
+    <tr>
+      <td>Datastore Operation</td>
+      <td>Events related to datastore analysis.</td>
+    </tr>
+    <tr>
+      <td>Authentication Validation</td>
+      <td>Events related to credential validation for hosts and providers.</td>
+    </tr>
+    <tr>
+      <td>Company Tag</td>
+      <td>Events related to assigning and removing company tags from an infrastructure object.</td>
+    </tr>
+    <tr>
+      <td>Compliance</td>
+      <td>Events related to checking compliance policies.</td>
+    </tr>
+    <tr>
+      <td>Host Operation</td>
+      <td>Events related to the connection state of a host and status of a SmartState Analysis on a host.</td>
+    </tr>
+    <tr>
+      <td>Orchestration Lifecycle</td>
+      <td>Events related to orchestration lifecycle, such as retirement.</td>
+    </tr>
+    <tr>
+      <td>Physical Server Operation</td>
+      <td>Events related to the connection state of a physical server.</td>
+    </tr>
+    <tr>
+      <td>VM Configuration</td>
+      <td>Events associated with a change in configuration of a virtual machine. These include, but are not limited to, clone, create, template create, and settings change.</td>
+    </tr>
+    <tr>
+      <td>VM Lifecycle</td>
+      <td>Events such as virtual machine discovery, provisioning, and virtual machine retirement.</td>
+    </tr>
+    <tr>
+      <td>VM Operation</td>
+      <td>Events associated with power states or locations of virtual machines and virtual desktop machines. These include, but are not limited to, power off, power on, reset, resume, shutdown, and suspend.</td>
+    </tr>
+    <tr>
+      <td>Service Lifecycle</td>
+      <td>Events associated with service lifecycle. These include, but are not limited to, provisioning completed, start request, started, stop request, stopped, retirement warning, and retired.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Event Types</p>
+
+<p>Each type has a set of events that you can select to trigger the
+checking of a condition.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Event</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Container Image Analysis Request</td>
+      <td>Check the condition when an analysis of a container image is requested.</td>
+    </tr>
+    <tr>
+      <td>Container Image Analysis Complete</td>
+      <td>Check the condition when an analysis of a container image completes.</td>
+    </tr>
+    <tr>
+      <td>Container Image Discovered</td>
+      <td>Check the condition when a new container image is discovered.</td>
+    </tr>
+    <tr>
+      <td>Container Image Compliance Check</td>
+      <td>Check the condition when a compliance check is performed on an image.</td>
+    </tr>
+    <tr>
+      <td>Container Image Compliance Passed</td>
+      <td>Check the condition when an image passes a compliance check.</td>
+    </tr>
+    <tr>
+      <td>Container Image Compliance Failed</td>
+      <td>Check the condition when an image fails a compliance check.</td>
+    </tr>
+    <tr>
+      <td>Container Node Failed Mount</td>
+      <td>Check the condition when a node fails to mount a volume for a pod.</td>
+    </tr>
+    <tr>
+      <td>Container Node Invalid Disk Capacity</td>
+      <td>Check the condition when a node’s disk capacity is invalid.</td>
+    </tr>
+    <tr>
+      <td>Container Node Not Ready</td>
+      <td>Check the condition when a node is not ready.</td>
+    </tr>
+    <tr>
+      <td>Container Node Not Schedulable</td>
+      <td>Check the condition when a node is not schedulable.</td>
+    </tr>
+    <tr>
+      <td>Container Node Ready</td>
+      <td>Check the condition when a node is ready.</td>
+    </tr>
+    <tr>
+      <td>Container Node Schedulable</td>
+      <td>Check the condition when a node is schedulable.</td>
+    </tr>
+    <tr>
+      <td>Container Node Rebooted</td>
+      <td>Check the condition when a node reboots.</td>
+    </tr>
+    <tr>
+      <td>Container Node Compliance Check</td>
+      <td>Check the condition when a compliance check is performed on a node.</td>
+    </tr>
+    <tr>
+      <td>Container Node Compliance Passed</td>
+      <td>Check the condition when a node passes a compliance check.</td>
+    </tr>
+    <tr>
+      <td>Container Node Compliance Failed</td>
+      <td>Check the condition when a node fails a compliance check.</td>
+    </tr>
+    <tr>
+      <td>Pod Compliance Check</td>
+      <td>Check the condition when a compliance check is performed on a pod.</td>
+    </tr>
+    <tr>
+      <td>Pod Compliance Passed</td>
+      <td>Check the condition when a pod passes a compliance check.</td>
+    </tr>
+    <tr>
+      <td>Pod Compliance Failed</td>
+      <td>Check the condition when a pod fails a compliance check.</td>
+    </tr>
+    <tr>
+      <td>Pod Container Created</td>
+      <td>Check the condition when a container is created in a pod.</td>
+    </tr>
+    <tr>
+      <td>Pod Container Failed</td>
+      <td>Check the condition when a container in a pod fails.</td>
+    </tr>
+    <tr>
+      <td>Pod Container Killing</td>
+      <td>Check the condition when a container in a pod is killed.</td>
+    </tr>
+    <tr>
+      <td>Pod Container Started</td>
+      <td>Check the condition when a container in a pod is started.</td>
+    </tr>
+    <tr>
+      <td>Pod Container Stopped</td>
+      <td>Check the condition when a container in a pod is stopped.</td>
+    </tr>
+    <tr>
+      <td>Pod Container Unhealthy</td>
+      <td>Check the condition when a container in a pod is unhealthy.</td>
+    </tr>
+    <tr>
+      <td>Pod Deadline Exceeded</td>
+      <td>Check the condition when a pod with specified deadline exceeds it and is terminated.</td>
+    </tr>
+    <tr>
+      <td>Pod Failed Scheduling</td>
+      <td>Check the condition when scheduling a pod fails.</td>
+    </tr>
+    <tr>
+      <td>Pod Failed Sync</td>
+      <td>Check the condition when getting a pod to its desired state fails (a frequent reason is failure to download the image).</td>
+    </tr>
+    <tr>
+      <td>Pod Failed Validation</td>
+      <td>Check the condition when a pod validation fails.</td>
+    </tr>
+    <tr>
+      <td>Pod hostPort Conflict</td>
+      <td>Check the condition when a pod hostPort conflict occurs.</td>
+    </tr>
+    <tr>
+      <td>Pod Insufficient Free CPU</td>
+      <td>Check the condition when there is an insufficient free CPU in a pod.</td>
+    </tr>
+    <tr>
+      <td>Pod Insufficient Free Memory</td>
+      <td>Check the condition when there is an insufficient free memory in a pod.</td>
+    </tr>
+    <tr>
+      <td>Pod nodeSelector Mismatching</td>
+      <td>Check the condition when a pod nodeSelector mismatches.</td>
+    </tr>
+    <tr>
+      <td>Pod Out of Disk</td>
+      <td>Check the condition when a pod is out of disk space.</td>
+    </tr>
+    <tr>
+      <td>Pod Scheduled</td>
+      <td>Check the condition when a pod is scheduled onto the node.</td>
+    </tr>
+    <tr>
+      <td>Replicator Failed Creating Pod</td>
+      <td>Check the condition when a replicator fails creating a pod.</td>
+    </tr>
+    <tr>
+      <td>Replicator Successfully Created Pod</td>
+      <td>Check the condition when a replicator successfully creates a pod.</td>
+    </tr>
+    <tr>
+      <td>Replicator Compliance Check</td>
+      <td>Check the condition when a compliance check is performed on a replicator.</td>
+    </tr>
+    <tr>
+      <td>Replicator Compliance Passed</td>
+      <td>Check the condition when a replicator passes a compliance check.</td>
+    </tr>
+    <tr>
+      <td>Replicator Compliance Failed</td>
+      <td>Check the condition when a replicator fails a compliance check.</td>
+    </tr>
+    <tr>
+      <td>Database Failover Executed</td>
+      <td>Check the condition when a database failover is executed.</td>
+    </tr>
+    <tr>
+      <td>Datastore Analysis Complete</td>
+      <td>Check the condition when a SmartState Analysis of a datastore completes.</td>
+    </tr>
+    <tr>
+      <td>Datastore Analysis Request</td>
+      <td>Check the condition when a SmartState Analysis for a datastore is requested from the user interface.</td>
+    </tr>
+    <tr>
+      <td>Host Added to Cluster</td>
+      <td>Check the condition when a host is added to a cluster.</td>
+    </tr>
+    <tr>
+      <td>Host Analysis Complete</td>
+      <td>Check the condition when a SmartState Analysis of host completes.</td>
+    </tr>
+    <tr>
+      <td>Host Analysis Request</td>
+      <td>Check the condition when a SmartState Analysis is requested from the ManageIQ console.</td>
+    </tr>
+    <tr>
+      <td>Host Auth Changed</td>
+      <td>Check the condition when host authentication credentials are changed in the ManageIQ console.</td>
+    </tr>
+    <tr>
+      <td>Host Auth Error</td>
+      <td>Check the condition if there is any other error connecting to the host such as ssh/vim handshaking problems, timeouts, or any other uncategorized error.</td>
+    </tr>
+    <tr>
+      <td>Host Auth Incomplete Credentials</td>
+      <td>Check the condition if host authentication credentials are not complete in the user interface.</td>
+    </tr>
+    <tr>
+      <td>Host Auth Invalid</td>
+      <td>Check the condition if ManageIQ is able to communicate with the host and the credentials fail.</td>
+    </tr>
+    <tr>
+      <td>Host Auth Unreachable</td>
+      <td>Check the condition if ManageIQ is unable to communicate with the host.</td>
+    </tr>
+    <tr>
+      <td>Host Auth Valid</td>
+      <td>Check the condition when the host authentication credentials entered in the ManageIQ console are valid.</td>
+    </tr>
+    <tr>
+      <td>Host C &amp; U Processing Complete</td>
+      <td>Check the condition when the processing of capacity and utilization data has finished.</td>
+    </tr>
+    <tr>
+      <td>Host Compliance Check</td>
+      <td>Check the condition when a compliance check is performed on a host.</td>
+    </tr>
+    <tr>
+      <td>Host Compliance Failed</td>
+      <td>Check the condition when a host fails a compliance check.</td>
+    </tr>
+    <tr>
+      <td>Host Compliance Passed</td>
+      <td>Check the condition when a host passes a compliance check.</td>
+    </tr>
+    <tr>
+      <td>Host Connect</td>
+      <td>Check the condition when a host connects to a provider.</td>
+    </tr>
+    <tr>
+      <td>Host Disconnect</td>
+      <td>Check the condition when a host disconnects from a provider.</td>
+    </tr>
+    <tr>
+      <td>Host Maintenance Enter Request</td>
+      <td>Check the condition when a host requests to enter maintenance mode.</td>
+    </tr>
+    <tr>
+      <td>Host Maintenance Exit Request</td>
+      <td>Check the condition when a host requests to exit maintenance mode.</td>
+    </tr>
+    <tr>
+      <td>Host Provision Complete</td>
+      <td>Check the condition when the host provision is complete.</td>
+    </tr>
+    <tr>
+      <td>Host Reboot Request</td>
+      <td>Check the condition when someone tries to reboot a host from the ManageIQ console.</td>
+    </tr>
+    <tr>
+      <td>Host Removed from Cluster</td>
+      <td>Check the condition when a host is removed from a cluster.</td>
+    </tr>
+    <tr>
+      <td>Host Reset Request</td>
+      <td>Check the condition when a host is restarted from the ManageIQ console.</td>
+    </tr>
+    <tr>
+      <td>Host Shutdown Request</td>
+      <td>Check the condition when a host is shut down from the ManageIQ console.</td>
+    </tr>
+    <tr>
+      <td>Host Standby Request</td>
+      <td>Check the condition when someone tries to put the operating system of a host in standby from the ManageIQ console.</td>
+    </tr>
+    <tr>
+      <td>Host Start Request</td>
+      <td>Check the condition when a host is started from the ManageIQ console.</td>
+    </tr>
+    <tr>
+      <td>Host Stop Request</td>
+      <td>Check the condition when a host is requested to stop from the ManageIQ console.</td>
+    </tr>
+    <tr>
+      <td>Host Vmotion Disable Request</td>
+      <td>Check the condition when a request to disable vMotion on a host is created from the ManageIQ console.</td>
+    </tr>
+    <tr>
+      <td>Host Vmotion Enable Request</td>
+      <td>Check the condition when a request to enable vMotion on a host is created from the ManageIQ console.</td>
+    </tr>
+    <tr>
+      <td>Orchestration Stack Retire Request</td>
+      <td>Check the condition when an orchestration stack retirement request is created from ManageIQ.</td>
+    </tr>
+    <tr>
+      <td>Physical Server Reset</td>
+      <td>Check the condition when a physical server is restarted from the ManageIQ console.</td>
+    </tr>
+    <tr>
+      <td>Physical Server Shutdown</td>
+      <td>Check the condition when a physical server is shut down from the ManageIQ console.</td>
+    </tr>
+    <tr>
+      <td>Physical Server Start</td>
+      <td>Check the condition when a physical server is started from the ManageIQ console.</td>
+    </tr>
+    <tr>
+      <td>Provider Auth Changed</td>
+      <td>
+<em>For use only with ManageIQ automate, for future use in policies.</em> Check the condition when provider authentication credentials are changed in the user interface.</td>
+    </tr>
+    <tr>
+      <td>Provider Auth Error</td>
+      <td>
+<em>For use only with ManageIQ automate, for future use in policies.</em> Check the condition if there is any other error connecting to the provider such as ssh/vim handshaking problems, timeouts, or any other uncategorized error.</td>
+    </tr>
+    <tr>
+      <td>Provider Auth Incomplete Credentials</td>
+      <td>
+<em>For use only with ManageIQ automate, for future use in policies.</em> Check the condition if provider authentication credentials are not complete in the ManageIQ console.</td>
+    </tr>
+    <tr>
+      <td>Provider Auth Invalid</td>
+      <td>
+<em>For use only with ManageIQ automate, for future use in policies.</em> Check the condition if ManageIQ is able to communicate with the provider and the credentials fail.</td>
+    </tr>
+    <tr>
+      <td>Provider Auth Unreachable</td>
+      <td>
+<em>For use only with ManageIQ automate, for future use in policies.</em> Check the condition if ManageIQ is unable to communicate with the provider.</td>
+    </tr>
+    <tr>
+      <td>Provider Auth Valid</td>
+      <td>
+<em>For use only with ManageIQ automate, for future use in policies.</em> Check the condition when the provider authentication credentials entered in the user interface are valid.</td>
+    </tr>
+    <tr>
+      <td>Provider Compliance Check</td>
+      <td>Check the condition when a compliance check is performed on a provider.</td>
+    </tr>
+    <tr>
+      <td>Provider Compliance Failed</td>
+      <td>Check the condition when a provider fails a compliance check.</td>
+    </tr>
+    <tr>
+      <td>Provider Compliance Passed</td>
+      <td>Check the condition when a provider passes a compliance check.</td>
+    </tr>
+    <tr>
+      <td>Service Provision Complete</td>
+      <td>Check the condition when the service provision is complete.</td>
+    </tr>
+    <tr>
+      <td>Service Retire Request</td>
+      <td>Check the condition when a service retirement request is created from ManageIQ.</td>
+    </tr>
+    <tr>
+      <td>Service Retired</td>
+      <td>Check the condition when the service has been retired.</td>
+    </tr>
+    <tr>
+      <td>Service Retirement Warning</td>
+      <td>Check the condition when the service is about to retire.</td>
+    </tr>
+    <tr>
+      <td>Service Start Request</td>
+      <td>Check the condition when the service has been requested to start.</td>
+    </tr>
+    <tr>
+      <td>Service Started</td>
+      <td>Check the condition when the service has started.</td>
+    </tr>
+    <tr>
+      <td>Service Stop Request</td>
+      <td>Check the condition when the service has been requested to stop.</td>
+    </tr>
+    <tr>
+      <td>Service Stopped</td>
+      <td>Check the condition when the service has stopped.</td>
+    </tr>
+    <tr>
+      <td>Tag Complete</td>
+      <td>Check the condition after a company tag is assigned.</td>
+    </tr>
+    <tr>
+      <td>Tag Parent Cluster Complete</td>
+      <td>Check the condition after a company tag is assigned to a virtual machine’s parent cluster.</td>
+    </tr>
+    <tr>
+      <td>Tag Parent Datastore Complete</td>
+      <td>Check the condition after a company tag is assigned to a virtual machine’s parent datastore.</td>
+    </tr>
+    <tr>
+      <td>Tag Parent Host Complete</td>
+      <td>Check the condition after a company tag is assigned to a virtual machine’s parent host.</td>
+    </tr>
+    <tr>
+      <td>Tag Parent Resource Pool Complete</td>
+      <td>Check the condition after a company tag is assigned to a virtual machine’s parent resource pool.</td>
+    </tr>
+    <tr>
+      <td>Tag Request</td>
+      <td>Check the condition when assignment of a company tag is attempted.</td>
+    </tr>
+    <tr>
+      <td>Un-Tag Complete</td>
+      <td>Check the condition when a company tag is removed.</td>
+    </tr>
+    <tr>
+      <td>Un-Tag Parent Cluster Complete</td>
+      <td>Check the condition after a company tag is removed from a virtual machine’s parent cluster.</td>
+    </tr>
+    <tr>
+      <td>Un-Tag Parent Datastore Complete</td>
+      <td>Check the condition after a company tag is removed from a virtual machine’s parent datastore.</td>
+    </tr>
+    <tr>
+      <td>Un-Tag Parent Host Complete</td>
+      <td>Check the condition after a company tag is removed from a virtual machine’s parent host.</td>
+    </tr>
+    <tr>
+      <td>Un-Tag Parent Resource Pool Complete</td>
+      <td>Check the condition after a company tag is removed from a virtual machine’s parent resource pool.</td>
+    </tr>
+    <tr>
+      <td>Un-Tag Request</td>
+      <td>Check the condition when an attempt is made to remove a company tag.</td>
+    </tr>
+    <tr>
+      <td>VDI Connecting to Session</td>
+      <td>Check the condition when a VDI session is started.</td>
+    </tr>
+    <tr>
+      <td>VDI Disconnected from Session</td>
+      <td>Check the condition when a VDI session is disconnected.</td>
+    </tr>
+    <tr>
+      <td>VDI Login Session</td>
+      <td>Check the condition when a user logs on to a VDI session.</td>
+    </tr>
+    <tr>
+      <td>VDI Logoff Session</td>
+      <td>Check the condition when a user logs off from a VDI session.</td>
+    </tr>
+    <tr>
+      <td>VM Analysis Complete</td>
+      <td>Check the condition when a SmartState Analysis of virtual machine completes.</td>
+    </tr>
+    <tr>
+      <td>VM Analysis Failure</td>
+      <td>Check the condition when a SmartState Analysis of virtual machine fails.</td>
+    </tr>
+    <tr>
+      <td>VM Analysis Request</td>
+      <td>Check the condition when a SmartState Analysis is requested from the ManageIQ console.</td>
+    </tr>
+    <tr>
+      <td>VM Analysis Start</td>
+      <td>Check the condition when a SmartState Analysis of virtual machine is started.</td>
+    </tr>
+    <tr>
+      <td>VM C &amp; U Processing Complete</td>
+      <td>Check the condition when the processing of capacity and utilization data has finished.</td>
+    </tr>
+    <tr>
+      <td>VM Clone Complete</td>
+      <td>Check the condition when a virtual machine is cloned.</td>
+    </tr>
+    <tr>
+      <td>VM Clone Start</td>
+      <td>Check the condition when a virtual machine clone is started.</td>
+    </tr>
+    <tr>
+      <td>VM Compliance Check</td>
+      <td>Check the condition when a compliance check is performed on a virtual machine.</td>
+    </tr>
+    <tr>
+      <td>VM Compliance Failed</td>
+      <td>Check the condition when a virtual machine fails a compliance check.</td>
+    </tr>
+    <tr>
+      <td>VM Compliance Passed</td>
+      <td>Check the condition when a virtual machine passes a compliance check.</td>
+    </tr>
+    <tr>
+      <td>VM Create Complete</td>
+      <td>Check the condition when a virtual machine is created.</td>
+    </tr>
+    <tr>
+      <td>VM Delete (from Disk)</td>
+      <td>Check the condition when a disk on a virtual machine is deleted.</td>
+    </tr>
+    <tr>
+      <td>VM Delete (from Disk) Request</td>
+      <td>Check the condition when someone tries to delete a virtual machine from disk from the user interface.</td>
+    </tr>
+    <tr>
+      <td>VM Guest Reboot</td>
+      <td>Check the condition when a virtual machine is rebooted.</td>
+    </tr>
+    <tr>
+      <td>VM Guest Reboot Request</td>
+      <td>Check the condition when someone tries to reboot a virtual machine from the ManageIQ console.</td>
+    </tr>
+    <tr>
+      <td>VM Guest Shutdown</td>
+      <td>Check the condition when the operating system of a virtual machine shuts down.</td>
+    </tr>
+    <tr>
+      <td>VM Guest Shutdown Request</td>
+      <td>Check the condition when someone tries to shut down the operating system of a virtual machine from the user interface.</td>
+    </tr>
+    <tr>
+      <td>VM Live Migration (VMOTION)</td>
+      <td>Check the condition when a vMotion migration is performed.</td>
+    </tr>
+    <tr>
+      <td>VM Pause</td>
+      <td>Check the condition when a virtual machine is paused.</td>
+    </tr>
+    <tr>
+      <td>VM Pause Request</td>
+      <td>Check the condition when someone tries to pause a virtual machine from the ManageIQ console.</td>
+    </tr>
+    <tr>
+      <td>VM Power Off</td>
+      <td>Check the condition when a virtual machine is turned off.</td>
+    </tr>
+    <tr>
+      <td>VM Power Off Request</td>
+      <td>Check the condition when someone tries to power off a virtual machine from the ManageIQ console.</td>
+    </tr>
+    <tr>
+      <td>VM Power On</td>
+      <td>Check the condition when a virtual machine is turned on.</td>
+    </tr>
+    <tr>
+      <td>VM Power On Request</td>
+      <td>Check the condition when someone tries to turn on a virtual machine from the ManageIQ console.</td>
+    </tr>
+    <tr>
+      <td>VM Provision Complete</td>
+      <td>Check the condition when a virtual machine is provisioned.</td>
+    </tr>
+    <tr>
+      <td>VM Remote Console Connected</td>
+      <td>Check the condition when a virtual machine is connected to a remote console.</td>
+    </tr>
+    <tr>
+      <td>VM Removal from Inventory</td>
+      <td>Check the condition when a virtual machine is unregistered.</td>
+    </tr>
+    <tr>
+      <td>VM Removal from Inventory Request</td>
+      <td>Check the condition when a request is sent from the ManageIQ console to unregister a virtual machine.</td>
+    </tr>
+    <tr>
+      <td>VM Renamed Event</td>
+      <td>Check the condition when a virtual machine is renamed on its provider.</td>
+    </tr>
+    <tr>
+      <td>VM Reset</td>
+      <td>Check the condition when a virtual machine is restarted.</td>
+    </tr>
+    <tr>
+      <td>VM Reset Request</td>
+      <td>Check the condition when a virtual machine is restarted from the ManageIQ console.</td>
+    </tr>
+    <tr>
+      <td>VM Resume</td>
+      <td>Check the condition when a virtual machine is resumed.</td>
+    </tr>
+    <tr>
+      <td>VM Retire Request</td>
+      <td>Check the condition when a virtual machine retirement request is created from ManageIQ.</td>
+    </tr>
+    <tr>
+      <td>VM Retired</td>
+      <td>Check the condition when a virtual machine is retired.</td>
+    </tr>
+    <tr>
+      <td>VM Retirement Warning</td>
+      <td>Check the condition when a warning threshold is reached for retirement.</td>
+    </tr>
+    <tr>
+      <td>VM Settings Change</td>
+      <td>Check the condition when the settings of virtual machine are changed.</td>
+    </tr>
+    <tr>
+      <td>VM Shelve</td>
+      <td>Check the condition when a virtual machine is shelved.</td>
+    </tr>
+    <tr>
+      <td>VM Shelve Offload</td>
+      <td>Check the condition when a virtual machine is removed and deleted with the shelve offload operation.</td>
+    </tr>
+    <tr>
+      <td>VM Shelve Offload Request</td>
+      <td>Check the condition when a shelve offload request is created from ManageIQ for a virtual machine.</td>
+    </tr>
+    <tr>
+      <td>VM Shelve Request</td>
+      <td>Check the condition when a virtual machine shelve request is created from ManageIQ.</td>
+    </tr>
+    <tr>
+      <td>VM Snapshot Create Complete</td>
+      <td>Check the condition when a snapshot is completed.</td>
+    </tr>
+    <tr>
+      <td>VM Snapshot Create Request</td>
+      <td>Check the condition when someone tries to create a snapshot of a virtual machine from the user interface.</td>
+    </tr>
+    <tr>
+      <td>VM Snapshot Create Started</td>
+      <td>Check the condition when a snapshot creation is started.</td>
+    </tr>
+    <tr>
+      <td>VM Standby of Guest</td>
+      <td>Check the condition when the operating system of a virtual machine goes to standby.</td>
+    </tr>
+    <tr>
+      <td>VM Standby of Guest Request</td>
+      <td>Check the condition when someone tries to put the operating system of a virtual machine in standby from the ManageIQ console.</td>
+    </tr>
+    <tr>
+      <td>VM Suspend</td>
+      <td>Check the condition when a virtual machine is suspended.</td>
+    </tr>
+    <tr>
+      <td>VM Suspend Request</td>
+      <td>Check the condition when someone tries to suspend a virtual machine from the ManageIQ console.</td>
+    </tr>
+    <tr>
+      <td>VM Template Create Complete</td>
+      <td>Check the condition when a virtual machine template is created.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Events and Descriptions</p>
+
+

@@ -1,0 +1,129 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#picture-management">Picture Management</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#creating-a-picture">Creating a Picture</a></li>
+<li class="toc-entry toc-h3"><a href="#querying-pictures">Querying Pictures</a></li>
+</ul>
+</li>
+</ul><h2 id="picture-management">
+<a class="anchor" href="#picture-management" aria-hidden="true"><span class="octicon octicon-link"></span></a>Picture Management</h2>
+
+<p>Management of Pictures adds support of the following actions:</p>
+
+<ul>
+  <li>
+    <p><a href="#creating-picture">Creating a Picture</a></p>
+  </li>
+  <li>
+    <p><a href="#querying-pictures">Querying Pictures</a></p>
+  </li>
+</ul>
+
+<h3 id="creating-a-picture">
+<a class="anchor" href="#creating-a-picture" aria-hidden="true"><span class="octicon octicon-link"></span></a>Creating a Picture</h3>
+
+<pre><code class="language-data">POST /api/pictures
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"extension"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;extension of image&gt;"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"content"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;base 64 encoded image here&gt;"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Supported extensions include:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Extension</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>jpg</td>
+    </tr>
+    <tr>
+      <td>png</td>
+    </tr>
+    <tr>
+      <td>svg</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="querying-pictures">
+<a class="anchor" href="#querying-pictures" aria-hidden="true"><span class="octicon octicon-link"></span></a>Querying Pictures</h3>
+
+<p>Querying pictures like any other collection:</p>
+
+<pre><code class="language-data">GET /api/pictures?expand=resources
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pictures"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"subcount"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/pictures/1"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"image_href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/pictures/1.jpg"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"extension"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"jpg"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="err">...</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/pictures/4"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"4"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"image_href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/pictures/4.png"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"extension"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"png"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"resource_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"resource_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ServiceTemplate"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/pictures/5"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"5"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"image_href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/pictures/5.jpg"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"extension"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"jpg"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">],</span><span class="w">
+  </span><span class="nl">"actions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"create"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"post"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/pictures"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>This query does not return the pictures themselves, simply metadata
+about the pictures.</p>
+
+<p>Actually fetching the particular picture is done by getting the image by
+its image_href.</p>
+
+<pre><code class="language-data">GET /api/pictures/4
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/pictures/4"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"4"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ServiceTemplate"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"image_href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/pictures/4.jpg"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>In which case the image can simply be downloaded with a GET:</p>
+
+<pre><code class="language-data">GET http://localhost:3000/pictures/4.jpg
+</code></pre>
+
+<p>For fetching information about pictures pertaining to services, see the
+section <a href="../reference/service_queries.html#querying-pictures">Querying
+Pictures</a> for
+details.</p>
+

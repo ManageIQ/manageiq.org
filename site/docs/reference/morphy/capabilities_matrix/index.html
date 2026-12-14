@@ -1,0 +1,1951 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h1"><a href="#capabilities-matrix">Capabilities Matrix</a>
+<ul>
+<li class="toc-entry toc-h2"><a href="#platforms-and-browsers">Platforms and Browsers</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#providers">Providers</a></li>
+<li class="toc-entry toc-h3"><a href="#runtime-platforms">Runtime Platforms</a></li>
+<li class="toc-entry toc-h3"><a href="#web-browsers">Web Browsers</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#provider-capabilities">Provider Capabilities</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#infrastructure-providers">Infrastructure Providers</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#remote-consoles">Remote Consoles</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#cloud-providers">Cloud Providers</a></li>
+<li class="toc-entry toc-h3"><a href="#container-providers">Container Providers</a></li>
+<li class="toc-entry toc-h3"><a href="#automation-providers">Automation Providers</a></li>
+<li class="toc-entry toc-h3"><a href="#network-providers">Network Providers</a></li>
+<li class="toc-entry toc-h3"><a href="#smart-state-analysis-capabilities">Smart State Analysis Capabilities</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#volume-managers">Volume Managers</a></li>
+<li class="toc-entry toc-h4"><a href="#file-systems">File Systems</a></li>
+<li class="toc-entry toc-h4"><a href="#file-formats">File Formats</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul><h1 id="capabilities-matrix">
+<a class="anchor" href="#capabilities-matrix" aria-hidden="true"><span class="octicon octicon-link"></span></a>Capabilities Matrix</h1>
+
+<h2 id="platforms-and-browsers">
+<a class="anchor" href="#platforms-and-browsers" aria-hidden="true"><span class="octicon octicon-link"></span></a>Platforms and Browsers</h2>
+
+<h3 id="providers">
+<a class="anchor" href="#providers" aria-hidden="true"><span class="octicon octicon-link"></span></a>Providers</h3>
+
+<p>The following table lists providers that ManageIQ can manage.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Platform</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="#cloud-providers">Amazon Web Services (AWS) EC2</a></td>
+    </tr>
+    <tr>
+      <td><a href="#container-providers">Amazon Web Services (AWS) EKS</a></td>
+    </tr>
+    <tr>
+      <td><a href="#automation-providers">Ansible AWX</a></td>
+    </tr>
+    <tr>
+      <td>Foreman</td>
+    </tr>
+    <tr>
+      <td><a href="#cloud-providers">Google Cloud Platform (GCP)</a></td>
+    </tr>
+    <tr>
+      <td>IBM AutoSDE</td>
+    </tr>
+    <tr>
+      <td><a href="#cloud-providers">IBM Cloud VPC</a></td>
+    </tr>
+    <tr>
+      <td><a href="#cloud-providers">IBM Power Systems Virtual Servers (PowerVS)</a></td>
+    </tr>
+    <tr>
+      <td><a href="#cloud-providers">IBM PowerVC</a></td>
+    </tr>
+    <tr>
+      <td>IBM Terraform</td>
+    </tr>
+    <tr>
+      <td><a href="#container-providers">Kubernetes</a></td>
+    </tr>
+    <tr>
+      <td>KubeVirt</td>
+    </tr>
+    <tr>
+      <td>Lenovo xClarity</td>
+    </tr>
+    <tr>
+      <td><a href="#cloud-providers">Microsoft Azure</a></td>
+    </tr>
+    <tr>
+      <td><a href="#cloud-providers">Microsoft Azure Stack</a></td>
+    </tr>
+    <tr>
+      <td><a href="#infrastructure-providers">Microsoft System Center Virtual Machine Manager (SCVMM)</a></td>
+    </tr>
+    <tr>
+      <td><a href="#network-providers">Nuage Networks</a></td>
+    </tr>
+    <tr>
+      <td><a href="#cloud-providers">OpenStack</a></td>
+    </tr>
+    <tr>
+      <td><a href="#cloud-providers">Oracle Cloud</a></td>
+    </tr>
+    <tr>
+      <td><a href="#infrastructure-providers">oVirt</a></td>
+    </tr>
+    <tr>
+      <td><a href="#automation-providers">Red Hat Ansible Tower</a></td>
+    </tr>
+    <tr>
+      <td><a href="#container-providers">Red Hat OpenShift Container Platform (OCP)</a></td>
+    </tr>
+    <tr>
+      <td><a href="#cloud-providers">Red Hat OpenStack Platform (OSP)</a></td>
+    </tr>
+    <tr>
+      <td>Red Hat Satellite</td>
+    </tr>
+    <tr>
+      <td><a href="#infrastructure-providers">Red Hat Virtualization (RHV)</a></td>
+    </tr>
+    <tr>
+      <td>Redfish</td>
+    </tr>
+    <tr>
+      <td><a href="#cloud-providers">VMware vCloud</a></td>
+    </tr>
+    <tr>
+      <td><a href="#infrastructure-providers">VMware vSphere</a></td>
+    </tr>
+    <tr>
+      <td><a href="#network-providers">VMware NSX-t</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="runtime-platforms">
+<a class="anchor" href="#runtime-platforms" aria-hidden="true"><span class="octicon octicon-link"></span></a>Runtime Platforms</h3>
+
+<p>The following table lists platforms on which ManageIQ can be installed and run from. They can be obtained from the <a href="/download/">downloads page</a>.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Platform</th>
+      <th>Form Factor</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Amazon Web Services (AWS)</td>
+      <td>Appliance</td>
+    </tr>
+    <tr>
+      <td>Docker</td>
+      <td>Monolithic Container</td>
+    </tr>
+    <tr>
+      <td>Google Cloud Platform (GCP)</td>
+      <td>Appliance</td>
+    </tr>
+    <tr>
+      <td>IBM Cloud</td>
+      <td>Appliance</td>
+    </tr>
+    <tr>
+      <td>Kubernetes</td>
+      <td>Podified</td>
+    </tr>
+    <tr>
+      <td>libvirt</td>
+      <td>Appliance</td>
+    </tr>
+    <tr>
+      <td>Microsoft Azure</td>
+      <td>Appliance</td>
+    </tr>
+    <tr>
+      <td>Microsoft System Center Virtual Machine Manager (SCVMM)</td>
+      <td>Appliance</td>
+    </tr>
+    <tr>
+      <td>OpenShift Container Platform (OCP)</td>
+      <td>Podified</td>
+    </tr>
+    <tr>
+      <td>OpenStack</td>
+      <td>Appliance</td>
+    </tr>
+    <tr>
+      <td>oVirt</td>
+      <td>Appliance</td>
+    </tr>
+    <tr>
+      <td>QEmu/KVM</td>
+      <td>Appliance</td>
+    </tr>
+    <tr>
+      <td>Red Hat Virtualization (RHV)</td>
+      <td>Appliance</td>
+    </tr>
+    <tr>
+      <td>Vagrant</td>
+      <td>Appliance</td>
+    </tr>
+    <tr>
+      <td>VMware vSphere</td>
+      <td>Appliance</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="web-browsers">
+<a class="anchor" href="#web-browsers" aria-hidden="true"><span class="octicon octicon-link"></span></a>Web Browsers</h3>
+
+<p>The following table lists the browsers that are known to work with ManageIQ.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Browser</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Google Chrome</td>
+    </tr>
+    <tr>
+      <td>Mozilla Firefox</td>
+    </tr>
+    <tr>
+      <td>Safari</td>
+    </tr>
+    <tr>
+      <td>Microsoft Edge</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="provider-capabilities">
+<a class="anchor" href="#provider-capabilities" aria-hidden="true"><span class="octicon octicon-link"></span></a>Provider Capabilities</h2>
+
+<p>ManageIQ allows you to discover and interact with various providers.  What follows are the capabilities available in various areas for the providers under management.</p>
+
+<h3 id="infrastructure-providers">
+<a class="anchor" href="#infrastructure-providers" aria-hidden="true"><span class="octicon octicon-link"></span></a>Infrastructure Providers</h3>
+
+<p>The following tables outline the capabilities of ManageIQ that are known to work for various virtual infrastructure providers.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Discovery</th>
+      <th>vSphere</th>
+      <th>oVirt / RHV</th>
+      <th>SCVMM</th>
+      <th>OpenStack undercloud</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Compute Inventory</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅ (Nodes and Services)</td>
+    </tr>
+    <tr>
+      <td>Network Inventory</td>
+      <td>✅</td>
+      <td>✅ (OVN)</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Storage Inventory</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Events</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Metrics</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Forensic Analysis (SmartState)</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>✅ (Nodes)</td>
+    </tr>
+  </tbody>
+</table>
+
+<table>
+  <thead>
+    <tr>
+      <th>General Features</th>
+      <th>vSphere</th>
+      <th>oVirt / RHV</th>
+      <th>SCVMM</th>
+      <th>OpenStack undercloud</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Relationship Discovery</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Drift Comparison</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅ (Nodes)</td>
+    </tr>
+    <tr>
+      <td>VM Genealogy</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Capacity &amp; Utilization</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>VM Event Timelines</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Infrastructure Event Timelines</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Reporting</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Right Sizing</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Chargeback by Allocation</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Chargeback by Usage</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Automation Work Flows</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Tag Mapping from Provider</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Tag Mapping to Provider</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>VM Compliance Enforcement</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>VM Policy Enforcement</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Alerts - Real Time</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Alerts - VM Value Changed</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Alerts - VM Reconfigured</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Integrate with Service Catalogs</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+    </tr>
+  </tbody>
+</table>
+
+<table>
+  <thead>
+    <tr>
+      <th>Operations</th>
+      <th>vSphere</th>
+      <th>oVirt / RHV</th>
+      <th>SCVMM</th>
+      <th>OpenStack undercloud</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>VM Remote Console Access (see section below)</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>VM Power Operations</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>VM Provisioning</td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>- using PXE</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>- using ISO</td>
+      <td>❌</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>- from Template to VM</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>- from VM to Template</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>- Clone from VM to VM</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>- Sysprep Windows Templates</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>- Cloud-init</td>
+      <td>❌</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>VM Retirement</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>VM Reconfiguration</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>- Disk Addition</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>- Network Interface Add/Remove</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>VM Snapshot Creation and Removal</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Host Power Operations</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Node Operations</td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>- Add/Remove Node</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>- Scale Down Node</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>✅ (Compute nodes only)</td>
+    </tr>
+    <tr>
+      <td>- Scale Up Nodes</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>✅ (Compute nodes only)</td>
+    </tr>
+    <tr>
+      <td>- Nodes Policy Enforcement</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>- Nodes Evacuate</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>✅</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="remote-consoles">
+<a class="anchor" href="#remote-consoles" aria-hidden="true"><span class="octicon octicon-link"></span></a>Remote Consoles</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Provider</th>
+      <th>Connection Type</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>vSphere 6.0</td>
+      <td>VNC</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>VMRC</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>WebMKS</td>
+    </tr>
+    <tr>
+      <td>vSphere 6.5+</td>
+      <td>VMRC</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>WebMKS</td>
+    </tr>
+    <tr>
+      <td>RHV</td>
+      <td>SPICE</td>
+    </tr>
+    <tr>
+      <td>SCVMM</td>
+      <td>N/A</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="cloud-providers">
+<a class="anchor" href="#cloud-providers" aria-hidden="true"><span class="octicon octicon-link"></span></a>Cloud Providers</h3>
+
+<p>The following tables outline the capabilities of ManageIQ that are known to work for various cloud providers.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Discovery</th>
+      <th>AWS</th>
+      <th>Azure</th>
+      <th>GCP</th>
+      <th>OpenStack</th>
+      <th>PowerVC</th>
+      <th>PowerVS</th>
+      <th>IBM VPC</th>
+      <th>Oracle</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Compute Inventory</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>- Key Pairs</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Network Inventory</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>- Cloud Networks</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>- Cloud Subnets</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>- Floating IP Addresses</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>N/A</td>
+      <td>N/A</td>
+      <td>✅</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>- Load Balancers</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>N/A</td>
+      <td>❌</td>
+      <td>✅</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>- Network Managers</td>
+      <td>❌</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>- Network Manager Relations</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>- Network Ports</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>- Network Routers</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>✅</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>- Security Groups</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>N/A</td>
+      <td>N/A</td>
+      <td>N/A</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Storage Inventory</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>- Storage Manager</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>- Volumes</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Events</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Metrics</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Forensic Analysis (SmartState)</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+  </tbody>
+</table>
+
+<table>
+  <thead>
+    <tr>
+      <th>General Features</th>
+      <th>AWS</th>
+      <th>Azure</th>
+      <th>GCP</th>
+      <th>OpenStack</th>
+      <th>PowerVC</th>
+      <th>PowerVS</th>
+      <th>IBM VPC</th>
+      <th>Oracle</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Relationship Discovery</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Instance Drift Comparison</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Instance Genealogy</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Capacity &amp; Utilization</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Instance Event Timelines</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Cloud Layer Timelines</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Reporting</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Right Sizing</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Chargeback by Allocation</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Chargeback by Usage</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Automation Work Flows</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Tag Mapping from Provider</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>✅</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Tag Mapping to Provider</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Instance Policy Enforcement</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Instance Compliance Enforcement</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Alerts - Real Time</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Integrate with Service Catalogs</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>✅</td>
+    </tr>
+  </tbody>
+</table>
+
+<table>
+  <thead>
+    <tr>
+      <th>Operations</th>
+      <th>AWS</th>
+      <th>Azure</th>
+      <th>GCP</th>
+      <th>OpenStack</th>
+      <th>PowerVC</th>
+      <th>PowerVS</th>
+      <th>IBM VPC</th>
+      <th>Oracle</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Instance Remote Console Access</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>✅ (VNC)</td>
+      <td>✅ (NovaLink-managed hosts only)</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Instance Power Operations</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Instance Provisioning</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>- from Image to Instance</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>- from Image Snapshot to Instance</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>- from Volume to Instance</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>- from Volume Snapshot to Instance</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>- from Orchestration Template</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>- Cloud-init</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>- Sysprep Windows Templates</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>N/A</td>
+      <td>N/A</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Instance Retirement</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Instance Reconfiguration</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>- Disk Addition</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Instance Migration</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>N/A</td>
+      <td>N/A</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Instance Snapshot Creation and Removal</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Key Pairs Management</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Network Manager - CRUD Actions</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>- Create/Update/Delete Network</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>✅</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>- Create/Update/Delete Subnet</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>✅</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>- Create/Update/Delete Routers</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Volume Creation/Deletion</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="container-providers">
+<a class="anchor" href="#container-providers" aria-hidden="true"><span class="octicon octicon-link"></span></a>Container Providers</h3>
+
+<p>The following table outlines the capabilities of ManageIQ for various container providers.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Feature</th>
+      <th>OpenShift 3.11</th>
+      <th>OpenShift 4.x</th>
+      <th>Kubernetes</th>
+      <th>Amazon EKS</th>
+      <th>Google GKE</th>
+      <th>Azure AKS</th>
+      <th>Oracle OKE</th>
+      <th>IBM Cloud IKS</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Relationship Discovery</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Track Container Image Relationship</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Capacity &amp; Utilization</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Capture Container Event Timelines</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Reporting</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Chargeback by Allocation</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Chargeback by Usage</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Remote Cockpit Node Access</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Container Node Compliance Enforcement</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Container Node Policy Enforcement</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Replicator Compliance Enforcement</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Replicator Policy Enforcement</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Pod Compliance Enforcement</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Pod Policy Enforcement</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Image Compliance Enforcement</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Image Policy Enforcement</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Template Provisioning</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Smart State</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>OpenSCAP Execution and Report</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Cross Linking Underlying Infrastructure</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Tag Mapping from Provider</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Tag Mapping to Provider</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="automation-providers">
+<a class="anchor" href="#automation-providers" aria-hidden="true"><span class="octicon octicon-link"></span></a>Automation Providers</h3>
+
+<p>The following table outlines the capabilities of ManageIQ that are known to work for various automation providers.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Feature</th>
+      <th>Ansible Tower / AWX</th>
+      <th>Embedded Ansible</th>
+      <th>Automate Engine</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Groups Inventory</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Configured Systems Inventory</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Job Template Inventory</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Integrate with Service Catalog</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Automate Workflows</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="network-providers">
+<a class="anchor" href="#network-providers" aria-hidden="true"><span class="octicon octicon-link"></span></a>Network Providers</h3>
+
+<p>The following tables outline the capabilities of ManageIQ that are known to work for various network providers.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Discovery</th>
+      <th>Nuage</th>
+      <th>NSX-t</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Cloud Tenants</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Cloud Networks</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Cloud Subnets</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Security Groups</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Security Policies</td>
+      <td>❌</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Network Services</td>
+      <td>❌</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Floating IPs</td>
+      <td>✅</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Network Ports</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Network Routers</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Events</td>
+      <td>✅</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Metrics</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+  </tbody>
+</table>
+
+<table>
+  <thead>
+    <tr>
+      <th>Operations</th>
+      <th>Nuage</th>
+      <th>NSX-t</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Create Cloud Network</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Create Cloud Subnet</td>
+      <td>✅</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Delete Cloud Subnet</td>
+      <td>✅</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Delete Floating IP</td>
+      <td>✅</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Create Security Group</td>
+      <td>❌</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Delete Security Group</td>
+      <td>✅</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Create Security Policy</td>
+      <td>❌</td>
+      <td>✅</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="smart-state-analysis-capabilities">
+<a class="anchor" href="#smart-state-analysis-capabilities" aria-hidden="true"><span class="octicon octicon-link"></span></a>Smart State Analysis Capabilities</h3>
+
+<p>ManageIQ allows you to analyze virtual machines and instances on the providers it manages to collect information about the base operating system on those virtual machines or instances, their virtual hardware, installed applications, and other details. This operation is known as SmartState analysis. The sections below outline what ManageIQ can parse.</p>
+
+<h4 id="volume-managers">
+<a class="anchor" href="#volume-managers" aria-hidden="true"><span class="octicon octicon-link"></span></a>Volume Managers</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Volume Manager</th>
+      <th>OS Family</th>
+      <th>Known To Work</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Logical Disk Manager (LDM)</td>
+      <td>Windows</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Logical Volume Manager (Linux)</td>
+      <td>Linux</td>
+      <td>✅</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="file-systems">
+<a class="anchor" href="#file-systems" aria-hidden="true"><span class="octicon octicon-link"></span></a>File Systems</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>File System</th>
+      <th>OS Family</th>
+      <th>Known To Work</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>FAT</td>
+      <td>Windows</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>FAT32</td>
+      <td>Windows</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>NTFS</td>
+      <td>Windows</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>ReFS</td>
+      <td>Windows</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>Ext3</td>
+      <td>Linux</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Ext4</td>
+      <td>Linux</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>XFS</td>
+      <td>Linux</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>ReiserFS</td>
+      <td>Linux</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>CDfs</td>
+      <td>Linux</td>
+      <td>✅</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="file-formats">
+<a class="anchor" href="#file-formats" aria-hidden="true"><span class="octicon octicon-link"></span></a>File Formats</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>File Format</th>
+      <th>OS Family</th>
+      <th>Known To Work</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Registry</td>
+      <td>Windows</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Win32 Accounts</td>
+      <td>Windows</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Win32 Event Log</td>
+      <td>Windows</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Win32 Services</td>
+      <td>Windows</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Win32 Software</td>
+      <td>Windows</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Win32 System</td>
+      <td>Windows</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>SQLite</td>
+      <td>Linux</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Berkeley DB (BDB)</td>
+      <td>Linux</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>Conary</td>
+      <td>Linux</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>RPM</td>
+      <td>Linux</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>/etc/passwd</td>
+      <td>Linux</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>/etc/group</td>
+      <td>Linux</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>/etc/init.d</td>
+      <td>Linux</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>/etc/systemd</td>
+      <td>Linux</td>
+      <td>✅</td>
+    </tr>
+  </tbody>
+</table>
+
+

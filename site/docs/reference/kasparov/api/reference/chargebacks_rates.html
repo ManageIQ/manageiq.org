@@ -1,0 +1,2187 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#chargebacks-rates--assignments">Chargebacks, Rates &amp; Assignments</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#querying-chargebacks">Querying Chargebacks</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#request">Request:</a></li>
+<li class="toc-entry toc-h4"><a href="#response">Response:</a></li>
+<li class="toc-entry toc-h4"><a href="#request-1">Request:</a></li>
+<li class="toc-entry toc-h4"><a href="#response-1">Response:</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#creating-chargeback-rates">Creating Chargeback Rates</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#request-2">Request:</a></li>
+<li class="toc-entry toc-h4"><a href="#response-2">Response:</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#updating-chargeback-rates">Updating Chargeback Rates</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#request-3">Request:</a></li>
+<li class="toc-entry toc-h4"><a href="#response-3">Response:</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#deleting-chargeback-rates">Deleting Chargeback Rates</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#request-4">Request:</a></li>
+<li class="toc-entry toc-h4"><a href="#response-4">Response:</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#querying-assigned-chargeback-rates">Querying Assigned Chargeback Rates</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#assigned-chargeback-rates-on-single-rate">Assigned chargeback rates on single rate:</a></li>
+<li class="toc-entry toc-h4"><a href="#response-5">Response:</a></li>
+<li class="toc-entry toc-h4"><a href="#assigned-chargeback-rates-on-collection">Assigned chargeback rates on collection:</a></li>
+<li class="toc-entry toc-h4"><a href="#response-6">Response:</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#assign-action-for-chargeback-rates">Assign action for Chargeback Rates</a></li>
+<li class="toc-entry toc-h3"><a href="#compute-rate-type">“Compute” Rate Type</a></li>
+<li class="toc-entry toc-h3"><a href="#storage-rate-type">“Storage” Rate Type</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#response-7">Response:</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#basic-template-for-single-chargeback-request">Basic Template for single chargeback request</a></li>
+<li class="toc-entry toc-h3"><a href="#basic-template-for-chargebacks-collection-request">Basic Template for chargebacks collection request</a></li>
+<li class="toc-entry toc-h3"><a href="#enterprise">Enterprise</a></li>
+<li class="toc-entry toc-h3"><a href="#selected-providers">Selected Providers</a></li>
+<li class="toc-entry toc-h3"><a href="#selected-clusters">Selected Clusters</a></li>
+<li class="toc-entry toc-h3"><a href="#tagged-vms-and-instances">Tagged VMs and Instances</a></li>
+<li class="toc-entry toc-h3"><a href="#tagged-container-images">Tagged Container Images</a></li>
+<li class="toc-entry toc-h3"><a href="#labeled-container-images">Labeled Container Images</a></li>
+<li class="toc-entry toc-h3"><a href="#tenants">Tenants</a></li>
+<li class="toc-entry toc-h3"><a href="#enterprise-1">Enterprise</a></li>
+<li class="toc-entry toc-h3"><a href="#selected-datastores">Selected Datastores</a></li>
+<li class="toc-entry toc-h3"><a href="#tagged-datastores">Tagged Datastores</a></li>
+<li class="toc-entry toc-h3"><a href="#tenants-1">Tenants</a></li>
+<li class="toc-entry toc-h3"><a href="#unassign-action-for-chargeback-rates">Unassign action for Chargeback Rates</a></li>
+<li class="toc-entry toc-h3"><a href="#example-of-chargeback-flow">Example of Chargeback Flow</a></li>
+<li class="toc-entry toc-h3"><a href="#create-chargeback-report">Create Chargeback Report</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#chargeback-report-options">Chargeback Report Options</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#filtering-according-to-resource">Filtering according to resource</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#chargeback-for-vms-dbchargebackvm">Chargeback for VMs (db=ChargebackVm)</a></li>
+<li class="toc-entry toc-h4"><a href="#chargeback-for-projects-dbchargebackcontainerproject">Chargeback for Projects (db=ChargebackContainerProject)</a></li>
+<li class="toc-entry toc-h4"><a href="#chargeback-for-container-images-dbchargebackcontainerimage">Chargeback for Container Images (db=ChargebackContainerImage)</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#grouping-report-options">Grouping Report Options</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#chargeback-for-vms-dbchargebackvm-1">Chargeback for VMs (db=ChargebackVm)</a></li>
+<li class="toc-entry toc-h4"><a href="#chargeback-for-projects-dbchargebackcontainerproject-1">Chargeback for Projects (db=ChargebackContainerProject)</a></li>
+<li class="toc-entry toc-h4"><a href="#chargeback-for-container-images-dbchargebackcontainerimage-1">Chargeback for Container Images (db=ChargebackContainerImage)</a></li>
+<li class="toc-entry toc-h4"><a href="#example-of-request-to-create-chargeback-report">Example of request to create chargeback report</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#create-chargeback-rates">Create Chargeback Rates</a></li>
+<li class="toc-entry toc-h3"><a href="#create-chargebacks-top-level-rate-entity">Create Chargebacks (top-level rate entity)</a></li>
+<li class="toc-entry toc-h3"><a href="#assign-chargeback-rate">Assign Chargeback Rate</a></li>
+<li class="toc-entry toc-h3"><a href="#run-chargeback-report">Run Chargeback Report</a></li>
+<li class="toc-entry toc-h3"><a href="#results-of-chargeback-report">Results of Chargeback Report</a></li>
+</ul>
+</li>
+</ul><h2 id="chargebacks-rates--assignments">
+<a class="anchor" href="#chargebacks-rates--assignments" aria-hidden="true"><span class="octicon octicon-link"></span></a>Chargebacks, Rates &amp; Assignments</h2>
+
+<p>Queries of Chargebacks and Management of Rates is provided via the
+following collections:</p>
+
+<pre><code class="language-data">/api/chargebacks
+</code></pre>
+
+<pre><code class="language-data">/api/rates
+</code></pre>
+
+<ul>
+  <li>
+    <p><a href="#querying-chargebacks">Querying Chargebacks</a></p>
+  </li>
+  <li>
+    <p><a href="#creating-rates">Creating Chargeback Rates</a></p>
+  </li>
+  <li>
+    <p><a href="#updating-rates">Updating Chargeback Rates</a></p>
+  </li>
+  <li>
+    <p><a href="#deleting-rates">Deleting Chargeback Rates</a></p>
+  </li>
+  <li>
+    <p><a href="#querying-assignments">Querying Assigned Chargeback Rates</a></p>
+  </li>
+  <li>
+    <p><a href="#creating-assignments">Assign action for Chargeback Rates</a></p>
+  </li>
+  <li>
+    <p><a href="#deleting-assignments">Unassign action for Chargeback Rates</a></p>
+  </li>
+  <li>
+    <p><a href="#chargeback-flow">Example of Chargeback Flow</a></p>
+  </li>
+</ul>
+
+<h3 id="querying-chargebacks">
+<a class="anchor" href="#querying-chargebacks" aria-hidden="true"><span class="octicon octicon-link"></span></a>Querying Chargebacks</h3>
+
+<p>Querying all chargebacks in the system is simply:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/chargebacks
+</code></pre></div></div>
+
+<p>or Query a specific chargeback, for example:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/chargebacks/1
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/chargebacks/1"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"guid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"b47a0ef0-4335-11df-aba8-001d09066d98"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Default"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"rate_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Compute"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"created_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2014-11-20T19:10:03Z"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"updated_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2014-11-20T19:10:03Z"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"default"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Optionally, one can query the rates details for a chargeback as follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/chargebacks/:id/rates
+</code></pre></div></div>
+
+<p>Example getting additional rates details(attributes)</p>
+
+<h4 id="request">
+<a class="anchor" href="#request" aria-hidden="true"><span class="octicon octicon-link"></span></a>Request:</h4>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/chargebacks/1/rates?expand=resources&amp;attributes=description,metric,group,source,friendly_rate
+</code></pre></div></div>
+
+<h4 id="response">
+<a class="anchor" href="#response" aria-hidden="true"><span class="octicon octicon-link"></span></a>Response:</h4>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"rates"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"subcount"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/chargebacks/1/rates/8"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"8"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Fixed Compute Cost 2"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"group"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fixed"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"compute_2"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"friendly_rate"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.0 Hourly"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/chargebacks/1/rates/7"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"7"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Fixed Compute Cost 1"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"group"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fixed"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"compute_1"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"friendly_rate"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.0 Hourly"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/chargebacks/1/rates/6"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"6"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Used Disk I/O in KBps"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"group"</span><span class="p">:</span><span class="w"> </span><span class="s2">"disk_io"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"metric"</span><span class="p">:</span><span class="w"> </span><span class="s2">"disk_usage_rate_average"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"used"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"friendly_rate"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Hourly @ 0.0 + 1.0 per Kbps from 0.0 to Infinity"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/chargebacks/1/rates/5"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"5"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Used Network I/O in KBps"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"group"</span><span class="p">:</span><span class="w"> </span><span class="s2">"net_io"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"metric"</span><span class="p">:</span><span class="w"> </span><span class="s2">"net_usage_rate_average"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"used"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"friendly_rate"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Hourly @ 0.0 + 0.0 per Kbps from 0.0 to Infinity"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/chargebacks/1/rates/4"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"4"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Allocated Memory in MB"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"group"</span><span class="p">:</span><span class="w"> </span><span class="s2">"memory"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"metric"</span><span class="p">:</span><span class="w"> </span><span class="s2">"derived_memory_available"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"allocated"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"friendly_rate"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Hourly @ 0.0 + 1.0 per Megabytes from 0.0 to Infinity"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/chargebacks/1/rates/3"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Used Memory in MB"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"group"</span><span class="p">:</span><span class="w"> </span><span class="s2">"memory"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"metric"</span><span class="p">:</span><span class="w"> </span><span class="s2">"derived_memory_used"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"used"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"friendly_rate"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Hourly @ 0.0 + 0.0 per Megabytes from 0.0 to Infinity"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/chargebacks/1/rates/2"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Allocated CPU Count"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"group"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cpu"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"metric"</span><span class="p">:</span><span class="w"> </span><span class="s2">"derived_vm_numvcpus"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"allocated"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"friendly_rate"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Hourly @ 0.0 + 1.0 per Cpu from 0.0 to Infinity"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/chargebacks/1/rates/1"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Used CPU in MHz"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"group"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cpu"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"metric"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cpu_usagemhz_rate_average"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"used"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"friendly_rate"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Hourly @ 0.0 + 0.0 per Megahertz from 0.0 to Infinity"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Example getting additional of rates details(relations)</p>
+
+<h4 id="request-1">
+<a class="anchor" href="#request-1" aria-hidden="true"><span class="octicon octicon-link"></span></a>Request:</h4>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/rates?expand=resources&amp;attributes=chargeback_rate,detail_measure,detail_currency,chargeable_field,chargeback_tiers
+</code></pre></div></div>
+
+<h4 id="response-1">
+<a class="anchor" href="#response-1" aria-hidden="true"><span class="octicon octicon-link"></span></a>Response:</h4>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"rates"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">138</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"subcount"</span><span class="p">:</span><span class="w"> </span><span class="mi">138</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"pages"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"resources"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3090/api/rates/544"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"544"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Allocated CPU Count"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"group"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cpu"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"source"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"metric"</span><span class="p">:</span><span class="w"> </span><span class="s2">"derived_vm_numvcpus"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"per_time"</span><span class="p">:</span><span class="w"> </span><span class="s2">"hourly"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"per_unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cpu"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"friendly_rate"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Hourly @ 1.0 + 0.0 per Cpu from 0.0 to Infinity"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"chargeback_rate_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"8"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"created_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2018-06-01T11:24:52Z"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"updated_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2018-06-01T11:24:52Z"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"chargeback_rate_detail_measure_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"chargeback_rate_detail_currency_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"chargeable_field_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"sub_metric"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"chargeback_rate"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"8"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"guid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"52a70f67-7ab8-47a0-ba36-7808ac2449e0"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"solinux1"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"rate_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Compute"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"created_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2018-06-01T11:24:52Z"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"updated_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2018-06-01T11:24:52Z"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"default"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w">
+            </span><span class="p">},</span><span class="w">
+            </span><span class="nl">"detail_currency"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"USD"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"United States Dollar"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"full_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"United States Dollar"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"$"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"unicode_hex"</span><span class="p">:</span><span class="w"> </span><span class="s2">"36"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2019-06-13T18:10:32Z"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2019-07-09T13:42:36Z"</span><span class="w">
+            </span><span class="p">},</span><span class="w">
+            </span><span class="nl">"chargeable_field"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"chargeback_rate_detail_measure_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"metric"</span><span class="p">:</span><span class="w"> </span><span class="s2">"derived_vm_numvcpus"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"group"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cpu"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"allocated"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Allocated CPU Count"</span><span class="w">
+            </span><span class="p">},</span><span class="w">
+            </span><span class="nl">"chargeback_tiers"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+                </span><span class="p">{</span><span class="w">
+                    </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"11010"</span><span class="p">,</span><span class="w">
+                    </span><span class="nl">"chargeback_rate_detail_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"544"</span><span class="p">,</span><span class="w">
+                    </span><span class="nl">"start"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w">
+                    </span><span class="nl">"finish"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+                    </span><span class="nl">"fixed_rate"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span><span class="w">
+                    </span><span class="nl">"variable_rate"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="w">
+                </span><span class="p">}</span><span class="w">
+            </span><span class="p">],</span><span class="w">
+            </span><span class="nl">"actions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+                </span><span class="p">{</span><span class="w">
+                    </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"edit"</span><span class="p">,</span><span class="w">
+                    </span><span class="nl">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"post"</span><span class="p">,</span><span class="w">
+                    </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3090/api/rates/544"</span><span class="w">
+                </span><span class="p">},</span><span class="w">
+                </span><span class="p">{</span><span class="w">
+                    </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"edit"</span><span class="p">,</span><span class="w">
+                    </span><span class="nl">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"patch"</span><span class="p">,</span><span class="w">
+                    </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3090/api/rates/544"</span><span class="w">
+                </span><span class="p">},</span><span class="w">
+                </span><span class="p">{</span><span class="w">
+                    </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"edit"</span><span class="p">,</span><span class="w">
+                    </span><span class="nl">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"put"</span><span class="p">,</span><span class="w">
+                    </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3090/api/rates/544"</span><span class="w">
+                </span><span class="p">},</span><span class="w">
+                </span><span class="p">{</span><span class="w">
+                    </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"delete"</span><span class="p">,</span><span class="w">
+                    </span><span class="nl">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"post"</span><span class="p">,</span><span class="w">
+                    </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3090/api/rates/544"</span><span class="w">
+                </span><span class="p">},</span><span class="w">
+                </span><span class="p">{</span><span class="w">
+                    </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"delete"</span><span class="p">,</span><span class="w">
+                    </span><span class="nl">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"delete"</span><span class="p">,</span><span class="w">
+                    </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3090/api/rates/544"</span><span class="w">
+                </span><span class="p">}</span><span class="w">
+            </span><span class="p">]</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3090/api/rates/510"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"510"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Allocated CPU Count"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"group"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cpu"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"source"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"metric"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"per_time"</span><span class="p">:</span><span class="w"> </span><span class="s2">"hourly"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"per_unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cpu"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"friendly_rate"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Hourly @ 1.0 + 0.0 per Cpu from 0.0 to Infinity"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"chargeback_rate_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"7"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"created_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2018-03-28T10:00:13Z"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"updated_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2018-03-28T10:00:13Z"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"chargeback_rate_detail_measure_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"chargeback_rate_detail_currency_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"chargeable_field_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"sub_metric"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"chargeback_rate"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"7"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"guid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"a72fd416-26ec-4aa0-bc94-0b741379dfcd"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"teamA_compute_all"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"rate_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Compute"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"created_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2018-03-28T10:00:13Z"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"updated_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2018-03-28T10:00:13Z"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"default"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w">
+            </span><span class="p">},</span><span class="w">
+            </span><span class="nl">"detail_currency"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"GBP"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"British Pound"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"full_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"British Pound"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"£"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"unicode_hex"</span><span class="p">:</span><span class="w"> </span><span class="s2">"163"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2019-06-13T18:10:32Z"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2019-07-09T13:42:35Z"</span><span class="w">
+            </span><span class="p">},</span><span class="w">
+            </span><span class="nl">"chargeable_field"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"chargeback_rate_detail_measure_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"metric"</span><span class="p">:</span><span class="w"> </span><span class="s2">"derived_vm_numvcpus"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"group"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cpu"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"allocated"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Allocated CPU Count"</span><span class="w">
+            </span><span class="p">},</span><span class="w">
+            </span><span class="nl">"chargeback_tiers"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+                </span><span class="p">{</span><span class="w">
+                    </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"10115"</span><span class="p">,</span><span class="w">
+                    </span><span class="nl">"chargeback_rate_detail_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"510"</span><span class="p">,</span><span class="w">
+                    </span><span class="nl">"start"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w">
+                    </span><span class="nl">"finish"</span><span class="p">:</span><span class="w"> </span><span class="err">'infinity'</span><span class="p">,</span><span class="w">
+                    </span><span class="nl">"fixed_rate"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span><span class="w">
+                    </span><span class="nl">"variable_rate"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="w">
+                </span><span class="p">}</span><span class="w">
+            </span><span class="p">]</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3090/api/rates/1859"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1859"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"My CPU allocation rate"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"group"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cpu"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"allocated"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"metric"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"per_time"</span><span class="p">:</span><span class="w"> </span><span class="s2">"daily"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"per_unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"megahertz"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"friendly_rate"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Daily @ 2.0 + 0.0 per Megahertz from 0.0 to 1.0</span><span class="se">\n</span><span class="s2">Daily @ 2.0 + 0.0 per Megahertz from 1.0 to Infinity"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"chargeback_rate_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"created_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-05-26T10:34:39Z"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"updated_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-05-26T10:34:39Z"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"chargeback_rate_detail_measure_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"chargeback_rate_detail_currency_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"5"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"chargeable_field_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"sub_metric"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"chargeback_rate"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"guid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"b47a0ef0-4335-11df-aba8-001d09066d98"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Default"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"rate_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Compute"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"created_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-04-23T14:43:50Z"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"updated_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-04-23T15:00:29Z"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"default"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
+            </span><span class="p">},</span><span class="w">
+            </span><span class="nl">"detail_measure"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Bytes Units"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"units"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+                    </span><span class="s2">"bytes"</span><span class="p">,</span><span class="w">
+                    </span><span class="s2">"kilobytes"</span><span class="p">,</span><span class="w">
+                    </span><span class="s2">"megabytes"</span><span class="p">,</span><span class="w">
+                    </span><span class="s2">"gigabytes"</span><span class="p">,</span><span class="w">
+                    </span><span class="s2">"terabytes"</span><span class="w">
+                </span><span class="p">],</span><span class="w">
+                </span><span class="nl">"units_display"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+                    </span><span class="s2">"B"</span><span class="p">,</span><span class="w">
+                    </span><span class="s2">"KB"</span><span class="p">,</span><span class="w">
+                    </span><span class="s2">"MB"</span><span class="p">,</span><span class="w">
+                    </span><span class="s2">"GB"</span><span class="p">,</span><span class="w">
+                    </span><span class="s2">"TB"</span><span class="w">
+                </span><span class="p">],</span><span class="w">
+                </span><span class="nl">"step"</span><span class="p">:</span><span class="w"> </span><span class="mi">1024</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-04-23T14:43:50Z"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-04-23T15:00:28Z"</span><span class="w">
+            </span><span class="p">},</span><span class="w">
+            </span><span class="nl">"detail_currency"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"5"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"AUD"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Australian Dollar"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"full_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Australian Dollar"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"$"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"unicode_hex"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2019-06-13T18:10:32Z"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2019-07-09T13:42:35Z"</span><span class="w">
+            </span><span class="p">},</span><span class="w">
+            </span><span class="nl">"chargeable_field"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"chargeback_rate_detail_measure_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"metric"</span><span class="p">:</span><span class="w"> </span><span class="s2">"derived_vm_numvcpus"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"group"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cpu"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"allocated"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Allocated CPU Count"</span><span class="w">
+            </span><span class="p">},</span><span class="w">
+            </span><span class="nl">"chargeback_tiers"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+                </span><span class="p">{</span><span class="w">
+                    </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"13114"</span><span class="p">,</span><span class="w">
+                    </span><span class="nl">"chargeback_rate_detail_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1859"</span><span class="p">,</span><span class="w">
+                    </span><span class="nl">"start"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w">
+                    </span><span class="nl">"finish"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span><span class="w">
+                    </span><span class="nl">"fixed_rate"</span><span class="p">:</span><span class="w"> </span><span class="mf">2.0</span><span class="p">,</span><span class="w">
+                    </span><span class="nl">"variable_rate"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="w">
+                </span><span class="p">},</span><span class="w">
+                </span><span class="p">{</span><span class="w">
+                    </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"13115"</span><span class="p">,</span><span class="w">
+                    </span><span class="nl">"chargeback_rate_detail_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1859"</span><span class="p">,</span><span class="w">
+                    </span><span class="nl">"start"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span><span class="w">
+                    </span><span class="nl">"finish"</span><span class="p">:</span><span class="w"> </span><span class="err">'infinity'</span><span class="p">,</span><span class="w">
+                    </span><span class="nl">"fixed_rate"</span><span class="p">:</span><span class="w"> </span><span class="mf">2.0</span><span class="p">,</span><span class="w">
+                    </span><span class="nl">"variable_rate"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="w">
+                </span><span class="p">}</span><span class="w">
+            </span><span class="p">]</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="err">...</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="creating-chargeback-rates">
+<a class="anchor" href="#creating-chargeback-rates" aria-hidden="true"><span class="octicon octicon-link"></span></a>Creating Chargeback Rates</h3>
+
+<p>Creating a Chargeback Rate is done by posting a new resource or <em>create</em>
+action to the rates collection.</p>
+
+<p>Example follows:</p>
+
+<h4 id="request-2">
+<a class="anchor" href="#request-2" aria-hidden="true"><span class="octicon octicon-link"></span></a>Request:</h4>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/rates
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"per_time"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"daily"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"chargeback_rate_id"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"chargeable_field_id"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"My CPU allocation rate"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"group"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"cpu"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"per_unit"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"megahertz"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"source"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"allocated"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"chargeback_tiers"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+       </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"start"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"finish"</span><span class="p">:</span><span class="w"> </span><span class="s2">"infinity"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"fixed_rate"</span><span class="p">:</span><span class="w"> </span><span class="mf">2.0</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"variable_rate"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+   </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="response-2">
+<a class="anchor" href="#response-2" aria-hidden="true"><span class="octicon octicon-link"></span></a>Response:</h4>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"results"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3090/api/rates/1866"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1866"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"My CPU allocation rate"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"group"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cpu"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"allocated"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"metric"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"per_time"</span><span class="p">:</span><span class="w"> </span><span class="s2">"daily"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"per_unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"megahertz"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"friendly_rate"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Daily @ 2.0 + 0.0 per MHz from 0.0 to Infinity"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"chargeback_rate_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"created_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-05-28T13:28:15Z"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"updated_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-05-28T13:28:15Z"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"chargeback_rate_detail_measure_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"chargeback_rate_detail_currency_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"chargeable_field_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"sub_metric"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p><strong>Note:</strong></p>
+
+<p>Please refer to the <a href="../appendices/resource_attributes.html#chargeback-rates">Resource Attributes</a>
+page for a list of available attributes when creating Chargeback Rates.</p>
+
+<h3 id="updating-chargeback-rates">
+<a class="anchor" href="#updating-chargeback-rates" aria-hidden="true"><span class="octicon octicon-link"></span></a>Updating Chargeback Rates</h3>
+
+<p>Updating rates can be done by posting <strong>edit</strong> actions on the rates
+resource.</p>
+
+<h4 id="request-3">
+<a class="anchor" href="#request-3" aria-hidden="true"><span class="octicon octicon-link"></span></a>Request:</h4>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/rates/16
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"edit"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"description"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Allocated NICs"</span><span class="p">,</span><span class="w"> </span><span class="nl">"per_time"</span><span class="p">:</span><span class="w"> </span><span class="s2">"hourly"</span><span class="w"> </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="response-3">
+<a class="anchor" href="#response-3" aria-hidden="true"><span class="octicon octicon-link"></span></a>Response:</h4>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3090/api/rates/16"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"16"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Allocated NICs"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"per_time"</span><span class="p">:</span><span class="w"> </span><span class="s2">"hourly"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"chargeback_rate_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"chargeable_field_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"group"</span><span class="p">:</span><span class="w"> </span><span class="s2">"net_io"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"source"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"metric"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"per_unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cpu"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"friendly_rate"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Hourly @ 2.0 + 0.0 per Cpu from 0.0 to Infinity"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"created_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-04-23T15:00:29Z"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"updated_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-05-28T13:24:33Z"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"chargeback_rate_detail_measure_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"chargeback_rate_detail_currency_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"5"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"sub_metric"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="deleting-chargeback-rates">
+<a class="anchor" href="#deleting-chargeback-rates" aria-hidden="true"><span class="octicon octicon-link"></span></a>Deleting Chargeback Rates</h3>
+
+<p>Deleting Chargeback Rates can be done via either the <strong>delete</strong> post
+action or the DELETE HTTP method.</p>
+
+<h4 id="request-4">
+<a class="anchor" href="#request-4" aria-hidden="true"><span class="octicon octicon-link"></span></a>Request:</h4>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/rates/16
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"delete"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="response-4">
+<a class="anchor" href="#response-4" aria-hidden="true"><span class="octicon octicon-link"></span></a>Response:</h4>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"success"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"rates id: 16 deleting"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/rates/16"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>or simply:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>DELETE /api/rates/16
+</code></pre></div></div>
+
+<h3 id="querying-assigned-chargeback-rates">
+<a class="anchor" href="#querying-assigned-chargeback-rates" aria-hidden="true"><span class="octicon octicon-link"></span></a>Querying Assigned Chargeback Rates</h3>
+
+<h4 id="assigned-chargeback-rates-on-single-rate">
+<a class="anchor" href="#assigned-chargeback-rates-on-single-rate" aria-hidden="true"><span class="octicon octicon-link"></span></a>Assigned chargeback rates on single rate:</h4>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/chargebacks/16?attributes=assigned_to
+</code></pre></div></div>
+
+<h4 id="response-5">
+<a class="anchor" href="#response-5" aria-hidden="true"><span class="octicon octicon-link"></span></a>Response:</h4>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3090/api/chargebacks/2"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"guid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"7d7aaf20-5214-11df-a888-001d09066d98"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Default"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"rate_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Storage"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"created_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2019-08-07T16:48:04Z"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"updated_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-04-20T13:27:07Z"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"default"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"assigned_to"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"tag"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3090/api/tags/48"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"finance"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"category"</span><span class="p">:</span><span class="w"> </span><span class="s2">"department"</span><span class="w">
+            </span><span class="p">}</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"tag"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3090/api/tags/26"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"category"</span><span class="p">:</span><span class="w"> </span><span class="s2">"environment"</span><span class="w">
+            </span><span class="p">}</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="assigned-chargeback-rates-on-collection">
+<a class="anchor" href="#assigned-chargeback-rates-on-collection" aria-hidden="true"><span class="octicon octicon-link"></span></a>Assigned chargeback rates on collection:</h4>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/chargebacks?expand=resources&amp;attributes=assigned_to
+</code></pre></div></div>
+
+<h4 id="response-6">
+<a class="anchor" href="#response-6" aria-hidden="true"><span class="octicon octicon-link"></span></a>Response:</h4>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"chargebacks"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"subcount"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"subquery_count"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"pages"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"resources"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3090/api/chargebacks/1"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"guid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"b47a0ef0-4335-11df-aba8-001d09066d98"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Default"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"rate_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Compute"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"created_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2019-08-07T16:48:04Z"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"updated_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-05-13T09:36:21Z"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"default"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"assigned_to"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+                </span><span class="p">{</span><span class="w">
+                    </span><span class="nl">"object"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                        </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+                        </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Enterprise"</span><span class="p">,</span><span class="w">
+                        </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Enterprise Root Object"</span><span class="p">,</span><span class="w">
+                        </span><span class="nl">"created_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2017-10-06T16:35:32Z"</span><span class="p">,</span><span class="w">
+                        </span><span class="nl">"updated_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2017-10-06T16:35:32Z"</span><span class="p">,</span><span class="w">
+                        </span><span class="nl">"settings"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="w">
+                    </span><span class="p">}</span><span class="w">
+                </span><span class="p">}</span><span class="w">
+            </span><span class="p">]</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3090/api/chargebacks/2"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"guid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"7d7aaf20-5214-11df-a888-001d09066d98"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Default"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"rate_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Storage"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"created_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2019-08-07T16:48:04Z"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"updated_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-05-13T09:36:21Z"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"default"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"assigned_to"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+                </span><span class="p">{</span><span class="w">
+                    </span><span class="nl">"object"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                        </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"31"</span><span class="p">,</span><span class="w">
+                        </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ManageIQ::Providers::Vmware::InfraManager::Storage"</span><span class="p">,</span><span class="w">
+                        </span><span class="err">...</span><span class="w">
+
+                    </span><span class="p">}</span><span class="w">
+                </span><span class="p">},</span><span class="w">
+                </span><span class="p">{</span><span class="w">
+                    </span><span class="nl">"object"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                        </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"19"</span><span class="p">,</span><span class="w">
+                        </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ManageIQ::Providers::Vmware::InfraManager::Storage"</span><span class="w">
+                         </span><span class="err">...</span><span class="w">
+                    </span><span class="p">}</span><span class="w">
+                </span><span class="p">},</span><span class="w">
+                </span><span class="p">{</span><span class="w">
+                    </span><span class="nl">"object"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                        </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"27"</span><span class="p">,</span><span class="w">
+                        </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ManageIQ::Providers::Vmware::InfraManager::Storage"</span><span class="w">
+                         </span><span class="err">...</span><span class="w">
+                    </span><span class="p">}</span><span class="w">
+                </span><span class="p">},</span><span class="w">
+                </span><span class="p">{</span><span class="w">
+                    </span><span class="nl">"object"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                        </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"14"</span><span class="p">,</span><span class="w">
+                        </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ManageIQ::Providers::Vmware::InfraManager::Storage"</span><span class="w">
+                        </span><span class="err">...</span><span class="w">
+                    </span><span class="p">}</span><span class="w">
+                </span><span class="p">}</span><span class="w">
+            </span><span class="p">]</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="assign-action-for-chargeback-rates">
+<a class="anchor" href="#assign-action-for-chargeback-rates" aria-hidden="true"><span class="octicon octicon-link"></span></a>Assign action for Chargeback Rates</h3>
+
+<p>Assignments could be done for two rate types: “Compute” and “Storage”.
+There are few assignments type under each rates type:</p>
+
+<h3 id="compute-rate-type">
+<a class="anchor" href="#compute-rate-type" aria-hidden="true"><span class="octicon octicon-link"></span></a>“Compute” Rate Type</h3>
+
+<ul>
+  <li>
+    <p><a href="#enterprise">Enterprise</a></p>
+  </li>
+  <li>
+    <p><a href="#providers">Selected Providers</a></p>
+  </li>
+  <li>
+    <p><a href="#clusters">Selected Clusters</a></p>
+  </li>
+  <li>
+    <p><a href="#tagged-vms">Tagged VMs and Instances</a></p>
+  </li>
+  <li>
+    <p><a href="#containers">Tagged Container Images</a></p>
+  </li>
+  <li>
+    <p><a href="#labels">Labeled Container Images</a></p>
+  </li>
+  <li>
+    <p><a href="#tenants">Tenants</a></p>
+  </li>
+</ul>
+
+<h3 id="storage-rate-type">
+<a class="anchor" href="#storage-rate-type" aria-hidden="true"><span class="octicon octicon-link"></span></a>“Storage” Rate Type</h3>
+
+<ul>
+  <li>
+    <p><a href="#enterprise-storage">Enterprise</a></p>
+  </li>
+  <li>
+    <p><a href="#data-stores">Selected Datastores</a></p>
+  </li>
+  <li>
+    <p><a href="#tagged-data-stores">Tagged Datastores</a></p>
+  </li>
+  <li>
+    <p><a href="#tenants-storage">Tenants</a></p>
+  </li>
+</ul>
+
+<p>Example (chargebacks collection) - assign storage to chargeback rate
+with id 2 :</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"assign"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"assignments"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"chargeback"</span><span class="p">:</span><span class="w">
+            </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"id"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="w">
+            </span><span class="p">},</span><span class="w">
+            </span><span class="nl">"resource"</span><span class="p">:</span><span class="w">
+            </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3090/api/data_stores/12"</span><span class="w">
+            </span><span class="p">}</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="response-7">
+<a class="anchor" href="#response-7" aria-hidden="true"><span class="octicon octicon-link"></span></a>Response:</h4>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"success"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Rates assigned successfully"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"result"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"chargeback"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3090/api/chargebacks/2"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Default"</span><span class="w">
+            </span><span class="p">},</span><span class="w">
+            </span><span class="nl">"resource"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3090/api/data_stores/12"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"EXPORT"</span><span class="w">
+            </span><span class="p">}</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="basic-template-for-single-chargeback-request">
+<a class="anchor" href="#basic-template-for-single-chargeback-request" aria-hidden="true"><span class="octicon octicon-link"></span></a>Basic Template for single chargeback request</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/chargebacks/&lt;chargeback_id&gt;
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"assign"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"assignments"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="err">&lt;resource&gt;</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="basic-template-for-chargebacks-collection-request">
+<a class="anchor" href="#basic-template-for-chargebacks-collection-request" aria-hidden="true"><span class="octicon octicon-link"></span></a>Basic Template for chargebacks collection request</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/chargebacks
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"assign"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"assignments"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"chargeback"</span><span class="p">:</span><span class="w">
+            </span><span class="p">{</span><span class="w">
+                </span><span class="err">&lt;chargeback&gt;</span><span class="w">
+            </span><span class="p">},</span><span class="w">
+            </span><span class="err">&lt;resource&gt;</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">&lt;chargeback&gt;</code> is same for all types of assignments. For <code class="language-plaintext highlighter-rouge">&lt;chargeback&gt;</code>
+can be used <code class="language-plaintext highlighter-rouge">href</code> or <code class="language-plaintext highlighter-rouge">id</code>:</p>
+
+<ul>
+  <li>
+    <p><code class="language-plaintext highlighter-rouge">{"href": "http://localhost:3090/api/chargebacks/1"}</code></p>
+  </li>
+  <li>
+    <p><code class="language-plaintext highlighter-rouge">{"id": "1"}</code></p>
+  </li>
+</ul>
+
+<p><code class="language-plaintext highlighter-rouge">&lt;resource&gt;</code> can be different across types of assignments - formats are
+described in next section.</p>
+
+<h3 id="enterprise">
+<a class="anchor" href="#enterprise" aria-hidden="true"><span class="octicon octicon-link"></span></a>Enterprise</h3>
+
+<p><code class="language-plaintext highlighter-rouge">&lt;resource&gt;:</code></p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>"href": "http://localhost:3090/api/enterprises/1"
+
+POST /api/chargebacks
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"assign"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"assignments"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"chargeback"</span><span class="p">:</span><span class="w">
+            </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"id"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="w">
+            </span><span class="p">},</span><span class="w">
+            </span><span class="nl">"resource"</span><span class="p">:</span><span class="w">
+            </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3090/api/enterprises/1"</span><span class="w">
+            </span><span class="p">}</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Response</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"success"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Rates assigned successfully"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"result"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"chargeback"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3090/api/chargebacks/2"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Default"</span><span class="w">
+            </span><span class="p">},</span><span class="w">
+            </span><span class="nl">"resource"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3090/api/enterprises/1"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Enterprise"</span><span class="w">
+            </span><span class="p">}</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="selected-providers">
+<a class="anchor" href="#selected-providers" aria-hidden="true"><span class="octicon octicon-link"></span></a>Selected Providers</h3>
+
+<p><code class="language-plaintext highlighter-rouge">&lt;resource&gt;:</code></p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>"href": "http://localhost:3090/api/enterprises/1"
+</code></pre></div></div>
+
+<h3 id="selected-clusters">
+<a class="anchor" href="#selected-clusters" aria-hidden="true"><span class="octicon octicon-link"></span></a>Selected Clusters</h3>
+
+<p><code class="language-plaintext highlighter-rouge">&lt;resource&gt;:</code></p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>"href": "http://localhost:3090/api/clusters/1"
+</code></pre></div></div>
+
+<h3 id="tagged-vms-and-instances">
+<a class="anchor" href="#tagged-vms-and-instances" aria-hidden="true"><span class="octicon octicon-link"></span></a>Tagged VMs and Instances</h3>
+
+<p>Identification can be done by tag’s name and tag’s category, by <code class="language-plaintext highlighter-rouge">id</code> or
+by <code class="language-plaintext highlighter-rouge">href</code>.</p>
+
+<p><code class="language-plaintext highlighter-rouge">assignment_prefix</code> is string which partly determines type of
+assignment. In this case for “VMs and Instances” value for
+<code class="language-plaintext highlighter-rouge">assignment_prefix</code> is <code class="language-plaintext highlighter-rouge">vm</code>.</p>
+
+<p><code class="language-plaintext highlighter-rouge">&lt;resource&gt;:</code></p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>- "tag": {
+            "category" : "department",
+            "name" : "finance",
+            "assignment_prefix": "vm"
+         }
+- "tag": {
+            "id" : 28,
+            "assignment_prefix": "vm"
+         }
+- "tag": {
+            "href" : 'http://localhost:3090/api/tags/28,
+            "assignment_prefix": "vm"
+         }
+</code></pre></div></div>
+
+<p>Request</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/chargebacks
+
+{
+  "action" : "assign",
+  "assignments" : [
+   {
+       "chargeback": { "id" : 1},
+       "tag": { "category" : "department", "name" : "finance", "assignment_prefix": "vm" }
+     },
+     {
+       "chargeback": { "id" : 1},
+       "tag": { "id" : 2}
+     },
+     {
+       "chargeback": { "id" : 3},
+       "tag": { "href" : "http://localhost:3090/api/tags/28", "assignment_prefix": "vm" }
+     }
+  ]
+}
+</code></pre></div></div>
+
+<h3 id="tagged-container-images">
+<a class="anchor" href="#tagged-container-images" aria-hidden="true"><span class="octicon octicon-link"></span></a>Tagged Container Images</h3>
+
+<p>Identification can be done by tag’s name and tag’s category, by <code class="language-plaintext highlighter-rouge">id</code> or
+by <code class="language-plaintext highlighter-rouge">href</code>.</p>
+
+<p><code class="language-plaintext highlighter-rouge">assignment_prefix</code> is string which partly determines type of
+assignment. - In this case for “Container Images” value for
+<code class="language-plaintext highlighter-rouge">assignment_prefix</code> is <code class="language-plaintext highlighter-rouge">container_image</code></p>
+
+<p><code class="language-plaintext highlighter-rouge">&lt;resource&gt;:</code></p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>"tag":
+{
+    "category" : "department",
+    "name" : "finance",
+    "assignment_prefix": "container_image"
+}
+</code></pre></div></div>
+
+<p>or</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>"tag":
+{
+    "id" : 28,
+    "assignment_prefix": "container_image"
+}
+</code></pre></div></div>
+
+<p>or</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>"tag":
+{
+    "href" : 'http://localhost:3090/api/tags/28,
+    "assignment_prefix": "container_image"
+}
+</code></pre></div></div>
+
+<p>Request</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/chargebacks
+
+{
+  "action" : "assign",
+  "assignments" : [
+   {
+       "chargeback": { "id" : 1},
+       "tag": { "category" : "department", "name" : "finance", "assignment_prefix": "vm" }
+     },
+     {
+       "chargeback": { "id" : 1},
+       "tag": { "id" : 2}
+     },
+     {
+       "chargeback": { "id" : 3},
+       "tag": { "href" : "http://localhost:3090/api/tags/28", "assignment_prefix": "vm" }
+     }
+  ]
+}
+</code></pre></div></div>
+
+<h3 id="labeled-container-images">
+<a class="anchor" href="#labeled-container-images" aria-hidden="true"><span class="octicon octicon-link"></span></a>Labeled Container Images</h3>
+
+<p><code class="language-plaintext highlighter-rouge">&lt;resource&gt;:</code></p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>"href": "http://localhost:3090/api/container_images/934/custom_attributes/30331"
+</code></pre></div></div>
+
+<p>This resource represents custom attributes on container images, so
+called “labels”.</p>
+
+<p>Request</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/chargebacks
+
+{
+  "action" : "assign",
+    "assignments" :
+    [
+      {
+        "chargeback": { "id" : 1},
+        "resource": { "href": "http://localhost:3090/api/container_images/934/custom_attributes/30331" }
+      },
+      {
+        "chargeback": { "id" : 1},
+        "resource": { "href": "http://localhost:3090/api/container_images/934/custom_attributes/30324" }
+      }
+    ]
+}
+</code></pre></div></div>
+
+<h3 id="tenants">
+<a class="anchor" href="#tenants" aria-hidden="true"><span class="octicon octicon-link"></span></a>Tenants</h3>
+
+<p><code class="language-plaintext highlighter-rouge">&lt;resource&gt;:</code></p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>"href": "http://localhost:3090/api/tenants/1"
+</code></pre></div></div>
+
+<p>Example</p>
+
+<p>Request</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/chargebacks
+
+{
+    "action" : "assign",
+    "assignments" : [
+        {
+            "chargeback": {
+                "id" : 2
+            },
+            "resource": {
+                "href": "http://localhost:3090/api/tenants/1"
+            }
+        },
+        {
+            "chargeback": {
+                "id" : 2
+            },
+            "resource": {
+                "href": "http://localhost:3090/api/tenants/2"
+            }
+        }
+    ]
+}
+</code></pre></div></div>
+
+<p>Response</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{
+    "success": true,
+    "message": "Rates assigned successfully",
+    "result": [
+        {
+            "chargeback": {
+                "href": "http://localhost:3090/api/chargebacks/2",
+                "description": "Default"
+            },
+            "resource": {
+                "href": "http://localhost:3090/api/tenants/1",
+                "name": "My Company"
+            }
+        },
+        {
+            "chargeback": {
+                "href": "http://localhost:3090/api/chargebacks/2",
+                "description": "Default"
+            },
+            "resource": {
+                "href": "http://localhost:3090/api/tenants/2",
+                "name": "OpenStack Cloud Provider OpenStack"
+            }
+        }
+    ]
+}
+</code></pre></div></div>
+
+<h3 id="enterprise-1">
+<a class="anchor" href="#enterprise-1" aria-hidden="true"><span class="octicon octicon-link"></span></a>Enterprise</h3>
+
+<p><code class="language-plaintext highlighter-rouge">&lt;resource&gt;:</code></p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>"resource" :
+{
+    href": "http://localhost:3090/api/enterprises/1"
+}
+</code></pre></div></div>
+
+<p>Request</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/chargebacks
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"assign"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"assignments"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"chargeback"</span><span class="p">:</span><span class="w">
+            </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"id"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="w">
+            </span><span class="p">},</span><span class="w">
+            </span><span class="nl">"resource"</span><span class="p">:</span><span class="w">
+            </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3090/api/enterprises/1"</span><span class="w">
+            </span><span class="p">}</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="selected-datastores">
+<a class="anchor" href="#selected-datastores" aria-hidden="true"><span class="octicon octicon-link"></span></a>Selected Datastores</h3>
+
+<p><code class="language-plaintext highlighter-rouge">&lt;resource&gt;:</code></p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>"resource":
+{
+    "href": "http://localhost:3090/api/enterprises/1"
+}
+</code></pre></div></div>
+
+<p>Example</p>
+
+<p>Request</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/chargebacks
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"assign"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"assignments"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"chargeback"</span><span class="w"> </span><span class="p">:</span><span class="w">
+            </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"id"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="w">
+            </span><span class="p">},</span><span class="w">
+            </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w">
+            </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"/api/data_stores/1"</span><span class="w">
+            </span><span class="p">}</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Response</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"success"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Rates assigned successfully"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"result"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"chargeback"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3090/api/chargebacks/2"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Default"</span><span class="w">
+            </span><span class="p">},</span><span class="w">
+            </span><span class="nl">"resource"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3090/api/data_stores/1"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Shared-NFS"</span><span class="w">
+            </span><span class="p">}</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="tagged-datastores">
+<a class="anchor" href="#tagged-datastores" aria-hidden="true"><span class="octicon octicon-link"></span></a>Tagged Datastores</h3>
+
+<p><code class="language-plaintext highlighter-rouge">&lt;resource&gt;:</code></p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nl">"tag"</span><span class="p">:</span><span class="w">
+</span><span class="p">{</span><span class="w">
+    </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3090/api/tags/26"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"assignment_prefix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"storage"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>or</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nl">"tag"</span><span class="p">:</span><span class="w">
+</span><span class="p">{</span><span class="w">
+    </span><span class="nl">"category"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"department"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"finance"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"assignment_prefix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"storage"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>or</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nl">"tag"</span><span class="p">:</span><span class="w">
+</span><span class="p">{</span><span class="w">
+    </span><span class="nl">"id"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"26"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"assignment_prefix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"storage"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Example</p>
+
+<p>Request</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/chargebacks
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"assign"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"assignments"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"tag"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"category"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"department"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"finance"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"assignment_prefix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"storage"</span><span class="w">
+            </span><span class="p">}</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Response</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"success"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Rates assigned successfully"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"result"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"chargeback"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3090/api/chargebacks/2"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Default"</span><span class="w">
+            </span><span class="p">},</span><span class="w">
+            </span><span class="nl">"tag"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3090/api/tags/48"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"finance"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"category"</span><span class="p">:</span><span class="w"> </span><span class="s2">"department"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"assignment_prefix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"storage"</span><span class="w">
+            </span><span class="p">}</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="tenants-1">
+<a class="anchor" href="#tenants-1" aria-hidden="true"><span class="octicon octicon-link"></span></a>Tenants</h3>
+
+<p><code class="language-plaintext highlighter-rouge">&lt;resource&gt;:</code></p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>"href": "http://localhost:3090/api/tenants/1"
+</code></pre></div></div>
+
+<p>Request</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/chargebacks
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"assign"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"assignments"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"chargeback"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"id"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="w">
+            </span><span class="p">},</span><span class="w">
+            </span><span class="nl">"resource"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3090/api/tenants/1"</span><span class="w">
+            </span><span class="p">}</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"chargeback"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"id"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="w">
+            </span><span class="p">},</span><span class="w">
+            </span><span class="nl">"resource"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3090/api/tenants/2"</span><span class="w">
+            </span><span class="p">}</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Response</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"success"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Rates assigned successfully"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"result"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"chargeback"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3090/api/chargebacks/2"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Default"</span><span class="w">
+            </span><span class="p">},</span><span class="w">
+            </span><span class="nl">"resource"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3090/api/tenants/1"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"My Company"</span><span class="w">
+            </span><span class="p">}</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"chargeback"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3090/api/chargebacks/2"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Default"</span><span class="w">
+            </span><span class="p">},</span><span class="w">
+            </span><span class="nl">"resource"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3090/api/tenants/2"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"OpenStack Cloud Provider OpenStack"</span><span class="w">
+            </span><span class="p">}</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="unassign-action-for-chargeback-rates">
+<a class="anchor" href="#unassign-action-for-chargeback-rates" aria-hidden="true"><span class="octicon octicon-link"></span></a>Unassign action for Chargeback Rates</h3>
+
+<p>Unassign action has same signature as assign action and action is
+‘unassign’.</p>
+
+<p>Example</p>
+
+<p>Request</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"unassign"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"assignments"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+     </span><span class="p">{</span><span class="w">
+       </span><span class="nl">"chargeback"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"id"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">},</span><span class="w">
+       </span><span class="nl">"tag"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"category"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"prov_max_retirement_days"</span><span class="p">,</span><span class="w"> </span><span class="nl">"name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"30"</span><span class="p">,</span><span class="w"> </span><span class="nl">"assignment_prefix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"vm"</span><span class="w"> </span><span class="p">}</span><span class="w">
+     </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="example-of-chargeback-flow">
+<a class="anchor" href="#example-of-chargeback-flow" aria-hidden="true"><span class="octicon octicon-link"></span></a>Example of Chargeback Flow</h3>
+
+<ul>
+  <li>
+    <p><a href="#create-report">Create Chargeback Report</a></p>
+  </li>
+  <li>
+    <p><a href="#creating-chargeback-rates">Create Chargeback Rates</a></p>
+  </li>
+  <li>
+    <p><a href="#assign-rate">Assign Chargeback Rates</a></p>
+  </li>
+  <li>
+    <p><a href="#run-report">Run Chargeback Report</a></p>
+  </li>
+  <li>
+    <p><a href="#report-results">Results of Chargeback Report</a></p>
+  </li>
+</ul>
+
+<h3 id="create-chargeback-report">
+<a class="anchor" href="#create-chargeback-report" aria-hidden="true"><span class="octicon octicon-link"></span></a>Create Chargeback Report</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST api/reports
+
+{
+  "action" : "import",
+  "resource" : {
+    "report" : {
+        "rpt_group"  : "Custom",
+        "rpt_type"   : "Custom",
+        "menu_name"  : "Chargeback Flow Example",
+        "col_order"  : ["vm_name", "display_range", ..],
+        "cols"       : ["start_date", "display_range", "vm_name", ..],
+        "headers"    : ["VM Name", "Date Range", ..],
+        "title"      : "Chargeback Flow Example",
+        "db"         : "ChargebackVm",
+        "group"      : "y",
+        "sortby"     : ["vm_name", "start_date"],
+        "template_type" : "report",
+        "order"         : "Ascending",
+        "db_options" : {
+            "rpt_type" : "ChargebackVm",
+            "options"  : {
+               &lt;report_options&gt;
+            }
+        }
+    },
+    "options" : { "save" : true }
+  }
+}
+</code></pre></div></div>
+
+<p>Attribute <code class="language-plaintext highlighter-rouge">"report"</code> contains JSON with report definition which can be
+obtained by exporting a chargeback report.</p>
+
+<ul>
+  <li>
+<code class="language-plaintext highlighter-rouge">db</code> is type of report for chargeback purposes. Possible values are
+<code class="language-plaintext highlighter-rouge">ChargebackVm, ChargebackContainerProject,
+ChargebackContainerImage</code>.</li>
+</ul>
+
+<h4 id="chargeback-report-options">
+<a class="anchor" href="#chargeback-report-options" aria-hidden="true"><span class="octicon octicon-link"></span></a>Chargeback Report Options</h4>
+
+<p>Chargeback Report Options are present on index <code class="language-plaintext highlighter-rouge">options</code> in request
+json. There are also some options about filtering and grouping which are
+described in this section. Default attributes are described first and
+then there is explanation of attributes according to chargeback type of
+report(attribute <code class="language-plaintext highlighter-rouge">db</code>).</p>
+
+<p>Example Request with <code class="language-plaintext highlighter-rouge">options</code></p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/chargebacks
+
+"db_options" : {
+        "rpt_type" : "ChargebackVm",
+        "options"  : {
+            "interval" : "monthly",
+            "interval_size" : 12,
+            "end_interval_offset" : 1,
+            "tenant_id" : "1",
+            "method_for_allocated_metrics" : "max",
+            "include_metrics:" : true,
+            "cumulative_rate_calculation" : false,
+            "groupby" : "date",
+            "groupby_tag" : null,
+            "groupby_label" : null
+        }
+}
+...,
+</code></pre></div></div>
+
+<ul>
+  <li>
+    <p><code class="language-plaintext highlighter-rouge">method_for_allocated_metrics</code> - <code class="language-plaintext highlighter-rouge">max</code> or <code class="language-plaintext highlighter-rouge">avg</code></p>
+  </li>
+  <li>
+    <p><code class="language-plaintext highlighter-rouge">include_metrics</code> - <code class="language-plaintext highlighter-rouge">true</code> or <code class="language-plaintext highlighter-rouge">false</code> - enable/disable whether to
+include metrics data, when disable it uses current values of metric
+data or charged resources</p>
+  </li>
+  <li>
+    <p><code class="language-plaintext highlighter-rouge">cumulative_rate_calculation</code> - <code class="language-plaintext highlighter-rouge">true</code> or <code class="language-plaintext highlighter-rouge">false</code> enable/disable
+cumulative calculation for tagged resources</p>
+  </li>
+  <li>
+    <p><code class="language-plaintext highlighter-rouge">interval</code> is which time detail is used for the report. Possible
+values are <code class="language-plaintext highlighter-rouge">monthly, weekly, daily</code></p>
+  </li>
+</ul>
+
+<p>Metric data for chargeback report are taken from this interval:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>`&lt;Time.now-interval_size,  Time.now-end_interval_offset&gt;`
+</code></pre></div></div>
+
+<ul>
+  <li>
+<code class="language-plaintext highlighter-rouge">interval_size, end_interval_offset</code> - attributes in <code class="language-plaintext highlighter-rouge">options</code>.
+there is used unit according to interval parameter, for example:
+when interval is “daily” then <code class="language-plaintext highlighter-rouge">interval_size=3</code> and
+<code class="language-plaintext highlighter-rouge">end_interval_offset=2</code> mean that generated report will be based on
+metrics starting 3 days ago to 1 day ago.</li>
+</ul>
+
+<p>Request</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/chargebacks
+
+"report" : {
+    "db_options" : {
+        "options" : {
+            ...
+        }
+    },
+    ...
+}
+</code></pre></div></div>
+
+<h3 id="filtering-according-to-resource">
+<a class="anchor" href="#filtering-according-to-resource" aria-hidden="true"><span class="octicon octicon-link"></span></a>Filtering according to resource</h3>
+
+<p>This is part of json used in request below.</p>
+
+<p>Each section lists possible options to filter according to resource’s
+type. There are used <code class="language-plaintext highlighter-rouge">ids</code> for identification each type of resource and
+and those <code class="language-plaintext highlighter-rouge">ids</code> are used in attributes according to type of resources.
+Name of attributes can be find in following sections. Attributes are
+located in json for request(example with tenant) on indexes <code class="language-plaintext highlighter-rouge">report,
+db_options and options</code>:</p>
+
+<p>Request</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/chargebacks
+
+"report" : {
+    "db_options" : {
+        "options" : {
+            "tenant_id" : 1,
+            ...
+        }
+    },
+    ...
+}
+</code></pre></div></div>
+
+<h4 id="chargeback-for-vms-dbchargebackvm">
+<a class="anchor" href="#chargeback-for-vms-dbchargebackvm" aria-hidden="true"><span class="octicon octicon-link"></span></a>Chargeback for VMs (db=ChargebackVm)</h4>
+
+<p><code class="language-plaintext highlighter-rouge">tenant_id</code> - Tenant id</p>
+
+<p>or</p>
+
+<p><code class="language-plaintext highlighter-rouge">owner</code> - <code class="language-plaintext highlighter-rouge">userid</code> of user which owns VMs.</p>
+
+<p>Request</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/chargebacks
+
+"report" : {
+    "db_options" : {
+        "options" : {
+            "owner" : "admin",
+            ...
+        }
+    },
+    ...
+}
+</code></pre></div></div>
+
+<p>or</p>
+
+<p><code class="language-plaintext highlighter-rouge">tag</code> - tag_path of tag</p>
+
+<p>Request</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/chargebacks
+
+"report" : {
+    "db_options" : {
+        "options" : {
+            "tag" : "/managed/prov_max_cpu/2",
+            ...
+        }
+    },
+    ...
+}
+</code></pre></div></div>
+
+<h4 id="chargeback-for-projects-dbchargebackcontainerproject">
+<a class="anchor" href="#chargeback-for-projects-dbchargebackcontainerproject" aria-hidden="true"><span class="octicon octicon-link"></span></a>Chargeback for Projects (db=ChargebackContainerProject)</h4>
+
+<p><code class="language-plaintext highlighter-rouge">tag</code> - tag_path of tag</p>
+
+<p>Request</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/chargebacks
+
+"report" : {
+    "db_options" : {
+        "options" : {
+            "tag" : "/managed/prov_max_cpu/2",
+            ...
+        }
+    },
+    ...
+}
+</code></pre></div></div>
+
+<p>or</p>
+
+<p><code class="language-plaintext highlighter-rouge">provider_id</code> - “all” or Openshift Provider id</p>
+
+<p><code class="language-plaintext highlighter-rouge">entity_id</code> - “all” or Container Project id</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>"report" : {
+    "db_options" : {
+        "options" : {
+            "provider_id" : "41",
+            "entity_id" : "21",
+            ...
+        }
+    },
+    ...
+}
+</code></pre></div></div>
+
+<h4 id="chargeback-for-container-images-dbchargebackcontainerimage">
+<a class="anchor" href="#chargeback-for-container-images-dbchargebackcontainerimage" aria-hidden="true"><span class="octicon octicon-link"></span></a>Chargeback for Container Images (db=ChargebackContainerImage)</h4>
+
+<p><code class="language-plaintext highlighter-rouge">provider_id</code> - “all” or Openshift Provider id</p>
+
+<p><code class="language-plaintext highlighter-rouge">entity_id</code> - “all” or Container Image id</p>
+
+<p>Request</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/chargebacks
+
+"report" : {
+    "db_options" : {
+        "options" : {
+            "provider_id" : "all",
+            "entity_id" : "all",
+            ...
+        }
+    }
+}
+</code></pre></div></div>
+
+<h3 id="grouping-report-options">
+<a class="anchor" href="#grouping-report-options" aria-hidden="true"><span class="octicon octicon-link"></span></a>Grouping Report Options</h3>
+
+<h4 id="chargeback-for-vms-dbchargebackvm-1">
+<a class="anchor" href="#chargeback-for-vms-dbchargebackvm-1" aria-hidden="true"><span class="octicon octicon-link"></span></a>Chargeback for VMs (db=ChargebackVm)</h4>
+
+<p><code class="language-plaintext highlighter-rouge">groupby</code> - specifies a grouping option</p>
+
+<p>Possible values for <code class="language-plaintext highlighter-rouge">groupby</code>:</p>
+
+<p><code class="language-plaintext highlighter-rouge">date</code> - grouping by date and Vms</p>
+
+<p><code class="language-plaintext highlighter-rouge">date-only</code> - grouping only by date</p>
+
+<p><code class="language-plaintext highlighter-rouge">tenant</code> - grouping by tenants</p>
+
+<p><code class="language-plaintext highlighter-rouge">tag</code> - name of tag category - attribute <code class="language-plaintext highlighter-rouge">groupby_tag</code> needs to be also
+specified. Values for <code class="language-plaintext highlighter-rouge">groupby_tag</code> are names of tag category which can
+be retrieved in <code class="language-plaintext highlighter-rouge">resources</code></p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET
+/api/categories?expand=resources&amp;attributes=name
+</code></pre></div></div>
+
+<h4 id="chargeback-for-projects-dbchargebackcontainerproject-1">
+<a class="anchor" href="#chargeback-for-projects-dbchargebackcontainerproject-1" aria-hidden="true"><span class="octicon octicon-link"></span></a>Chargeback for Projects (db=ChargebackContainerProject)</h4>
+
+<p><code class="language-plaintext highlighter-rouge">groupby</code> - specifies a grouping option</p>
+
+<p>Possible values for <code class="language-plaintext highlighter-rouge">groupby</code>:</p>
+
+<p><code class="language-plaintext highlighter-rouge">date</code> - grouping by date and container projects</p>
+
+<p><code class="language-plaintext highlighter-rouge">date-only</code> - grouping only by date</p>
+
+<p><code class="language-plaintext highlighter-rouge">project</code> - grouping by container projects</p>
+
+<p><code class="language-plaintext highlighter-rouge">tag</code> - - name of tag category - attribute <code class="language-plaintext highlighter-rouge">groupby_tag</code> needs to be
+also specified. Values for <code class="language-plaintext highlighter-rouge">groupby_tag</code> are names of tag category which
+can be retrieved in <code class="language-plaintext highlighter-rouge">resources</code></p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET
+/api/categories?expand=resources&amp;attributes=name
+</code></pre></div></div>
+
+<h4 id="chargeback-for-container-images-dbchargebackcontainerimage-1">
+<a class="anchor" href="#chargeback-for-container-images-dbchargebackcontainerimage-1" aria-hidden="true"><span class="octicon octicon-link"></span></a>Chargeback for Container Images (db=ChargebackContainerImage)</h4>
+
+<p><code class="language-plaintext highlighter-rouge">groupby</code> - specifies a grouping option</p>
+
+<p>Possible values for <code class="language-plaintext highlighter-rouge">groupby</code>:</p>
+
+<p><code class="language-plaintext highlighter-rouge">date</code> - grouping by date and containers</p>
+
+<p><code class="language-plaintext highlighter-rouge">date-only</code> - grouping only by date</p>
+
+<p><code class="language-plaintext highlighter-rouge">project</code> - grouping by container images</p>
+
+<p><code class="language-plaintext highlighter-rouge">label</code> - grouping by container labels and when this value is set -
+attribute <code class="language-plaintext highlighter-rouge">groupby_tag</code> needs to be also specified. Values for
+<code class="language-plaintext highlighter-rouge">groupby_tag</code> are names of labels which can be retrieved by
+<code class="language-plaintext highlighter-rouge">api/container_images/:id/custom_attributes</code> endpoint (attribute=name)
+for single container image.</p>
+
+<p>Example request</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET
+/api/container_images/934/custom_attributes?expand=resources&amp;attributes=name&amp;filter[]=section=docker_labels
+</code></pre></div></div>
+
+<p>Response</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"custom_attributes"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">2041860</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"subcount"</span><span class="p">:</span><span class="w"> </span><span class="mi">11</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"subquery_count"</span><span class="p">:</span><span class="w"> </span><span class="mi">11</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"pages"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"resources"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3090/api/container_images/934/custom_attributes/30322"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"build-date"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"30322"</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3090/api/container_images/934/custom_attributes/30324"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"architecture"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"30324"</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+    </span><span class="p">],</span><span class="w">
+    </span><span class="err">...</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="example-of-request-to-create-chargeback-report">
+<a class="anchor" href="#example-of-request-to-create-chargeback-report" aria-hidden="true"><span class="octicon octicon-link"></span></a>Example of request to create chargeback report</h4>
+
+<p>Request</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/chargebacks
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"import"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"report"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"rpt_group"</span><span class="w">  </span><span class="p">:</span><span class="w"> </span><span class="s2">"Custom"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"rpt_type"</span><span class="w">   </span><span class="p">:</span><span class="w"> </span><span class="s2">"Custom"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"menu_name"</span><span class="w">  </span><span class="p">:</span><span class="w"> </span><span class="s2">"Chargeback Flow Example 1"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"col_order"</span><span class="w">  </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"vm_name"</span><span class="p">,</span><span class="w"> </span><span class="s2">"display_range"</span><span class="p">,</span><span class="w"> </span><span class="s2">"chargeback_rates"</span><span class="p">,</span><span class="w"> </span><span class="s2">"memory_allocated_metric"</span><span class="p">,</span><span class="w"> </span><span class="s2">"memory_allocated_cost"</span><span class="p">,</span><span class="w"> </span><span class="s2">"memory_allocated_rate"</span><span class="p">,</span><span class="w"> </span><span class="s2">"memory_cost"</span><span class="p">],</span><span class="w">
+        </span><span class="nl">"cols"</span><span class="w">       </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"start_date"</span><span class="p">,</span><span class="w"> </span><span class="s2">"display_range"</span><span class="p">,</span><span class="w"> </span><span class="s2">"vm_name"</span><span class="p">,</span><span class="w"> </span><span class="s2">"chargeback_rates"</span><span class="p">,</span><span class="w"> </span><span class="s2">"memory_allocated_metric"</span><span class="p">,</span><span class="w"> </span><span class="s2">"memory_allocated_cost"</span><span class="p">,</span><span class="w"> </span><span class="s2">"memory_allocated_rate"</span><span class="p">,</span><span class="w"> </span><span class="s2">"memory_cost"</span><span class="p">],</span><span class="w">
+        </span><span class="nl">"headers"</span><span class="w">    </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"VM Name"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Date Range"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Chargeback Rates"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Memory Allocated over Time Period"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Memory Allocated Cost"</span><span class="w"> </span><span class="p">,</span><span class="w"> </span><span class="s2">"Memory Allocated Rate"</span><span class="p">,</span><span class="s2">"Memory Total Cost"</span><span class="p">],</span><span class="w">
+        </span><span class="nl">"title"</span><span class="w">      </span><span class="p">:</span><span class="w"> </span><span class="s2">"Chargeback Flow Example 1"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"db"</span><span class="w">         </span><span class="p">:</span><span class="w"> </span><span class="s2">"ChargebackVm"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"group"</span><span class="w">      </span><span class="p">:</span><span class="w"> </span><span class="s2">"y"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"sortby"</span><span class="w">     </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"vm_name"</span><span class="p">,</span><span class="w"> </span><span class="s2">"start_date"</span><span class="p">],</span><span class="w">
+        </span><span class="nl">"template_type"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"report"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"order"</span><span class="w">         </span><span class="p">:</span><span class="w"> </span><span class="s2">"Ascending"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"db_options"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"rpt_type"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"ChargebackVm"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"options"</span><span class="w">  </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"interval"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"monthly"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"interval_size"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"end_interval_offset"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"tenant_id"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"method_for_allocated_metrics"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"max"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"include_metrics:"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"cumulative_rate_calculation"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"groupby"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"date"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"groupby_tag"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"groupby_label"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="w">
+            </span><span class="p">}</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="nl">"options"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"save"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Response</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"results"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"success"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Imported Report: [Chargeback Flow Example 1]"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"result"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"553"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Chargeback Flow Example 1"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Chargeback Flow Example 1"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"rpt_group"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Custom"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"rpt_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Custom"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"priority"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"db"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ChargebackVm"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"cols"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+                    </span><span class="s2">"start_date"</span><span class="p">,</span><span class="w">
+                    </span><span class="s2">"display_range"</span><span class="p">,</span><span class="w">
+                    </span><span class="s2">"vm_name"</span><span class="p">,</span><span class="w">
+                    </span><span class="s2">"chargeback_rates"</span><span class="p">,</span><span class="w">
+                    </span><span class="s2">"memory_allocated_metric"</span><span class="p">,</span><span class="w">
+                    </span><span class="s2">"memory_allocated_cost"</span><span class="p">,</span><span class="w">
+                    </span><span class="s2">"memory_allocated_rate"</span><span class="p">,</span><span class="w">
+                    </span><span class="s2">"memory_cost"</span><span class="w">
+                </span><span class="p">],</span><span class="w">
+                </span><span class="nl">"include"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"col_order"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+                    </span><span class="s2">"vm_name"</span><span class="p">,</span><span class="w">
+                    </span><span class="s2">"display_range"</span><span class="p">,</span><span class="w">
+                    </span><span class="s2">"chargeback_rates"</span><span class="p">,</span><span class="w">
+                    </span><span class="s2">"memory_allocated_metric"</span><span class="p">,</span><span class="w">
+                    </span><span class="s2">"memory_allocated_cost"</span><span class="p">,</span><span class="w">
+                    </span><span class="s2">"memory_allocated_rate"</span><span class="p">,</span><span class="w">
+                    </span><span class="s2">"memory_cost"</span><span class="w">
+                </span><span class="p">],</span><span class="w">
+                </span><span class="nl">"headers"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+                    </span><span class="s2">"VM Name"</span><span class="p">,</span><span class="w">
+                    </span><span class="s2">"Date Range"</span><span class="p">,</span><span class="w">
+                    </span><span class="s2">"Chargeback Rates"</span><span class="p">,</span><span class="w">
+                    </span><span class="s2">"Memory Allocated over Time Period"</span><span class="p">,</span><span class="w">
+                    </span><span class="s2">"Memory Allocated Cost"</span><span class="p">,</span><span class="w">
+                    </span><span class="s2">"Memory Allocated Rate"</span><span class="p">,</span><span class="w">
+                    </span><span class="s2">"Memory Total Cost"</span><span class="w">
+                </span><span class="p">],</span><span class="w">
+                </span><span class="nl">"conditions"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"order"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Ascending"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"sortby"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+                    </span><span class="s2">"vm_name"</span><span class="p">,</span><span class="w">
+                    </span><span class="s2">"start_date"</span><span class="w">
+                </span><span class="p">],</span><span class="w">
+                </span><span class="nl">"group"</span><span class="p">:</span><span class="w"> </span><span class="s2">"y"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"graph"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"dims"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"created_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-05-19T12:16:31Z"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"updated_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-05-19T12:16:31Z"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"filename"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"file_mtime"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"categories"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"timeline"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"template_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"report"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"where_clause"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"db_options"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                    </span><span class="nl">"rpt_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ChargebackVm"</span><span class="p">,</span><span class="w">
+                    </span><span class="nl">"options"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+                        </span><span class="nl">"interval"</span><span class="p">:</span><span class="w"> </span><span class="s2">"monthly"</span><span class="p">,</span><span class="w">
+                        </span><span class="nl">"interval_size"</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w">
+                        </span><span class="nl">"end_interval_offset"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+                        </span><span class="nl">"tenant_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+                        </span><span class="nl">"method_for_allocated_metrics"</span><span class="p">:</span><span class="w"> </span><span class="s2">"max"</span><span class="p">,</span><span class="w">
+                        </span><span class="nl">"include_metrics:"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+                        </span><span class="nl">"cumulative_rate_calculation"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
+                        </span><span class="nl">"groupby"</span><span class="p">:</span><span class="w"> </span><span class="s2">"date"</span><span class="p">,</span><span class="w">
+                        </span><span class="nl">"groupby_tag"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+                        </span><span class="nl">"groupby_label"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="w">
+                    </span><span class="p">}</span><span class="w">
+                </span><span class="p">},</span><span class="w">
+                </span><span class="nl">"generate_cols"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"generate_rows"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"col_formats"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"tz"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"time_profile_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"display_filter"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"col_options"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"rpt_options"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"miq_group_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2"</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"user_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="w">
+            </span><span class="p">}</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="create-chargeback-rates">
+<a class="anchor" href="#create-chargeback-rates" aria-hidden="true"><span class="octicon octicon-link"></span></a>Create Chargeback Rates</h3>
+
+<p>Chargeback rate is complex structure. Create chargeback rate requires
+two endpoints: <code class="language-plaintext highlighter-rouge">/api/chargebacks</code> and <code class="language-plaintext highlighter-rouge">/api/rates</code>. Endpoint
+<code class="language-plaintext highlighter-rouge">/api/chargebacks</code> manage top level rate entity which aggregate other
+relations like rate details(<code class="language-plaintext highlighter-rouge">api/rates</code>), currencies(<code class="language-plaintext highlighter-rouge">api/currencies</code>),
+measures(<code class="language-plaintext highlighter-rouge">api/measures</code>), chargeable_fields(<code class="language-plaintext highlighter-rouge">api/chargeable_fields</code>)
+and chargeback tiers. This entity is also used to <a href="#assign-rate">assigning
+rates</a> to any resource.</p>
+
+<h3 id="create-chargebacks-top-level-rate-entity">
+<a class="anchor" href="#create-chargebacks-top-level-rate-entity" aria-hidden="true"><span class="octicon octicon-link"></span></a>Create Chargebacks (top-level rate entity)</h3>
+
+<p>Request</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/chargebacks
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"guid"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"daily"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"description"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"rate_type"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Compute"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Response</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"results"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3090/api/chargebacks/14"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"14"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"guid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"daily"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"rate_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Compute"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"created_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-05-26T12:15:51Z"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"updated_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-05-26T12:15:51Z"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"default"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Now we need to create rate details(<code class="language-plaintext highlighter-rouge">api/rates</code>) which includes
+chargebable_fields, currenies, measures and tiers. It is also important
+assign rate details to chargeback top level entity by <code class="language-plaintext highlighter-rouge">chargeback_rate</code>
+attribute.</p>
+
+<p>Request</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/rates
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"per_time"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"daily"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"chargeback_rate"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3090/api/chargebacks/14"</span><span class="p">},</span><span class="w">
+  </span><span class="nl">"chargeable_field_id"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"My CPU allocation rate"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"group"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"cpu"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"per_unit"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"megahertz"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"source"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"allocated"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"chargeback_rate_detail_measure_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"detail_currency"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">},</span><span class="w">
+  </span><span class="nl">"detail_measure"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3090/api/measures/3"</span><span class="p">},</span><span class="w">
+  </span><span class="nl">"chargeable_field"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3090/api/chargeable_fields/3"</span><span class="p">},</span><span class="w">
+  </span><span class="nl">"chargeback_tiers"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"start"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"finish"</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"fixed_rate"</span><span class="p">:</span><span class="w"> </span><span class="mf">2.0</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"variable_rate"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"start"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"finish"</span><span class="p">:</span><span class="w"> </span><span class="s2">"infinity"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"fixed_rate"</span><span class="p">:</span><span class="w"> </span><span class="mf">2.0</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"variable_rate"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Response</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"results"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3090/api/rates/1862"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1862"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"My CPU allocation rate"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"group"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cpu"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"allocated"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"metric"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"per_time"</span><span class="p">:</span><span class="w"> </span><span class="s2">"daily"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"per_unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"megahertz"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"friendly_rate"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Daily @ 2.0 + 0.0 per Megahertz from 0.0 to 1.0</span><span class="se">\n</span><span class="s2">Daily @ 2.0 + 0.0 per Megahertz from 1.0 to Infinity"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"chargeback_rate_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"14"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"created_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-05-26T12:36:32Z"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"updated_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2020-05-26T12:36:32Z"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"chargeback_rate_detail_measure_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"chargeback_rate_detail_currency_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"5"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"chargeable_field_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"sub_metric"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="assign-chargeback-rate">
+<a class="anchor" href="#assign-chargeback-rate" aria-hidden="true"><span class="octicon octicon-link"></span></a>Assign Chargeback Rate</h3>
+
+<p>There are examples in those sections:</p>
+
+<ul>
+  <li>
+    <p><a href="#querying-assignments">Querying Assigned Chargeback Rates</a></p>
+  </li>
+  <li>
+    <p><a href="#creating-assignments">Assign action for Chargeback Rates</a></p>
+  </li>
+  <li>
+    <p><a href="#deleting-assignments">Unassign action for Chargeback Rates</a></p>
+  </li>
+</ul>
+
+<h3 id="run-chargeback-report">
+<a class="anchor" href="#run-chargeback-report" aria-hidden="true"><span class="octicon octicon-link"></span></a>Run Chargeback Report</h3>
+
+<p>Please refer to <a href="../reference/reports.html#running-reports">Run Report</a>
+section for details on how to run chargeback report. Running report
+requires report id or report href:</p>
+
+<p>Report id or report href can be obtained by <a href="#example-create-chargeback-report">chargeback report
+creation</a> or by listing chargeback
+reports:</p>
+
+<p>Request</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/reports?expand=resources&amp;attributes=db&amp;filter[]=db='ChargebackVm'&amp;filter[]=or db='ChargebackContainer%'
+</code></pre></div></div>
+
+<p>Response</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"reports"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">519</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"subcount"</span><span class="p">:</span><span class="w"> </span><span class="mi">47</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"subquery_count"</span><span class="p">:</span><span class="w"> </span><span class="mi">47</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"pages"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"resources"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3090/api/reports/157"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"db"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ChargebackContainerImage"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"157"</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3090/api/reports/152"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"db"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ChargebackVm"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"152"</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+</span><span class="err">...</span><span class="w">
+</span><span class="err">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="results-of-chargeback-report">
+<a class="anchor" href="#results-of-chargeback-report" aria-hidden="true"><span class="octicon octicon-link"></span></a>Results of Chargeback Report</h3>
+
+<p>There is request which list of report result.</p>
+
+<p>Allowed parameters:</p>
+
+<p><code class="language-plaintext highlighter-rouge">hash_attribute=value</code> - enables hash sorting and pagination for value column</p>
+
+<p><code class="language-plaintext highlighter-rouge">sort_by</code> - column from <code class="language-plaintext highlighter-rouge">MiqReportResult#report#col_order</code></p>
+
+<p><code class="language-plaintext highlighter-rouge">sort_order</code> - <code class="language-plaintext highlighter-rouge">asc</code> or <code class="language-plaintext highlighter-rouge">desc</code></p>
+
+<p><code class="language-plaintext highlighter-rouge">limit</code> - count of records for one page</p>
+
+<p><code class="language-plaintext highlighter-rouge">offset</code> - result will start form <code class="language-plaintext highlighter-rouge">&lt;offset&gt;</code>. record</p>
+
+<p><code class="language-plaintext highlighter-rouge">filter_column</code> - chosen column for filtering</p>
+
+<p><code class="language-plaintext highlighter-rouge">filter_string</code> - this string value is used for filtering on <code class="language-plaintext highlighter-rouge">&lt;filter_column&gt;</code>, record of report result will be
+returned in API when <code class="language-plaintext highlighter-rouge">&lt;filter_string&gt;</code> is contained in value of <code class="language-plaintext highlighter-rouge">&lt;filter_column&gt;</code> .</p>
+
+<p>There is possibility to filter according to more columns. We need to add
+other filter parameters with suffix <code class="language-plaintext highlighter-rouge">_X</code> where <code class="language-plaintext highlighter-rouge">X</code> is number
+(<code class="language-plaintext highlighter-rouge">..&amp;filter_column_1=name&amp;filter_string_1=TIE&amp;filter_column_2=hostname&amp;filter_string_2=test</code>)</p>
+
+<p>Request</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/results/23039?hash_attribute=result_set&amp;sort_by=&amp;sort_order=&amp;limit=20&amp;offset=0&amp;filter_string=windemo
+</code></pre></div></div>
+
+<p>Response</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3090/api/results/23039"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"23039"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Chargeback - Demo"</span><span class="p">,</span><span class="w">
+    </span><span class="err">...</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"result_set"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"start_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"01/01/19 00:00:00 UTC"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"display_range"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Jan 2019"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"vm_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"windemo"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"owner_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Cloud Operators"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"provider_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"vCenter"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"total_cost"</span><span class="p">:</span><span class="w"> </span><span class="s2">"$48,303.51"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"cpu_cost"</span><span class="p">:</span><span class="w"> </span><span class="s2">"$935.65"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"cpu_used_cost"</span><span class="p">:</span><span class="w"> </span><span class="s2">"$191.65"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"cpu_used_metric"</span><span class="p">:</span><span class="w"> </span><span class="s2">"12.88 MHz"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"memory_cost"</span><span class="p">:</span><span class="w"> </span><span class="s2">"$1,609.69"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"memory_used_cost"</span><span class="p">:</span><span class="w"> </span><span class="s2">"$1,609.69"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"memory_used_metric"</span><span class="p">:</span><span class="w"> </span><span class="s2">"108.18 MB"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"net_io_used_cost"</span><span class="p">:</span><span class="w"> </span><span class="s2">"$372.00"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"net_io_used_metric"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.00 KBps"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"chargeback_rates"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Default"</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"start_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"02/01/19 00:00:00 UTC"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"display_range"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Feb 2019"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"vm_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"windemo"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"owner_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Cloud Operators"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"provider_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"vCenter"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"total_cost"</span><span class="p">:</span><span class="w"> </span><span class="s2">"$43,851.09"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"cpu_cost"</span><span class="p">:</span><span class="w"> </span><span class="s2">"$861.44"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"cpu_used_cost"</span><span class="p">:</span><span class="w"> </span><span class="s2">"$189.44"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"cpu_used_metric"</span><span class="p">:</span><span class="w"> </span><span class="s2">"14.09 MHz"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"memory_cost"</span><span class="p">:</span><span class="w"> </span><span class="s2">"$1,659.73"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"memory_used_cost"</span><span class="p">:</span><span class="w"> </span><span class="s2">"$1,659.73"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"memory_used_metric"</span><span class="p">:</span><span class="w"> </span><span class="s2">"123.49 MB"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"net_io_used_cost"</span><span class="p">:</span><span class="w"> </span><span class="s2">"$336.00"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"net_io_used_metric"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.00 KBps"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"chargeback_rates"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Default"</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"start_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"03/01/19 00:00:00 UTC"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"display_range"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Mar 2019"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"vm_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"windemo"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"owner_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Cloud Operators"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"provider_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"vCenter"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"total_cost"</span><span class="p">:</span><span class="w"> </span><span class="s2">"$28,906.99"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"cpu_cost"</span><span class="p">:</span><span class="w"> </span><span class="s2">"$553.43"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"cpu_used_cost"</span><span class="p">:</span><span class="w"> </span><span class="s2">"$113.43"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"cpu_used_metric"</span><span class="p">:</span><span class="w"> </span><span class="s2">"12.89 MHz"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"memory_cost"</span><span class="p">:</span><span class="w"> </span><span class="s2">"$1,231.94"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"memory_used_cost"</span><span class="p">:</span><span class="w"> </span><span class="s2">"$1,231.94"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"memory_used_metric"</span><span class="p">:</span><span class="w"> </span><span class="s2">"139.99 MB"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"net_io_used_cost"</span><span class="p">:</span><span class="w"> </span><span class="s2">"$220.00"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"net_io_used_metric"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.00 KBps"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"chargeback_rates"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Default"</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+    </span><span class="p">],</span><span class="w">
+    </span><span class="nl">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"subcount"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"pages"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+

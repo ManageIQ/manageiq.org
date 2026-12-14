@@ -1,0 +1,463 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h1"><a href="#creating-a-service-in--for-virtual-machine-provisioning">Creating a Service in  for Virtual Machine Provisioning</a>
+<ul>
+<li class="toc-entry toc-h2"><a href="#overview">Overview</a></li>
+<li class="toc-entry toc-h2"><a href="#examining-the-provisioning-dialog">Examining the Provisioning Dialog</a></li>
+<li class="toc-entry toc-h2"><a href="#creating-a-service-dialog">Creating a Service Dialog</a></li>
+<li class="toc-entry toc-h2"><a href="#creating-a-catalog-item">Creating a Catalog Item</a></li>
+<li class="toc-entry toc-h2"><a href="#provisioning-a-virtual-machine-using-the-self-service-user-interface">Provisioning a Virtual Machine Using the Self Service User Interface</a></li>
+</ul>
+</li>
+</ul><h1 id="creating-a-service-in--for-virtual-machine-provisioning">
+<a class="anchor" href="#creating-a-service-in--for-virtual-machine-provisioning" aria-hidden="true"><span class="octicon octicon-link"></span></a>Creating a Service in  for Virtual Machine Provisioning</h1>
+
+<h2 id="overview">
+<a class="anchor" href="#overview" aria-hidden="true"><span class="octicon octicon-link"></span></a>Overview</h2>
+
+<p>ManageIQ provides the ability to define services, which can
+include one or more virtual machines or instances, and can be deployed
+across hybrid environments. Services can be made available to users
+through the Self Service user interface, allowing users to order
+predefined IT services without IT operations getting involved.</p>
+
+<p>The following three items are required to make a service available to
+users from the ManageIQ Self Service user interface:</p>
+
+<ol>
+  <li>
+    <p><strong>Service Dialog</strong>: A service dialog is where you allow users to
+configure virtual machine or instance options. A service dialog
+determines which options users get to change. You can choose the
+options presented to the user, from setting the service name to
+changing all provisioning dialog options.</p>
+  </li>
+  <li>
+    <p><strong>Service Catalog</strong>: A service catalog is used to group service
+dialogs together.</p>
+  </li>
+  <li>
+    <p><strong>Service Catalog Item</strong>: A service catalog item is the actual
+service which combines a service dialog with a provisioning dialog.</p>
+  </li>
+</ol>
+
+<h2 id="examining-the-provisioning-dialog">
+<a class="anchor" href="#examining-the-provisioning-dialog" aria-hidden="true"><span class="octicon octicon-link"></span></a>Examining the Provisioning Dialog</h2>
+
+<p>Understanding provisioning dialogs is important when working with
+services in ManageIQ. Every provider in
+ManageIQ comes with a sample provisioning dialog covering
+the options specific to that provider. The process begins with the
+provisioning dialog, which presents the basic configuration options for
+a virtual machine or instance. The options presented are dependent on
+the provider you are using. For instance, a cloud provider might have
+flavors of instances, whereas an infrastructure provider might allow you
+to set the memory size or number of CPUs on a virtual machine.</p>
+
+<p>To see the sample provisioning dialog for Red Hat Virtualization:</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Automation &gt; Automate &gt; Customization</strong>.</p>
+  </li>
+  <li>
+    <p>Expand the <strong>Provisioning Dialogs</strong> accordion and select <strong>Sample
+RedHat VM Provisioning Dialog</strong> under <strong>VM Provision</strong>.</p>
+  </li>
+</ol>
+
+<p>This is a textual representation of the dialog you will get when you
+provision a virtual machine.</p>
+
+<h2 id="creating-a-service-dialog">
+<a class="anchor" href="#creating-a-service-dialog" aria-hidden="true"><span class="octicon octicon-link"></span></a>Creating a Service Dialog</h2>
+
+<p>Using a service dialog you can determine which options users get to
+change. When users access a service, the majority of options available
+to them are preset and cannot be altered. A service dialog exposes some
+of those options to the user so that even if they are ordering a basic
+RHEL 7 machine, for example, they can at least choose the amount of
+memory, virtual CPUs, or other options available to the instance they
+order. In cases where certain fields must be unique, such as the name of
+virtual machines in Red Hat Virtualization, users must enter their own
+unique name for the virtual machine they choose or the operation will
+fail, so this field must be exposed.</p>
+
+<p><strong>Note:</strong></p>
+
+<p>A service requires an assigned service dialog, regardless of exposing details to user. A simple service dialog with a <strong>Submit</strong> and <strong>Cancel</strong> button is required at minimum.</p>
+
+<p>A service dialog contains three components:</p>
+
+<ul>
+  <li>
+    <p>One or more <strong>Tabs</strong>.</p>
+  </li>
+  <li>
+    <p>Inside the tabs, one or more <strong>Sections</strong>. Note that in the previous
+method of creating a service dialog using the ManageIQ
+user interface, <strong>Sections</strong> were referred to as <strong>Boxes</strong>.</p>
+  </li>
+  <li>
+    <p>Inside the sections, one or more <strong>Elements</strong>. Elements are controls
+that accept input. Elements contain methods, like check boxes,
+drop-down lists or text fields, to fill in the options on the
+provisioning dialog.</p>
+  </li>
+</ul>
+
+<div class="important">
+
+The names of the elements must correspond to the options used in the
+provisioning dialog.
+
+</div>
+
+<p>The following procedure outlines how to create a service dialog for your
+sample service:</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Automation &gt; Automate &gt; Customization</strong>.</p>
+  </li>
+  <li>
+    <p>Click the <strong>Service Dialogs</strong> accordion.</p>
+  </li>
+  <li>
+    <p>Click <strong>Configuration</strong>, and then
+<img src="../images/1862.png" alt="1862">(<strong>Add a new Dialog</strong>).</p>
+  </li>
+  <li>
+    <p>Enter basic information for your dialog under <strong>General</strong>:</p>
+
+    <ol>
+      <li>Enter <code class="language-plaintext highlighter-rouge">Provision RHV VM</code> in <strong>Dialog’s name</strong>, and enter a
+description for the dialog in <strong>Dialog’s description</strong>.</li>
+    </ol>
+  </li>
+  <li>
+    <p>Add a new tab to the dialog:</p>
+
+    <ol>
+      <li>
+        <p>Click <img src="../images/1862.png" alt="1862"><strong>Create Tab</strong>. Then, click the
+<img src="../images/1851.png" alt="pencil">icon on the new tab to edit tab
+information.</p>
+      </li>
+      <li>
+        <p>Enter <code class="language-plaintext highlighter-rouge">General</code> in <strong>Label</strong>.</p>
+      </li>
+      <li>
+        <p>Optional: Enter a description for the tab in <strong>Description</strong>.</p>
+      </li>
+      <li>
+        <p>Click <strong>Save</strong>.</p>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <p>Add a new section to the tab:</p>
+
+    <ol>
+      <li>
+        <p>Click <img src="../images/1862.png" alt="1862"><strong>Add Section</strong>. Then, click the
+<img src="../images/1851.png" alt="pencil">icon on the upper-right to edit
+section details.</p>
+      </li>
+      <li>
+        <p>Enter <code class="language-plaintext highlighter-rouge">Service and VM Name</code> in <strong>Label</strong>.</p>
+      </li>
+      <li>
+        <p>Optional: Enter a description for the section in
+<strong>Description</strong>.</p>
+      </li>
+      <li>
+        <p>Click <strong>Save</strong>.</p>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <p>Add a <strong>Text Box</strong> element to the section for the service name:</p>
+
+    <ol>
+      <li>
+        <p>From the list of elements on the left, click the <strong>Text Box</strong>
+element, then drag-and-drop it inside the section. Then, click
+the <img src="../images/1851.png" alt="pencil">icon next to the element to edit
+its field details.</p>
+      </li>
+      <li>
+        <p>Enter <code class="language-plaintext highlighter-rouge">Service Name</code> in <strong>Label</strong>.</p>
+      </li>
+      <li>
+        <p>Enter <code class="language-plaintext highlighter-rouge">service_name</code> in <strong>Name</strong>.</p>
+      </li>
+      <li>
+        <p>Click <strong>Options</strong>, then select <strong>String</strong> from the <strong>Value Type</strong> list.</p>
+      </li>
+      <li>
+        <p>Click <strong>Save</strong>.</p>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <p>Add a <strong>Text Box</strong> element to the section for the virtual machine name:</p>
+
+    <ol>
+      <li>
+        <p>From the list of elements on the left, click the <strong>Text Box</strong> element, then drag-and-drop it inside the section. Then, click the <img src="../images/1851.png" alt="pencil">icon next to the element to edit its field details.</p>
+      </li>
+      <li>
+        <p>Enter <code class="language-plaintext highlighter-rouge">VM Name</code> in <strong>Label</strong>.</p>
+      </li>
+      <li>
+        <p>Enter <code class="language-plaintext highlighter-rouge">vm_name</code> in <strong>Name</strong>.</p>
+      </li>
+      <li>
+        <p>Click <strong>Options</strong>, then select <strong>String</strong> from the <strong>Value Type</strong> list.</p>
+      </li>
+      <li>
+        <p>Click <strong>Save</strong>.</p>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <p>Add a <strong>Text Box</strong> element to the section for the virtual machine description:</p>
+
+    <ol>
+      <li>
+        <p>From the list of elements on the left, click the <strong>Text Box</strong>
+element, then drag-and-drop it inside the section. Then, click
+the <img src="../images/1851.png" alt="pencil">icon next to the element to edit
+its field details.</p>
+      </li>
+      <li>
+        <p>Enter <code class="language-plaintext highlighter-rouge">VM Description</code> in <strong>Label</strong>.</p>
+      </li>
+      <li>
+        <p>Enter <code class="language-plaintext highlighter-rouge">vm_description</code> in <strong>Name</strong>.</p>
+      </li>
+      <li>
+        <p>Click <strong>Options</strong>, then select <strong>String</strong> from the <strong>Value Type</strong> list.</p>
+      </li>
+      <li>
+        <p>Click <strong>Save</strong>.</p>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <p>Add a new section to the tab:</p>
+
+    <ol>
+      <li>
+        <p>Click <img src="../images/1862.png" alt="1862"><strong>Add Section</strong>. Then, click the <img src="../images/1851.png" alt="pencil">icon on the upper-right to edit
+section details.</p>
+      </li>
+      <li>
+        <p>Enter <code class="language-plaintext highlighter-rouge">VM Characteristics</code> in <strong>Label</strong>.</p>
+      </li>
+      <li>
+        <p>Optional: Enter a description for the section in
+<strong>Description</strong>.</p>
+      </li>
+      <li>
+        <p>Click <strong>Save</strong>.</p>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <p>Add a <strong>Dropdown</strong> element to the section for the number of CPUs:</p>
+
+    <ol>
+      <li>
+        <p>From the list of elements on the left, click the <strong>Dropdown</strong>
+element, then drag-and-drop it inside the section. Then, click
+the <img src="../images/1851.png" alt="pencil">icon next to the element to edit
+its field details.</p>
+      </li>
+      <li>
+        <p>Enter <code class="language-plaintext highlighter-rouge">Number of CPUs</code> in <strong>Label</strong>.</p>
+      </li>
+      <li>
+        <p>Enter <code class="language-plaintext highlighter-rouge">option_0_cores_per_socket</code> in <strong>Name</strong>.</p>
+      </li>
+      <li>
+        <p>Click <strong>Options</strong>. Next to <strong>Entries</strong>, click + to add
+individual entries for the values <code class="language-plaintext highlighter-rouge">1</code>, <code class="language-plaintext highlighter-rouge">2</code>, and <code class="language-plaintext highlighter-rouge">4</code>, and their
+description.</p>
+      </li>
+      <li>
+        <p>Click <strong>Save</strong>.</p>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <p>Add a <strong>Dropdown</strong> element to the section for the virtual machine
+memory:</p>
+
+    <ol>
+      <li>
+        <p>From the list of elements on the left, click the <strong>Dropdown</strong>
+element, then drag-and-drop it inside the section.</p>
+      </li>
+      <li>
+        <p>Click the <img src="../images/1851.png" alt="pencil">icon next to the element to
+edit its field details.</p>
+      </li>
+      <li>
+        <p>Enter <code class="language-plaintext highlighter-rouge">VM Memory</code> in <strong>Label</strong>.</p>
+      </li>
+      <li>
+        <p>Enter <code class="language-plaintext highlighter-rouge">option_0_vm_memory</code> in <strong>Name</strong>.</p>
+      </li>
+      <li>
+        <p>Click <strong>Options</strong>. Next to <strong>Entries</strong>, click + to add
+individual entries for the values <code class="language-plaintext highlighter-rouge">1024</code>, <code class="language-plaintext highlighter-rouge">2048</code>, and <code class="language-plaintext highlighter-rouge">4096</code> and
+their description.</p>
+      </li>
+      <li>
+        <p>Click <strong>Save</strong>.</p>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong> to save the dialog.</p>
+  </li>
+</ol>
+
+<p>Your service dialog is now added in the <strong>Service Dialogs</strong> accordion.</p>
+
+<h2 id="creating-a-catalog-item">
+<a class="anchor" href="#creating-a-catalog-item" aria-hidden="true"><span class="octicon octicon-link"></span></a>Creating a Catalog Item</h2>
+
+<p>Create a service catalog item to represent that service in a catalog.</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Services &gt; Catalog</strong>.</p>
+  </li>
+  <li>
+    <p>Click the <strong>Catalog Items</strong> accordion.</p>
+  </li>
+  <li>
+    <p>Click <strong>Configuration</strong>, and then
+<img src="../images/1862.png" alt="1862">(<strong>Add a new Catalog Item</strong>).</p>
+  </li>
+  <li>
+    <p>Select <strong>RHEV</strong> from the <strong>Catalog Item Type</strong> list.</p>
+  </li>
+  <li>
+    <p>Enter the basic details in the Basic Info tab:</p>
+
+    <ol>
+      <li>
+        <p>Enter a name for the catalog item in <strong>Name</strong>.</p>
+      </li>
+      <li>
+        <p>Enter a description for the catalog item in <strong>Description</strong>.</p>
+      </li>
+      <li>
+        <p>Select <strong>Display in Catalog</strong>.</p>
+      </li>
+      <li>
+        <p>Select the catalog you created from the <strong>Catalog</strong> list.</p>
+      </li>
+      <li>
+        <p>Select the service dialog you created from the <strong>Dialog</strong> list.</p>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <p>Click the <strong>Details</strong> tab:</p>
+
+    <ol>
+      <li>Enter a description of the catalog item using HTML tags.</li>
+    </ol>
+  </li>
+  <li>
+    <p>Click the <strong>Request Info</strong> tab to enter the request details. Enter
+the same data you did in the traditional provisioning dialog.</p>
+
+    <ol>
+      <li>
+        <p>In the <strong>Catalog</strong> tab, select the template on which to base the
+virtual machine from the <strong>Selected VM</strong> area.</p>
+      </li>
+      <li>
+        <p>Enter <code class="language-plaintext highlighter-rouge">changeme</code> as the default name of the virtual machine in
+<strong>VM Name</strong>.</p>
+      </li>
+      <li>
+        <p>In the Network tab, select <strong>rhevm</strong> from the <strong>vLan</strong> list.</p>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <p>Click <strong>Add</strong>.</p>
+  </li>
+</ol>
+
+<p><strong>Note:</strong></p>
+
+<p>In ManageIQ, service catalog items can be more complex
+than a single virtual machine and are provisioned through a series of
+automation workflows. The service dialog you created will be used to
+gather information from the user requesting the virtual machine, hiding
+all the complexity of the details needed to actually deploy any of the
+components.</p>
+
+<p>You can now provision a virtual machine through Red Hat Virtualization using the Self Service user interface.</p>
+
+<h2 id="provisioning-a-virtual-machine-using-the-self-service-user-interface">
+<a class="anchor" href="#provisioning-a-virtual-machine-using-the-self-service-user-interface" aria-hidden="true"><span class="octicon octicon-link"></span></a>Provisioning a Virtual Machine Using the Self Service User Interface</h2>
+
+<ol>
+  <li>
+    <p>Log in to the Self Service User Interface at
+<a href="https://&lt;hostname">https://&lt;hostname</a>/ui/service&gt;.</p>
+  </li>
+  <li>
+    <p>Click the <strong>Service Catalog</strong> tab.</p>
+  </li>
+  <li>
+    <p>Click the service you created.</p>
+  </li>
+  <li>
+    <p>In the <strong>Service and VM Name</strong>:</p>
+
+    <ol>
+      <li>
+        <p>Enter the service name in <strong>Service Name</strong>.</p>
+      </li>
+      <li>
+        <p>Enter the virtual machine name in <strong>VM Name</strong>.</p>
+      </li>
+      <li>
+        <p>Enter the virtual machine description in <strong>VM Description</strong>.</p>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <p>In <strong>VM Characteristics</strong>, enter <strong>Number of CPUs</strong> and <strong>VM Memory</strong>.</p>
+  </li>
+  <li>
+    <p>Click <strong>Add to Shopping Cart</strong> and access the shopping cart by clicking its icon on the upper-right corner of the screen.</p>
+  </li>
+  <li>
+    <p>Click <strong>Order</strong>.</p>
+  </li>
+</ol>
+
+<p>You have ordered a new provisioning request. You can follow its progress and see additional details of the order request by selecting it from the <strong>Orders</strong> tab.</p>
+
+<p>Also, see the <a href="../self_service_user_interface_guide/index.html">Self Service User Interface Guide</a> for more information about using the Self Service user interface.</p>
+
+<p><strong>Summary.</strong></p>
+
+<p>As part of the above sample service, you created a provisioning dialog that defines the options that can be set on a virtual machine. Then, you created a service dialog which allows us to expose certain options to be
+set by the user. For our example, the service name, virtual machine name, virtual machine description, and virtual machine characteristics are configurable. Additionally, you created a service catalog and
+finally a catalog item. The catalog item combines the service dialog with all of the options in the provisioning dialog. Lastly, you provisioned a Red Hat Virtualization virtual machine using the Self Service user interface.</p>
+
+

@@ -1,0 +1,1662 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#resource-attributes">Resource Attributes</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#actions">Actions</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#required-attributes">Required attributes:</a></li>
+<li class="toc-entry toc-h4"><a href="#optional-attributes">Optional attributes:</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#alert-definitions">Alert Definitions</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#required-attributes-1">Required attributes:</a></li>
+<li class="toc-entry toc-h4"><a href="#optional-attributes-1">Optional attributes:</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#authentications">Authentications</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#required-attributes-2">Required attributes:</a></li>
+<li class="toc-entry toc-h4"><a href="#optional-attributes-2">Optional attributes:</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#category-attributes">Category Attributes</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#required-attributes-3">Required attributes:</a></li>
+<li class="toc-entry toc-h4"><a href="#optional-attributes-3">Optional attributes:</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#chargeback-rate-attributes">Chargeback Rate Attributes</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#required-attributes-4">Required attributes:</a></li>
+<li class="toc-entry toc-h4"><a href="#optional-attributes-4">Optional attributes:</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#conditions">Conditions</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#required-attributes-5">Required attributes:</a></li>
+<li class="toc-entry toc-h4"><a href="#optional-attributes-5">Optional attributes:</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#configuration-script-sources">Configuration Script Sources</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#required-attributes-6">Required attributes:</a></li>
+<li class="toc-entry toc-h4"><a href="#optional-attributes-6">Optional attributes:</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#generic-objects">Generic Objects</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#required-attributes-7">Required attributes:</a></li>
+<li class="toc-entry toc-h4"><a href="#required-attributes-8">Required attributes:</a></li>
+<li class="toc-entry toc-h4"><a href="#optional-attributes-7">Optional attributes:</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#generic-object-definitions">Generic Object Definitions</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#required-attributes-9">Required attributes:</a></li>
+<li class="toc-entry toc-h4"><a href="#optional-attributes-8">Optional attributes:</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#group-attributes">Group Attributes</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#required-attributes-10">Required attributes:</a></li>
+<li class="toc-entry toc-h4"><a href="#optional-attributes-9">Optional attributes:</a>
+<ul>
+<li class="toc-entry toc-h5"><a href="#filters-hash">Filters hash:</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#orchestration-templates">Orchestration Templates</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#required-attributes-11">Required attributes:</a></li>
+<li class="toc-entry toc-h4"><a href="#optional-attributes-10">Optional attributes:</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#policies">Policies</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#required-attributes-12">Required attributes:</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#provider-attributes">Provider Attributes</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#required-attributes-13">Required attributes:</a></li>
+<li class="toc-entry toc-h4"><a href="#optional-attributes-11">Optional attributes:</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#role-attributes">Role Attributes</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#required-attributes-14">Required Attributes:</a></li>
+<li class="toc-entry toc-h4"><a href="#optional-attributes-12">Optional Attributes:</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#service-attributes">Service Attributes</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#required-attributes-15">Required attributes:</a></li>
+<li class="toc-entry toc-h4"><a href="#optional-attributes-13">Optional attributes:</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#service-catalog-attributes">Service Catalog Attributes</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#optional-attributes-14">Optional attributes:</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#service-dialogs">Service Dialogs</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#required-attributes-16">Required attributes:</a></li>
+<li class="toc-entry toc-h4"><a href="#optional-attributes-15">Optional attributes:</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#tag-attributes">Tag Attributes</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#required-attributes-17">Required attributes:</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#tenant-attributes">Tenant Attributes</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#required-attributes-18">Required attributes:</a></li>
+<li class="toc-entry toc-h4"><a href="#optional-attributes-16">Optional attributes:</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#user-attributes">User Attributes</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#required-attributes-19">Required attributes:</a></li>
+<li class="toc-entry toc-h4"><a href="#optional-attributes-17">Optional attributes:</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul><h2 id="resource-attributes">
+<a class="anchor" href="#resource-attributes" aria-hidden="true"><span class="octicon octicon-link"></span></a>Resource Attributes</h2>
+
+<p>This page lists the available attributes when creating resources with
+the REST API</p>
+
+<ul>
+  <li>
+    <p><a href="#actions">Actions</a></p>
+  </li>
+  <li>
+    <p><a href="#alert-definitions">Alert Definitions</a></p>
+  </li>
+  <li>
+    <p><a href="#authentications">Authentications</a></p>
+  </li>
+  <li>
+    <p><a href="#categories">Categories</a></p>
+  </li>
+  <li>
+    <p><a href="#chargeback-rates">Chargeback Rates</a></p>
+  </li>
+  <li>
+    <p><a href="#conditions">Conditions</a></p>
+  </li>
+  <li>
+    <p><a href="#configuration-script-sources">Configuration Script Sources</a></p>
+  </li>
+  <li>
+    <p><a href="#generic-objects">Generic Objects</a></p>
+  </li>
+  <li>
+    <p><a href="#generic-object-definitions">Generic Object Definitions</a></p>
+  </li>
+  <li>
+    <p><a href="#groups">Groups</a></p>
+  </li>
+  <li>
+    <p><a href="#orchestration_templates">Orchestration Templates</a></p>
+  </li>
+  <li>
+    <p><a href="#policies">Policies</a></p>
+  </li>
+  <li>
+    <p><a href="#providers">Providers</a></p>
+  </li>
+  <li>
+    <p><a href="#roles">Roles</a></p>
+  </li>
+  <li>
+    <p><a href="#services">Services</a></p>
+  </li>
+  <li>
+    <p><a href="#service-catalogs">Service Catalogs</a></p>
+  </li>
+  <li>
+    <p><a href="#service_dialogs">Service Dialogs</a></p>
+  </li>
+  <li>
+    <p><a href="#tags">Tags</a></p>
+  </li>
+  <li>
+    <p><a href="#tenants">Tenants</a></p>
+  </li>
+  <li>
+    <p><a href="#users">Users</a></p>
+  </li>
+</ul>
+
+<h3 id="actions">
+<a class="anchor" href="#actions" aria-hidden="true"><span class="octicon octicon-link"></span></a>Actions</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/actions
+</code></pre></div></div>
+
+<h4 id="required-attributes">
+<a class="anchor" href="#required-attributes" aria-hidden="true"><span class="octicon octicon-link"></span></a>Required attributes:</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>action_type</td>
+      <td>string</td>
+      <td>Action Type</td>
+    </tr>
+    <tr>
+      <td>description</td>
+      <td>string</td>
+      <td>Description (unique)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="optional-attributes">
+<a class="anchor" href="#optional-attributes" aria-hidden="true"><span class="octicon octicon-link"></span></a>Optional attributes:</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>name</td>
+      <td>string</td>
+      <td>Name</td>
+    </tr>
+    <tr>
+      <td>options</td>
+      <td>hash</td>
+      <td>Options</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="alert-definitions">
+<a class="anchor" href="#alert-definitions" aria-hidden="true"><span class="octicon octicon-link"></span></a>Alert Definitions</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/alert_definitions
+</code></pre></div></div>
+
+<h4 id="required-attributes-1">
+<a class="anchor" href="#required-attributes-1" aria-hidden="true"><span class="octicon octicon-link"></span></a>Required attributes:</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>description</td>
+      <td>string</td>
+      <td>Description</td>
+    </tr>
+    <tr>
+      <td>db</td>
+      <td>string</td>
+      <td>Database</td>
+    </tr>
+    <tr>
+      <td>expression</td>
+      <td>hash</td>
+      <td>Expression</td>
+    </tr>
+    <tr>
+      <td>options</td>
+      <td>hash</td>
+      <td>Options</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="optional-attributes-1">
+<a class="anchor" href="#optional-attributes-1" aria-hidden="true"><span class="octicon octicon-link"></span></a>Optional attributes:</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>enabled</td>
+      <td>boolean</td>
+      <td>Enable the Alert Definition or not - Defaults to true</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="authentications">
+<a class="anchor" href="#authentications" aria-hidden="true"><span class="octicon octicon-link"></span></a>Authentications</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/authentications
+</code></pre></div></div>
+
+<h4 id="required-attributes-2">
+<a class="anchor" href="#required-attributes-2" aria-hidden="true"><span class="octicon octicon-link"></span></a>Required attributes:</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>manager_resource</td>
+      <td>hash</td>
+      <td>
+<strong>href</strong> of the provider</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="optional-attributes-2">
+<a class="anchor" href="#optional-attributes-2" aria-hidden="true"><span class="octicon octicon-link"></span></a>Optional attributes:</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>type</td>
+      <td>string</td>
+      <td>Authentication class</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Note:</strong></p>
+
+<p>For a complete list of authentication classes supported and the related
+attributes for each type, send the <em>OPTIONS /api/authentications</em>
+request.</p>
+
+<h3 id="category-attributes">
+<a class="anchor" href="#category-attributes" aria-hidden="true"><span class="octicon octicon-link"></span></a>Category Attributes</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/categories
+</code></pre></div></div>
+
+<h4 id="required-attributes-3">
+<a class="anchor" href="#required-attributes-3" aria-hidden="true"><span class="octicon octicon-link"></span></a>Required attributes:</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>name</td>
+      <td>string</td>
+      <td>Name</td>
+    </tr>
+    <tr>
+      <td>description</td>
+      <td>string</td>
+      <td>Description</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="optional-attributes-3">
+<a class="anchor" href="#optional-attributes-3" aria-hidden="true"><span class="octicon octicon-link"></span></a>Optional attributes:</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>example_text</td>
+      <td>string</td>
+      <td>Detailed description</td>
+    </tr>
+    <tr>
+      <td>show</td>
+      <td>boolean</td>
+      <td>Show Category flag</td>
+    </tr>
+    <tr>
+      <td>single_value</td>
+      <td>boolean</td>
+      <td>Single Value flag</td>
+    </tr>
+    <tr>
+      <td>syntax</td>
+      <td>string</td>
+      <td>Syntax of value, <strong>string</strong>, <strong>integer</strong> or <strong>boolean</strong>
+</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="chargeback-rate-attributes">
+<a class="anchor" href="#chargeback-rate-attributes" aria-hidden="true"><span class="octicon octicon-link"></span></a>Chargeback Rate Attributes</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/rates
+</code></pre></div></div>
+
+<h4 id="required-attributes-4">
+<a class="anchor" href="#required-attributes-4" aria-hidden="true"><span class="octicon octicon-link"></span></a>Required attributes:</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>chargeback_rate_id</td>
+      <td>integer</td>
+      <td>Reference to parent Chargeback. <code class="language-plaintext highlighter-rouge">&lt;chargeback_rate&gt;</code> can be used instead.</td>
+    </tr>
+    <tr>
+      <td>group</td>
+      <td>string</td>
+      <td>Group rate belongs to, i.e. <strong>cpu</strong>, <strong>memory</strong>, <strong>net_io</strong>, <strong>disk_io</strong>, etc.</td>
+    </tr>
+    <tr>
+      <td>source</td>
+      <td>string</td>
+      <td>The input value for calculation, i.e. <strong>allocated</strong>, <strong>used</strong>, etc.</td>
+    </tr>
+    <tr>
+      <td>chargeback_tiers</td>
+      <td>Array of hashes</td>
+      <td>Each tier is represented by hash `{“start”: 0.0, “finish”: ‘infinity’, “fixed_rate”: 2.0, “variable_rate”: 0.0}]</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="optional-attributes-4">
+<a class="anchor" href="#optional-attributes-4" aria-hidden="true"><span class="octicon octicon-link"></span></a>Optional attributes:</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>description</td>
+      <td>string</td>
+      <td>Description of the chargeback rate</td>
+    </tr>
+    <tr>
+      <td>enabled</td>
+      <td>boolean</td>
+      <td>Rate enabled flag</td>
+    </tr>
+    <tr>
+      <td>friendly_rate</td>
+      <td>string</td>
+      <td>Friendly name of the rate</td>
+    </tr>
+    <tr>
+      <td>metric</td>
+      <td>string</td>
+      <td>Metrics, i.e. <strong>derived_memory_available</strong>, etc.</td>
+    </tr>
+    <tr>
+      <td>per_time</td>
+      <td>string</td>
+      <td>Measured per time, <strong>hourly</strong>, <strong>daily</strong>, <strong>weekly</strong>, <strong>monthly</strong> or <strong>yearly</strong>
+</td>
+    </tr>
+    <tr>
+      <td>per_unit</td>
+      <td>string</td>
+      <td>Measured per unit, i.e. <strong>megabytes</strong>, <strong>gigabytes</strong>, etc.</td>
+    </tr>
+    <tr>
+      <td>chargeback_rate</td>
+      <td>hash</td>
+      <td>
+<code class="language-plaintext highlighter-rouge">id</code> or <code class="language-plaintext highlighter-rouge">href</code> from <code class="language-plaintext highlighter-rouge">api/chargebacks</code> collection.</td>
+    </tr>
+    <tr>
+      <td>detail_currency</td>
+      <td>hash</td>
+      <td>
+<code class="language-plaintext highlighter-rouge">id</code> or <code class="language-plaintext highlighter-rouge">href</code> from <code class="language-plaintext highlighter-rouge">api/currencies</code> collection. Details of related currency.</td>
+    </tr>
+    <tr>
+      <td>chargeable_field</td>
+      <td>hash</td>
+      <td>
+<code class="language-plaintext highlighter-rouge">id</code> or <code class="language-plaintext highlighter-rouge">href</code> from <code class="language-plaintext highlighter-rouge">api/chargeable_fields</code> collection. Record representing metric. Contains equivalent columns: <code class="language-plaintext highlighter-rouge">metric, group, source</code>
+</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="conditions">
+<a class="anchor" href="#conditions" aria-hidden="true"><span class="octicon octicon-link"></span></a>Conditions</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/conditions
+</code></pre></div></div>
+
+<h4 id="required-attributes-5">
+<a class="anchor" href="#required-attributes-5" aria-hidden="true"><span class="octicon octicon-link"></span></a>Required attributes:</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>description</td>
+      <td>string</td>
+      <td>Condition Description</td>
+    </tr>
+    <tr>
+      <td>expression</td>
+      <td>hash</td>
+      <td>Expression</td>
+    </tr>
+    <tr>
+      <td>modifier</td>
+      <td>string</td>
+      <td>Modifier</td>
+    </tr>
+    <tr>
+      <td>towhat</td>
+      <td>string</td>
+      <td>Class name</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="optional-attributes-5">
+<a class="anchor" href="#optional-attributes-5" aria-hidden="true"><span class="octicon octicon-link"></span></a>Optional attributes:</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>name</td>
+      <td>string</td>
+      <td>Condition name</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="configuration-script-sources">
+<a class="anchor" href="#configuration-script-sources" aria-hidden="true"><span class="octicon octicon-link"></span></a>Configuration Script Sources</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/configuration_script_sources
+</code></pre></div></div>
+
+<h4 id="required-attributes-6">
+<a class="anchor" href="#required-attributes-6" aria-hidden="true"><span class="octicon octicon-link"></span></a>Required attributes:</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>manager_resource</td>
+      <td>hash</td>
+      <td>
+<strong>href</strong> or <strong>id</strong> of the provider</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="optional-attributes-6">
+<a class="anchor" href="#optional-attributes-6" aria-hidden="true"><span class="octicon octicon-link"></span></a>Optional attributes:</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>description</td>
+      <td>string</td>
+      <td>Description</td>
+    </tr>
+    <tr>
+      <td>name</td>
+      <td>string</td>
+      <td>Project Name</td>
+    </tr>
+    <tr>
+      <td>related</td>
+      <td>hash</td>
+      <td>Related attributes and values</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="generic-objects">
+<a class="anchor" href="#generic-objects" aria-hidden="true"><span class="octicon octicon-link"></span></a>Generic Objects</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/generic_objects
+</code></pre></div></div>
+
+<h4 id="required-attributes-7">
+<a class="anchor" href="#required-attributes-7" aria-hidden="true"><span class="octicon octicon-link"></span></a>Required attributes:</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>name</td>
+      <td>string</td>
+      <td>Name of the generic object</td>
+    </tr>
+    <tr>
+      <td>generic_object_definition</td>
+      <td>hash</td>
+      <td>Generic object definition to create new generic object for, requires an <strong>href</strong> or <strong>id</strong> attribute in the hash</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/generic_object_definitions/:id/generic_objects
+</code></pre></div></div>
+
+<h4 id="required-attributes-8">
+<a class="anchor" href="#required-attributes-8" aria-hidden="true"><span class="octicon octicon-link"></span></a>Required attributes:</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>name</td>
+      <td>string</td>
+      <td>Name of the generic object</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="optional-attributes-7">
+<a class="anchor" href="#optional-attributes-7" aria-hidden="true"><span class="octicon octicon-link"></span></a>Optional attributes:</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>uid</td>
+      <td>string</td>
+      <td>Uid string</td>
+    </tr>
+    <tr>
+      <td>property_attributes</td>
+      <td>hash</td>
+      <td>Attribute/Value pairs to define for the generic object</td>
+    </tr>
+    <tr>
+      <td>associations</td>
+      <td>hash</td>
+      <td>Hash containing association keys each being an array of resource references</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="generic-object-definitions">
+<a class="anchor" href="#generic-object-definitions" aria-hidden="true"><span class="octicon octicon-link"></span></a>Generic Object Definitions</h3>
+
+<h4 id="required-attributes-9">
+<a class="anchor" href="#required-attributes-9" aria-hidden="true"><span class="octicon octicon-link"></span></a>Required attributes:</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>name</td>
+      <td>string</td>
+      <td>Name of the generic object definition</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="optional-attributes-8">
+<a class="anchor" href="#optional-attributes-8" aria-hidden="true"><span class="octicon octicon-link"></span></a>Optional attributes:</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>description</td>
+      <td>string</td>
+      <td>Description for the generic object definition</td>
+    </tr>
+    <tr>
+      <td>properties</td>
+      <td>hash</td>
+      <td>Hash containing the <strong>attributes</strong>, <strong>associations</strong> and <strong>methods</strong> of the generic object definition</td>
+    </tr>
+    <tr>
+      <td>picture</td>
+      <td>hash</td>
+      <td>Picture to use, either an <strong>href</strong> or <strong>id</strong> of the picture resource, or the actual picture including the <strong>extension</strong> and Base64 encoded <strong>content</strong>
+</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="group-attributes">
+<a class="anchor" href="#group-attributes" aria-hidden="true"><span class="octicon octicon-link"></span></a>Group Attributes</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/groups
+</code></pre></div></div>
+
+<h4 id="required-attributes-10">
+<a class="anchor" href="#required-attributes-10" aria-hidden="true"><span class="octicon octicon-link"></span></a>Required attributes:</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>description</td>
+      <td>string</td>
+      <td>Description</td>
+    </tr>
+    <tr>
+      <td>role</td>
+      <td>hash</td>
+      <td>Role the group is assigned to, requires an <strong>href</strong>, <strong>id</strong> or <strong>name</strong> attribute in the hash</td>
+    </tr>
+    <tr>
+      <td>tenant</td>
+      <td>hash</td>
+      <td>Tenant the group belongs to, requires an <strong>href</strong> or <strong>id</strong> attribute in the hash</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="optional-attributes-9">
+<a class="anchor" href="#optional-attributes-9" aria-hidden="true"><span class="octicon octicon-link"></span></a>Optional attributes:</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>filters</td>
+      <td>hash</td>
+      <td>Hash that contains the <strong>belongsto</strong> and <strong>managed</strong> arrays of filters to assign to the group</td>
+    </tr>
+    <tr>
+      <td>filter_expression</td>
+      <td>hash</td>
+      <td>Hash representing the expression used for filtering by Tag</td>
+    </tr>
+  </tbody>
+</table>
+
+<h5 id="filters-hash">
+<a class="anchor" href="#filters-hash" aria-hidden="true"><span class="octicon octicon-link"></span></a>Filters hash:</h5>
+
+<p>The <code class="language-plaintext highlighter-rouge">filters</code> hash can include the following keys:</p>
+
+<ul>
+  <li>
+    <p><strong>belongsto</strong></p>
+
+    <ul>
+      <li>
+        <p>Array of tags representing the following types of objects:</p>
+
+        <ul>
+          <li>
+            <p>VMs &amp; Templates</p>
+          </li>
+          <li>
+            <p>Clusters, Datastores, Hosts, Managers &amp; Providers</p>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p><strong>managed</strong></p>
+
+    <ul>
+      <li>
+        <p>Array of tag arrays representing:</p>
+
+        <ul>
+          <li>My Company Tags</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p>Example:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>"filters" : {
+  "managed" : [
+    ["/managed/location/ny"],
+    ["/managed/environment/prod"]
+  ],
+  "belongsto" : [
+    "/belongsto/ExtManagementSystem|dev-vc60/EmsFolder|Datacenters/EmsFolder|dev-vc60-DC/EmsFolder|vm/EmsFolder|Alberto-Dev,
+    "/belongsto/ExtManagementSystem|dev-vc60/EmsFolder|Datacenters/EmsFolder|dev-vc60-DC/EmsFolder|host/EmsCluster|dev-vc60-cluster"
+  ]
+}
+</code></pre></div></div>
+
+<p>Alternatively, company tags can be represented with an expression via
+the <em>filter_expression</em> instead of the <em>managed</em> tag array in the
+<em>filters</em> element as follows:</p>
+
+<p>Example with Tags based on expression:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>"filters" : {
+  "managed" : null,
+  "belongsto" : [
+    "/belongsto/ExtManagementSystem|dev-vc60/EmsFolder|Datacenters/EmsFolder|dev-vc60-DC/EmsFolder|vm/EmsFolder|Alberto-Dev,
+    "/belongsto/ExtManagementSystem|dev-vc60/EmsFolder|Datacenters/EmsFolder|dev-vc60-DC/EmsFolder|host/EmsCluster|dev-vc60-cluster"
+  ]
+},
+"filter_expression" : {
+  "exp": {
+    "and": [
+      {
+        "CONTAINS": {
+          "tag": "managed-location",
+          "value": "ny"
+        }
+      },
+      {
+        "CONTAINS": {
+          "tag": "managed-environment",
+          "value": "prod"
+        }
+      }
+    ]
+  }
+}
+</code></pre></div></div>
+
+<h3 id="orchestration-templates">
+<a class="anchor" href="#orchestration-templates" aria-hidden="true"><span class="octicon octicon-link"></span></a>Orchestration Templates</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/orchestration_templates
+</code></pre></div></div>
+
+<h4 id="required-attributes-11">
+<a class="anchor" href="#required-attributes-11" aria-hidden="true"><span class="octicon octicon-link"></span></a>Required attributes:</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>name</td>
+      <td>string</td>
+      <td>Name</td>
+    </tr>
+    <tr>
+      <td>content</td>
+      <td>text</td>
+      <td>Template content</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="optional-attributes-10">
+<a class="anchor" href="#optional-attributes-10" aria-hidden="true"><span class="octicon octicon-link"></span></a>Optional attributes:</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>type</td>
+      <td>string</td>
+      <td>Type</td>
+    </tr>
+    <tr>
+      <td>description</td>
+      <td>string</td>
+      <td>Description</td>
+    </tr>
+    <tr>
+      <td>draft</td>
+      <td>boolean</td>
+      <td>
+<strong>true</strong> or <strong>false</strong>
+</td>
+    </tr>
+    <tr>
+      <td>ems_id</td>
+      <td>integer</td>
+      <td>Id of the provider</td>
+    </tr>
+    <tr>
+      <td>orderable</td>
+      <td>boolean</td>
+      <td>
+<strong>true</strong> or <strong>false</strong>
+</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="policies">
+<a class="anchor" href="#policies" aria-hidden="true"><span class="octicon octicon-link"></span></a>Policies</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/policies
+</code></pre></div></div>
+
+<h4 id="required-attributes-12">
+<a class="anchor" href="#required-attributes-12" aria-hidden="true"><span class="octicon octicon-link"></span></a>Required attributes:</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>name</td>
+      <td>string</td>
+      <td>Name</td>
+    </tr>
+    <tr>
+      <td>description</td>
+      <td>string</td>
+      <td>Description</td>
+    </tr>
+    <tr>
+      <td>mode</td>
+      <td>string</td>
+      <td>Mode (i.e. <em>compliance</em>)</td>
+    </tr>
+    <tr>
+      <td>towhat</td>
+      <td>string</td>
+      <td>Target Class</td>
+    </tr>
+    <tr>
+      <td>condition_ids</td>
+      <td>array</td>
+      <td>Ids of Conditions to assign to the Policy</td>
+    </tr>
+    <tr>
+      <td>policy_contents</td>
+      <td>array</td>
+      <td>Array of hashes including <em>event_id</em> and <em>actions</em>, an array of hashes comprising of an <em>action_id</em> and <em>opts</em>.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="provider-attributes">
+<a class="anchor" href="#provider-attributes" aria-hidden="true"><span class="octicon octicon-link"></span></a>Provider Attributes</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/providers
+</code></pre></div></div>
+
+<h4 id="required-attributes-13">
+<a class="anchor" href="#required-attributes-13" aria-hidden="true"><span class="octicon octicon-link"></span></a>Required attributes:</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>name</td>
+      <td>string</td>
+      <td>Name of the provider</td>
+    </tr>
+    <tr>
+      <td>type</td>
+      <td>string</td>
+      <td>Provider class</td>
+    </tr>
+    <tr>
+      <td>hostname</td>
+      <td>string</td>
+      <td>Hostname of the Provider</td>
+    </tr>
+    <tr>
+      <td>credentials or connection_configurations</td>
+      <td>hash or array</td>
+      <td>Credentials information for the provider either via the <strong>credentials</strong> hash or <strong>connection_configurations</strong> array</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="optional-attributes-11">
+<a class="anchor" href="#optional-attributes-11" aria-hidden="true"><span class="octicon octicon-link"></span></a>Optional attributes:</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>api_version</td>
+      <td>string</td>
+      <td>API Version for communicating with the Provider</td>
+    </tr>
+    <tr>
+      <td>uid_ems</td>
+      <td>string</td>
+      <td>Domain for OpenStack provider. Required when “api_version” is “v3”</td>
+    </tr>
+    <tr>
+      <td>certificate_authority</td>
+      <td>string</td>
+      <td>CA for the Provider</td>
+    </tr>
+    <tr>
+      <td>connection_configurations</td>
+      <td>array</td>
+      <td>Endpoints for the Provider</td>
+    </tr>
+    <tr>
+      <td>credentials</td>
+      <td>hash</td>
+      <td>Credentials to use for communicating with the Provider, see <a href="../reference/providers.html">Provider Support</a> for examples</td>
+    </tr>
+    <tr>
+      <td>host_default_vnc_port_start</td>
+      <td>integer</td>
+      <td>Starting VNC port</td>
+    </tr>
+    <tr>
+      <td>host_default_vnc_port_end</td>
+      <td>integer</td>
+      <td>Ending VNC port</td>
+    </tr>
+    <tr>
+      <td>ipaddress</td>
+      <td>string</td>
+      <td>IP Address of the Provider</td>
+    </tr>
+    <tr>
+      <td>port</td>
+      <td>string</td>
+      <td>Port of the Provider</td>
+    </tr>
+    <tr>
+      <td>realm</td>
+      <td>string</td>
+      <td>Realm of the Provider</td>
+    </tr>
+    <tr>
+      <td>security_protocol</td>
+      <td>string</td>
+      <td>Security Protocol</td>
+    </tr>
+    <tr>
+      <td>url</td>
+      <td>string</td>
+      <td>URL of the Provider</td>
+    </tr>
+    <tr>
+      <td>zone</td>
+      <td>hash</td>
+      <td>In which zone to add provider to, hash needs to include an <strong>href</strong> or <strong>id</strong> attribute.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Credentials hash specification attributes are:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Type</th>
+      <th>Auth Types</th>
+      <th>Auth Attributes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ManageIQ::Providers::Amazon::CloudManager</td>
+      <td>default</td>
+      <td>userid, password</td>
+    </tr>
+    <tr>
+      <td>ManageIQ::Providers::Atomic::ContainerManager</td>
+      <td>default, password, bearer</td>
+      <td>userid, password</td>
+    </tr>
+    <tr>
+      <td>ManageIQ::Providers::Azure::CloudManager</td>
+      <td>default</td>
+      <td>userid, password</td>
+    </tr>
+    <tr>
+      <td>ManageIQ::Providers::Kubernetes::ContainerManager</td>
+      <td>default, password, bearer</td>
+      <td>userid, password</td>
+    </tr>
+    <tr>
+      <td>ManageIQ::Providers::Microsoft::InfraManager</td>
+      <td>default</td>
+      <td>userid, password</td>
+    </tr>
+    <tr>
+      <td>ManageIQ::Providers::Openshift::ContainerManager</td>
+      <td>default, password, bearer</td>
+      <td>userid, password, auth_key</td>
+    </tr>
+    <tr>
+      <td>ManageIQ::Providers::Openstack::InfraManager</td>
+      <td>default, amqp, ssh_keypair</td>
+      <td>userid, password, auth_key</td>
+    </tr>
+    <tr>
+      <td>ManageIQ::Providers::Openstack::CloudManager</td>
+      <td>default, amqp</td>
+      <td>userid, password</td>
+    </tr>
+    <tr>
+      <td>ManageIQ::Providers::Redhat::InfraManager</td>
+      <td>default, metrics</td>
+      <td>userid, password</td>
+    </tr>
+    <tr>
+      <td>ManageIQ::Providers::Vmware::InfraManager</td>
+      <td>default</td>
+      <td>userid, password</td>
+    </tr>
+    <tr>
+      <td>ManageIQ::Providers::Foreman::Provider</td>
+      <td>default</td>
+      <td>userid, password</td>
+    </tr>
+    <tr>
+      <td>ManageIQ::Providers::Openstack::Provider</td>
+      <td>default</td>
+      <td>userid, password</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="role-attributes">
+<a class="anchor" href="#role-attributes" aria-hidden="true"><span class="octicon octicon-link"></span></a>Role Attributes</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/roles
+</code></pre></div></div>
+
+<h4 id="required-attributes-14">
+<a class="anchor" href="#required-attributes-14" aria-hidden="true"><span class="octicon octicon-link"></span></a>Required Attributes:</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>name</td>
+      <td>string</td>
+      <td>Name of user role</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="optional-attributes-12">
+<a class="anchor" href="#optional-attributes-12" aria-hidden="true"><span class="octicon octicon-link"></span></a>Optional Attributes:</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>features</td>
+      <td>array</td>
+      <td>Features to assign to the role. Array of { “identifier” OR “href” OR “id” : …​ }</td>
+    </tr>
+    <tr>
+      <td>settings</td>
+      <td>hash</td>
+      <td>Settings for the role, normally: { “restrictions” : { “vms” : “user” OR “user_or_group” } }</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="service-attributes">
+<a class="anchor" href="#service-attributes" aria-hidden="true"><span class="octicon octicon-link"></span></a>Service Attributes</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/services
+</code></pre></div></div>
+
+<h4 id="required-attributes-15">
+<a class="anchor" href="#required-attributes-15" aria-hidden="true"><span class="octicon octicon-link"></span></a>Required attributes:</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>name</td>
+      <td>string</td>
+      <td>Name</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="optional-attributes-13">
+<a class="anchor" href="#optional-attributes-13" aria-hidden="true"><span class="octicon octicon-link"></span></a>Optional attributes:</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>description</td>
+      <td>string</td>
+      <td>Description</td>
+    </tr>
+    <tr>
+      <td>orchestration_template</td>
+      <td>hash</td>
+      <td>
+<strong>href</strong> or <strong>id</strong> of the Orchestration Template</td>
+    </tr>
+    <tr>
+      <td>orchestration_manager</td>
+      <td>hash</td>
+      <td>
+<strong>href</strong> or <strong>id</strong> of the Orchestration Provider</td>
+    </tr>
+    <tr>
+      <td>parent_service</td>
+      <td>hash</td>
+      <td>Parent service <strong>href</strong> or <strong>id</strong> reference</td>
+    </tr>
+    <tr>
+      <td>type</td>
+      <td>string</td>
+      <td>Type of Service</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="service-catalog-attributes">
+<a class="anchor" href="#service-catalog-attributes" aria-hidden="true"><span class="octicon octicon-link"></span></a>Service Catalog Attributes</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/service_catalogs
+</code></pre></div></div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>name</td>
+      <td>string</td>
+      <td>Name of service catalog</td>
+    </tr>
+    <tr>
+      <td>description</td>
+      <td>string</td>
+      <td>Description of service catalog</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="optional-attributes-14">
+<a class="anchor" href="#optional-attributes-14" aria-hidden="true"><span class="octicon octicon-link"></span></a>Optional attributes:</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>service_templates</td>
+      <td>array</td>
+      <td>Array of Service Template hashes to assign to the new Service Catalog. Hash entries to include the <strong>href</strong> of the service_templates to assign and must not currently be assigned to any Service Catalog.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="service-dialogs">
+<a class="anchor" href="#service-dialogs" aria-hidden="true"><span class="octicon octicon-link"></span></a>Service Dialogs</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/service_dialogs
+</code></pre></div></div>
+
+<h4 id="required-attributes-16">
+<a class="anchor" href="#required-attributes-16" aria-hidden="true"><span class="octicon octicon-link"></span></a>Required attributes:</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>label</td>
+      <td>string</td>
+      <td>Label</td>
+    </tr>
+    <tr>
+      <td>dialog_tabs</td>
+      <td>array</td>
+      <td>Dialog content - array of dialog tabs</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="optional-attributes-15">
+<a class="anchor" href="#optional-attributes-15" aria-hidden="true"><span class="octicon octicon-link"></span></a>Optional attributes:</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>description</td>
+      <td>string</td>
+      <td>Description</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="tag-attributes">
+<a class="anchor" href="#tag-attributes" aria-hidden="true"><span class="octicon octicon-link"></span></a>Tag Attributes</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/tags
+</code></pre></div></div>
+
+<h4 id="required-attributes-17">
+<a class="anchor" href="#required-attributes-17" aria-hidden="true"><span class="octicon octicon-link"></span></a>Required attributes:</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>name</td>
+      <td>string</td>
+      <td>Name of tag</td>
+    </tr>
+    <tr>
+      <td>description</td>
+      <td>string</td>
+      <td>Description of tag</td>
+    </tr>
+    <tr>
+      <td>category</td>
+      <td>hash</td>
+      <td>Category identifier for which the tag is getting added to, requires an <strong>href</strong>, <strong>id</strong> or <strong>name</strong> attribute in the hash</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Note:</strong></p>
+
+<p>When adding with a <strong>create</strong> action on the tags subcollection of the category via /api/categories/:id/tags, the category should not be specified in the resource.</p>
+
+<h3 id="tenant-attributes">
+<a class="anchor" href="#tenant-attributes" aria-hidden="true"><span class="octicon octicon-link"></span></a>Tenant Attributes</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/tenants
+</code></pre></div></div>
+
+<h4 id="required-attributes-18">
+<a class="anchor" href="#required-attributes-18" aria-hidden="true"><span class="octicon octicon-link"></span></a>Required attributes:</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>name</td>
+      <td>string</td>
+      <td>Name of Tenant</td>
+    </tr>
+    <tr>
+      <td>parent</td>
+      <td>hash</td>
+      <td>Parent tenant identifier for which the sub-tenant is getting added to, requires an <strong>href</strong> or <strong>id</strong> attribute in the hash</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="optional-attributes-16">
+<a class="anchor" href="#optional-attributes-16" aria-hidden="true"><span class="octicon octicon-link"></span></a>Optional attributes:</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>description</td>
+      <td>string</td>
+      <td>Description of Tenant</td>
+    </tr>
+    <tr>
+      <td>domain</td>
+      <td>string</td>
+      <td>Domain</td>
+    </tr>
+    <tr>
+      <td>logo_file_name</td>
+      <td>string</td>
+      <td>Logo file name, must be available via /uploads/<strong>logo_file_name</strong>
+</td>
+    </tr>
+    <tr>
+      <td>login_logo_file_name</td>
+      <td>string</td>
+      <td>Login Logo file name, must be available via /uploads/<strong>login_logo_file_name</strong>
+</td>
+    </tr>
+    <tr>
+      <td>login_text</td>
+      <td>string</td>
+      <td>Login text</td>
+    </tr>
+    <tr>
+      <td>subdomain</td>
+      <td>string</td>
+      <td>Subdomain</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="user-attributes">
+<a class="anchor" href="#user-attributes" aria-hidden="true"><span class="octicon octicon-link"></span></a>User Attributes</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/users
+</code></pre></div></div>
+
+<h4 id="required-attributes-19">
+<a class="anchor" href="#required-attributes-19" aria-hidden="true"><span class="octicon octicon-link"></span></a>Required attributes:</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>userid</td>
+      <td>string</td>
+      <td>Username</td>
+    </tr>
+    <tr>
+      <td>password</td>
+      <td>string</td>
+      <td>Password</td>
+    </tr>
+    <tr>
+      <td>name</td>
+      <td>string</td>
+      <td>Full Name</td>
+    </tr>
+    <tr>
+      <td>group</td>
+      <td>hash</td>
+      <td>Group the user belongs to, requires a <strong>description</strong>, <strong>href</strong> or <strong>id</strong> attribute in the hash</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="optional-attributes-17">
+<a class="anchor" href="#optional-attributes-17" aria-hidden="true"><span class="octicon octicon-link"></span></a>Optional attributes:</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>email</td>
+      <td>string</td>
+      <td>E-mail Address</td>
+    </tr>
+  </tbody>
+</table>
+

@@ -1,0 +1,106 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#collection-filtering">Collection Filtering</a></li>
+</ul><h2 id="collection-filtering">
+<a class="anchor" href="#collection-filtering" aria-hidden="true"><span class="octicon octicon-link"></span></a>Collection Filtering</h2>
+
+<p>When querying collections, filters can be specified by providing one or
+more filter[]=…​ parameter.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/:collection?filter[]=...&amp;filter[]=...&amp;filter[]=...
+</code></pre></div></div>
+
+<p>Syntax for a filter is as follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>filter[]=attribute op value
+</code></pre></div></div>
+
+<p>By default, filters are logically <em>anded</em> together, for a logical or,
+prefix the attribute with <em>or</em> as follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>filter[]=or attribute op value
+</code></pre></div></div>
+
+<p>Where op supports the following operators:</p>
+
+<table>
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 60%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Operator</th>
+<th>Description</th>
+<th>Operands</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><p>=</p></td>
+<td><p>Equality</p></td>
+<td>
+<p>Numeric or string. For String, supports % or * as wildcard</p>
+<p>NULL or nil can also be specified instead of quoted string</p>
+</td>
+</tr>
+<tr class="even">
+<td><p>!=</p></td>
+<td><p>Inequality</p></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><p>&lt;</p></td>
+<td><p>Less Than</p></td>
+<td><p>Numeric</p></td>
+</tr>
+<tr class="even">
+<td><p>&lt;=</p></td>
+<td><p>Less Than or Equal</p></td>
+<td><p>Numeric</p></td>
+</tr>
+<tr class="odd">
+<td><p>&gt;=</p></td>
+<td><p>Greater Than or Equal</p></td>
+<td><p>Numeric</p></td>
+</tr>
+<tr class="even">
+<td><p>&gt;</p></td>
+<td><p>Greater Than</p></td>
+<td><p>Numeric</p></td>
+</tr>
+</tbody>
+</table>
+
+<p>When strings, value to be quoted in single or double quotes. When
+datetimes, only strict comparison operators are supported.</p>
+
+<p>Example Query VMs named sample*, created_on &gt; 2019-09-01, and return
+name and vendor</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/vms?expand=resources&amp;attributes=name,vendor&amp;filter[]=created_on&gt;2019-09-01&amp;filter[]=name='sample%'
+</code></pre></div></div>
+
+<p>Example Query looking for services that are retired but have an
+unspecified service_id</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/services?expand=resources&amp;attributes=retired&amp;filter[]=service_id=nil&amp;filter[]=retired=true
+</code></pre></div></div>
+
+<p>Attributes specified via the filter[] parameter can include virtual
+attributes, including one level association of the virtual attribute as
+follows:</p>
+
+<p>The HTTP <strong>OPTIONS</strong> request can be used on a collection to display all
+of the collection specific metadata, including the available virtual
+attributes. For more information please refer to the <a href="../appendices/collection_metadata.html">Collection
+Metadata</a> page.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/vms?attributes=name,vendor,hardware&amp;filter[]=vendor='vmware'&amp;filter[]=hardware.memory_mb&gt;=8192
+</code></pre></div></div>
+
+<p>Here filtering on the virtual attribute <em>hardware</em> including the one
+level association <em>memory_mb</em> off hardware.</p>
+

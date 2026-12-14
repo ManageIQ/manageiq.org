@@ -1,0 +1,589 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h1"><a href="#self-service-user-interface-guide">Self Service User Interface Guide</a></li>
+<li class="toc-entry toc-h1"><a href="#manageiq-self-service">ManageIQ Self Service</a>
+<ul>
+<li class="toc-entry toc-h2"><a href="#accessing-the-self-service-user-interface">Accessing the Self Service User Interface</a></li>
+<li class="toc-entry toc-h2"><a href="#navigating-the-self-service-user-interface">Navigating the Self Service User Interface</a></li>
+<li class="toc-entry toc-h2"><a href="#dashboard-tab">Dashboard Tab</a></li>
+<li class="toc-entry toc-h2"><a href="#my-services-tab">My Services Tab</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#setting-a-retirement-date-for-a-service">Setting a Retirement Date for a Service</a></li>
+<li class="toc-entry toc-h3"><a href="#retiring-a-service">Retiring a Service</a></li>
+<li class="toc-entry toc-h3"><a href="#setting-ownership-of-a-service">Setting Ownership of a Service</a></li>
+<li class="toc-entry toc-h3"><a href="#adding-and-editing-tags">Adding and Editing Tags</a></li>
+<li class="toc-entry toc-h3"><a href="#removing-a-service">Removing a Service</a></li>
+<li class="toc-entry toc-h3"><a href="#editing-a-service">Editing a Service</a></li>
+<li class="toc-entry toc-h3"><a href="#controlling-virtual-machine-power-states">Controlling Virtual Machine Power States</a></li>
+<li class="toc-entry toc-h3"><a href="#creating-virtual-machine-snapshots">Creating Virtual Machine Snapshots</a></li>
+<li class="toc-entry toc-h3"><a href="#viewing-virtual-machine-snapshots">Viewing Virtual Machine Snapshots</a></li>
+<li class="toc-entry toc-h3"><a href="#accessing-the-virtual-machine-console">Accessing the Virtual Machine Console</a></li>
+<li class="toc-entry toc-h3"><a href="#web-console-cockpit-integration">Web Console (Cockpit) Integration</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#accessing-the-web-console">Accessing the Web Console</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#my-orders-tab">My Orders Tab</a></li>
+<li class="toc-entry toc-h2"><a href="#service-catalog-tab">Service Catalog Tab</a></li>
+</ul>
+</li>
+</ul><h1 id="self-service-user-interface-guide">
+<a class="anchor" href="#self-service-user-interface-guide" aria-hidden="true"><span class="octicon octicon-link"></span></a>Self Service User Interface Guide</h1>
+
+<h1 id="manageiq-self-service">
+<a class="anchor" href="#manageiq-self-service" aria-hidden="true"><span class="octicon octicon-link"></span></a>ManageIQ Self Service</h1>
+
+<p>ManageIQ Self Service is a web-based graphical user interface for
+ordering and managing IT service requests. You can enable self-service
+tenant end users, who can easily access their services, track requests,
+and manage their accounts using the Self Service user interface (SSUI),
+which has widgets, dashboard controls and feedback. The Self Service
+user interface supports role-based access control (RBAC) of menus and
+features, similar to in the full administrative user interface.</p>
+
+<p><strong>Note:</strong></p>
+
+<p>All catalog items, dialogs, buttons, icons among other items must be
+configured in the full administrative user interface before they are
+available to users in the Self Service user interface.</p>
+
+<h2 id="accessing-the-self-service-user-interface">
+<a class="anchor" href="#accessing-the-self-service-user-interface" aria-hidden="true"><span class="octicon octicon-link"></span></a>Accessing the Self Service User Interface</h2>
+
+<p>The Self Service user interface is running by default and does not need
+to be started or configured. To access the Self Service user interface,
+you must know the host name (or IP address) of the appliance, and the
+login credentials.</p>
+
+<p>Self Service URL:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>https://HOSTNAME/ui/service/
+</code></pre></div></div>
+
+<p><img src="../images/ssui-login-nb.png" alt="Self Service Login Screen"></p>
+
+<p>You can choose your preferred language for the Self Service user
+interface from the options in the <strong>Language</strong> list available on the
+login screen. The following languages are supported:</p>
+
+<ul>
+  <li>
+    <p>English</p>
+  </li>
+  <li>
+    <p>Español (Spanish)</p>
+  </li>
+  <li>
+    <p>Français (French)</p>
+  </li>
+  <li>
+    <p>日本語 (Japanese)</p>
+  </li>
+  <li>
+    <p>한국어 (Korean)</p>
+  </li>
+  <li>
+    <p>Nederlands (Dutch)</p>
+  </li>
+  <li>
+    <p>Português (Portuguese)</p>
+  </li>
+  <li>
+    <p>Português do Brasil (Brazilian Portuguese)</p>
+  </li>
+  <li>
+    <p>简体中文 (Simplified Chinese)</p>
+  </li>
+  <li>
+    <p>Traditional Chinese</p>
+  </li>
+</ul>
+
+<p>Additionally, the <em>User Default</em> and <em>Browser Default</em> options default
+to the language already set by the user or browser respectively.</p>
+
+<h2 id="navigating-the-self-service-user-interface">
+<a class="anchor" href="#navigating-the-self-service-user-interface" aria-hidden="true"><span class="octicon octicon-link"></span></a>Navigating the Self Service User Interface</h2>
+
+<p>The Self Service user interface has a slideout navigation menu on the left that can be minimized by clicking the menu icon (≡), like in the full administrative user interface. The slideout navigation menu comprises of the following tabs:</p>
+
+<ul>
+  <li>
+    <p><strong>Dashboard</strong></p>
+  </li>
+  <li>
+    <p><strong>My Services</strong></p>
+  </li>
+  <li>
+    <p><strong>My Orders</strong></p>
+  </li>
+  <li>
+    <p><strong>Service Catalogs</strong></p>
+  </li>
+</ul>
+
+<p>The menu bar that runs along the top of the user interface contains several options including a shopping cart, notifications feature, full administrative user interface option, and a help option. Besides that,
+you can see the current logged in LDAP user, for example,
+<strong>Administrator</strong>.</p>
+
+<p><img src="../images/ssui-menu-bar.png" alt="Top Menu Bar"></p>
+
+<ul>
+  <li>
+    <p>Shopping Cart
+Click the shopping cart icon to view services that are available to order, manage your cart as required, and order all services at one time. You can read more about the shopping cart model adopted in the
+Self Service user interface under <a href="#service-catalog-tab">???</a>.</p>
+  </li>
+  <li>
+    <p>Notifications
+The Self Service user interface has introduced a new notifications feature that displays messages generated by the system for various events, such adding services to the shopping cart, ordering
+services, provisioning, service power operations, and so on. Click the bell icon to open or close the <strong>Notifications</strong> drawer, which shows various notification events. You can click the double arrows
+(<img src="../images/ssui_doublearrows_icon.png" alt="Double Arrows Icon">) located on the upper-left of the <strong>Notifications</strong> drawer to expand or contract the size of the <strong>Notifications</strong> screen as required.</p>
+  </li>
+  <li>
+    <p>Administration User Interface Link Clicking the menu icon (<img src="../images/ssui-administration-ui-icon.png" alt="Administration UI icon">) shows the <strong>Administration UI</strong> link, which when clicked, takes you to the full administrative user interface login page in a new window or tab of your web browser.</p>
+  </li>
+  <li>
+    <p>Help
+Click the help icon to access the options to open <strong>Documentation</strong>,
+<strong>Red Hat Customer Portal</strong>, and <strong>About</strong>. Click <strong>About</strong> to see information about your Self Service environment, such as the logged in user name and role, the browser details, and importantly, the Self Service user interface version number, which can be useful for support purposes.</p>
+  </li>
+</ul>
+
+<p><strong>Note:</strong></p>
+
+<p>The resources linked to in the help icon will be, by default, the ones listed above. System administrators can change them to other resources as required for the logged in user.</p>
+
+<ul>
+  <li>Role-Based Access Control
+The Self Service user interface supports role-based access control of menus and features. If you are a member of multiple user groups, you can change the acting group by navigating to <strong><em>Administrator</em></strong>
+    <blockquote>
+      <p><strong>Change Group</strong>, then select the new group from the available options in the list.</p>
+    </blockquote>
+  </li>
+  <li>Switch Language
+Although you can set your preferred language for the user interface from the login screen itself, you can switch to a different language than what is currently set also by navigating to <strong><em>Administrator</em></strong>
+    <blockquote>
+      <p><strong>Switch Language</strong> within the Self Service user interface.</p>
+    </blockquote>
+  </li>
+</ul>
+
+<h2 id="dashboard-tab">
+<a class="anchor" href="#dashboard-tab" aria-hidden="true"><span class="octicon octicon-link"></span></a>Dashboard Tab</h2>
+
+<p>Once you log in to the Self Service user interface, you will see the
+dashboard screen by default. The <strong>Dashboard</strong> tab provides a quick
+summary of the services available, requests made, and their statuses as
+below:</p>
+
+<ul>
+  <li>
+    <p>Total Services</p>
+  </li>
+  <li>
+    <p>Current Services</p>
+  </li>
+  <li>
+    <p>Services Retiring Soon</p>
+  </li>
+  <li>
+    <p>Retired Services</p>
+  </li>
+  <li>
+    <p>Total Requests</p>
+  </li>
+  <li>
+    <p>Pending Requests</p>
+  </li>
+  <li>
+    <p>Approved Requests</p>
+  </li>
+  <li>
+    <p>Denied Requests</p>
+  </li>
+</ul>
+
+<p><img src="../images/sui-dashboard.png" alt="Dashboard Tab"></p>
+
+<ul>
+  <li>Monthly Charges - This Month To Date
+The Self Service user interface has added basic support for
+displaying monthly chargeback data of the computing and storage cost
+for the use of resources, in the currencies supported by the full
+administrative user interface. This provides a quick summary of
+where you are from cost standpoint to that point in the month. For
+more information about configuring chargeback rates in the full
+administrative user interface and how ManageIQ calculates
+chargeback costs, see
+<a href="../monitoring_alerts_and_reporting/index.html#chargeback">Chargeback</a>
+in the <em>Monitoring, Alerts, and Reporting</em> guide.</li>
+</ul>
+
+<p><strong>Note:</strong></p>
+
+<p>If you are on the first day of the month, there can be no data yet
+therefore resulting in zero dollar amount. Also, if you have a lot of
+data, it might not have rolled into the new month yet, resulting in no
+data and dollar amount for month to date.</p>
+
+<h2 id="my-services-tab">
+<a class="anchor" href="#my-services-tab" aria-hidden="true"><span class="octicon octicon-link"></span></a>My Services Tab</h2>
+
+<p>The <strong>My Services</strong> tab lists all service requests individually with a summary of information associated with each service, including the <strong>Service Name</strong>, its current <strong>Power State</strong> represented by an icon, <strong>Number of VMs</strong>, <strong>Owner</strong>, date <strong>Created</strong>, and <strong>Retires</strong> date. Additionally, you can see the chargeback cost per service for a virtual machine’s month-to-date usage. You can filter or sort services by those entities, and by <strong>Relative Cost</strong>.</p>
+
+<p>On the same screen, you have the option to edit the service name and description, edit tags, set ownership, retire the service now or at a later date, or remove the service by clicking more options <em>(represented by three dots)</em> next to the service. You also have options to perform power operations, that is start, stop, or suspend, at the service level. You can choose to click on a service where you can perform all of these actions at the service level using the designated buttons located at the top of the screen, as well as access the virtual machine dashboard, manage snapshots, and open the virtual machine and web console from under the <strong>Resources</strong> section. You can also control power operations and life cycle of virtual machine resources via more options
+<em>(represented by three dots)</em>.</p>
+
+<p><img src="../images/ssui-my-services.png" alt="ssui my services"></p>
+
+<p><img src="../images/ssui-my-service-details.png" alt="ssui my service details"></p>
+
+<p><strong>Virtual Machine Dashboard:.</strong></p>
+
+<p>From the <strong>My Services</strong> screen, click on a service and then on the virtual machine name or <strong>View Details</strong> under more options <em>(represented by three dots)</em> to access the virtual machine dashboard.
+The dashboard displays the following information about the virtual machine resource:</p>
+
+<ul>
+  <li>
+    <p>Compliance</p>
+  </li>
+  <li>
+    <p>Retirement</p>
+  </li>
+  <li>
+    <p>Snapshots</p>
+  </li>
+  <li>
+    <p>Timeline of power events</p>
+  </li>
+  <li>
+    <p>Utilization of CPU, Memory, and Storage</p>
+  </li>
+  <li>
+    <p>Smart State analysis</p>
+  </li>
+  <li>
+    <p>Tags</p>
+  </li>
+  <li>
+    <p>Custom attributes</p>
+  </li>
+  <li>
+    <p>Disk usage</p>
+  </li>
+</ul>
+
+<p>Additionally, you can also control the virtual machine power operations, and manage snapshots from the dashboard. A snapshot is a copy of the virtual machine’s disk file (VMDK) that captures the entire state of the
+virtual machine at a point in time.</p>
+
+<h3 id="setting-a-retirement-date-for-a-service">
+<a class="anchor" href="#setting-a-retirement-date-for-a-service" aria-hidden="true"><span class="octicon octicon-link"></span></a>Setting a Retirement Date for a Service</h3>
+
+<p>Follow this procedure to schedule retirement for a service at a later date. For retiring a service immediately, see <a href="#retiring-service">Retiring a Service</a>.</p>
+
+<ol>
+  <li>
+    <p>From the <strong>Services</strong> screen, click on the required service you want to schedule retirement for.</p>
+  </li>
+  <li>
+    <p>Click the <img src="../images/ssui-retirement-button.png" alt="Service Retire Button"> button located on the
+upper-right corner of the screen, then select <strong>Set Retirement Dates</strong>. The <strong>Schedule Service Retirement</strong> window will appear. <img src="../images/ssui-schedule-service-retirement.png" alt="ssui schedule service retirement"></p>
+  </li>
+  <li>
+    <p>Set the <strong>Retirement Date</strong>.</p>
+  </li>
+  <li>
+    <p>Select the <strong>Retirement Warning</strong> from the list.</p>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+<h3 id="retiring-a-service">
+<a class="anchor" href="#retiring-a-service" aria-hidden="true"><span class="octicon octicon-link"></span></a>Retiring a Service</h3>
+
+<p>Follow this procedure to retire a service immediately. For retiring a service at a later date, see <a href="#schedule-retirement">Setting a Retirement Date for a Service</a>.</p>
+
+<ol>
+  <li>
+    <p>From the <strong>Services</strong> screen, click on the service you want to retire now.</p>
+  </li>
+  <li>
+    <p>Click the <img src="../images/ssui-retirement-button.png" alt="Service Retire Button"> button located on the
+upper right corner of the screen, then select <strong>Retire</strong>. The <strong>Retire Service Now</strong> window will appear to confirm your action.
+<img src="../images/ssui-retire-service-now.png" alt="ssui retire service now"></p>
+  </li>
+  <li>
+    <p>Click <strong>Yes, Retire Service Now</strong>.</p>
+  </li>
+</ol>
+
+<h3 id="setting-ownership-of-a-service">
+<a class="anchor" href="#setting-ownership-of-a-service" aria-hidden="true"><span class="octicon octicon-link"></span></a>Setting Ownership of a Service</h3>
+
+<p>Follow this procedure to set ownership of a service.</p>
+
+<ol>
+  <li>
+    <p>From the <strong>Services</strong> screen, click on the more options button next to the service you want set ownership for, then click <strong>Set Ownership</strong>. Alternatively, click on the service. Click the <img src="../images/ssui-service-settings-button.png" alt="ssui service settings button">
+button located on the upper-right corner of the screen, then select <strong>Set Ownership</strong>. <img src="../images/ssui-set-service-ownership.png" alt="ssui set service ownership"></p>
+  </li>
+  <li>
+    <p>Select an owner from the list.</p>
+  </li>
+  <li>
+    <p>Select a group from the list.</p>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+<h3 id="adding-and-editing-tags">
+<a class="anchor" href="#adding-and-editing-tags" aria-hidden="true"><span class="octicon octicon-link"></span></a>Adding and Editing Tags</h3>
+
+<p>Follow this procedure to add or edit tags for a service.</p>
+
+<ol>
+  <li>
+    <p>From the <strong>Services</strong> screen, click on more options next to the service you want add or edit tags for, then click <strong>Edit Tags</strong>. Alternatively, click on the service. Click the <img src="../images/ssui-edit-tags-button.png" alt="ssui edit tags button"> button located on the
+upper-right corner of the screen, then select <strong>Edit Tags</strong>. <img src="../images/ssui-add-edit-tags.png" alt="ssui add edit tags"></p>
+  </li>
+  <li>
+    <p>To add a tag, select the tag category and value from the lists, then click the blue plus (+) sign as shown in the screen capture.</p>
+  </li>
+  <li>
+    <p>To edit tags, simply change the value assigned to a category, or click on the cross sign in the tag to delete an existing tag.</p>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+<h3 id="removing-a-service">
+<a class="anchor" href="#removing-a-service" aria-hidden="true"><span class="octicon octicon-link"></span></a>Removing a Service</h3>
+
+<p>Follow this procedure to remove a service.</p>
+
+<ol>
+  <li>
+    <p>From the <strong>Services</strong> screen, click on more options next to the service you want to remove, then click <strong>Remove</strong>. Alternatively, click on the service. Click the <img src="../images/ssui-service-settings-button.png" alt="ssui service settings button"> button located on the upper-right corner of the screen, then select <strong>Remove</strong>. A confirmation window appears.</p>
+  </li>
+  <li>
+    <p>Click <strong>Yes, Remove Service</strong>.</p>
+  </li>
+</ol>
+
+<h3 id="editing-a-service">
+<a class="anchor" href="#editing-a-service" aria-hidden="true"><span class="octicon octicon-link"></span></a>Editing a Service</h3>
+
+<p>Follow this procedure to edit the name and description of a service.</p>
+
+<ol>
+  <li>
+    <p>From the <strong>My Services</strong> screen, click on more options next to the service you want to edit, then click <strong>Edit</strong>. Alternatively, click on the service. Click the <img src="../images/ssui-service-settings-button.png" alt="ssui service settings button"> button located on the upper-right corner of the screen, then select <strong>Edit</strong>. An <strong>Edit Service</strong> screen appears.</p>
+  </li>
+  <li>
+    <p>Edit the name and description of the service as required. <img src="../images/ssui-edit-service.png" alt="ssui edit service"></p>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+<h3 id="controlling-virtual-machine-power-states">
+<a class="anchor" href="#controlling-virtual-machine-power-states" aria-hidden="true"><span class="octicon octicon-link"></span></a>Controlling Virtual Machine Power States</h3>
+
+<p>Follow this procedure to perform power operations on virtual machines, such as start, stop, or suspend, depending on the current state of the virtual machine.</p>
+
+<ol>
+  <li>
+    <p>From the <strong>My Services</strong> screen, click on the required service.</p>
+  </li>
+  <li>
+    <p>Under <strong>Resources</strong>, click more options <em>(represented by three dots)</em> where you have the option to start, stop, or suspend the virtual machine. Alternatively, click on the virtual machine name to see more details about the resource, including the <strong>Power Operations</strong> button.</p>
+  </li>
+</ol>
+
+<h3 id="creating-virtual-machine-snapshots">
+<a class="anchor" href="#creating-virtual-machine-snapshots" aria-hidden="true"><span class="octicon octicon-link"></span></a>Creating Virtual Machine Snapshots</h3>
+
+<p>To create a snapshot from the Services screen:</p>
+
+<ol>
+  <li>
+    <p>From the <strong>My Services</strong> screen, click on the service associated with the virtual machine you want to create a snapshot for.</p>
+  </li>
+  <li>
+    <p>In <strong>Resources</strong>, click <strong>Snapshots</strong> next to the virtual machine you want to create a snapshot for, then select <strong>Create</strong> to create a snapshot. The <strong>Create Snapshot</strong> window appears.</p>
+  </li>
+  <li>
+    <p>Enter a name for the snapshot.</p>
+  </li>
+  <li>
+    <p>Optional: Select <strong>Memory</strong> if you want to capture the state of the virtual machine’s memory.</p>
+  </li>
+  <li>
+    <p>Optional: Enter a <strong>Description</strong>.</p>
+  </li>
+  <li>
+    <p>Click <strong>Create</strong>.</p>
+  </li>
+</ol>
+
+<p>To create a snapshot from the Resources screen:</p>
+
+<ol>
+  <li>
+    <p>From the <strong>My Services</strong> screen, click on the service associated with the virtual machine you want to create a snapshot for.</p>
+  </li>
+  <li>
+    <p>In <strong>Resources</strong>, click on the virtual machine you want to create a snapshot for.</p>
+  </li>
+  <li>
+    <p>On the virtual machine dashboard, click the <strong>Snapshots</strong> button, then select <strong>Create</strong>. The <strong>Create Snapshot</strong> window appears.</p>
+  </li>
+  <li>
+    <p>Enter a name for the snapshot.</p>
+  </li>
+  <li>
+    <p>Optional: Select <strong>Memory</strong> if you want to capture the state of the virtual machine’s memory.</p>
+  </li>
+  <li>
+    <p>Optional: Enter a <strong>Description</strong>.</p>
+  </li>
+  <li>
+    <p>Click <strong>Create</strong>.</p>
+  </li>
+</ol>
+
+<h3 id="viewing-virtual-machine-snapshots">
+<a class="anchor" href="#viewing-virtual-machine-snapshots" aria-hidden="true"><span class="octicon octicon-link"></span></a>Viewing Virtual Machine Snapshots</h3>
+
+<ol>
+  <li>
+    <p>From the <strong>My Services</strong> screen, click on the service associated with the virtual machine you want to view snapshots for.</p>
+  </li>
+  <li>
+    <p>In <strong>Resources</strong>, click <strong>Snapshots</strong> next to the virtual machine and select <strong>View</strong> to view available snapshots. Alternatively, click on the virtual machine, then click <strong>Snapshots</strong> to view available snapshots.</p>
+  </li>
+</ol>
+
+<p><strong>Note:</strong></p>
+
+<p>You can revert or delete a snapshot only from the snapshot summary screen. To do so, navigate to <strong>Snapshots &gt; View</strong>, click more options <em>(represented by three dots)</em> next to the snapshot you want to revert or delete, and then click <strong>Revert</strong> or <strong>Delete</strong> as required.
+Revert returns a virtual machine to a previous state when you took the snapshot.</p>
+
+<h3 id="accessing-the-virtual-machine-console">
+<a class="anchor" href="#accessing-the-virtual-machine-console" aria-hidden="true"><span class="octicon octicon-link"></span></a>Accessing the Virtual Machine Console</h3>
+
+<p>Follow this procedure to open a console window to the virtual machine. The console is the remote control system that enables you to interact directly with your virtual machines.</p>
+
+<ol>
+  <li>
+    <p>From the <strong>Services</strong> screen, click on the required service.</p>
+  </li>
+  <li>
+    <p>In <strong>Resources</strong>, click the <img src="../images/ssui-access-button.png" alt="Access Button"> button next to the virtual
+ machine and select <strong>VM Console</strong>.</p>
+  </li>
+</ol>
+
+<p>The virtual machine console will open in a new window of your web browser. Note that you may have to enable the pop-up settings in your browser to access the console.</p>
+
+<h3 id="web-console-cockpit-integration">
+<a class="anchor" href="#web-console-cockpit-integration" aria-hidden="true"><span class="octicon octicon-link"></span></a>Web Console (Cockpit) Integration</h3>
+
+<p>The Web console (Cockpit) is an interactive Linux server administrative interface. You can perform simple administration tasks such as starting
+containers, storage administration, network configuration, and inspecting logs. While Cockpit allows you to monitor and administer several servers at the same time, your browser connects to a primary server that runs the Cockpit web service through which connections to
+additional servers can be established.</p>
+
+<p>The ManageIQ full administrative user interface and the Self Service user interface have enabled for users to access the Web console
+(Cockpit interface) for a given virtual machine.</p>
+
+<h4 id="accessing-the-web-console">
+<a class="anchor" href="#accessing-the-web-console" aria-hidden="true"><span class="octicon octicon-link"></span></a>Accessing the Web Console</h4>
+
+<p><strong>Note:</strong></p>
+
+<p>Launching of Cockpit requires as IP address for the virtual machine. It must be pre-configured and running on the virtual machine.</p>
+
+<p>You can open the Web console (Cockpit) for a virtual machine from the <img src="../images/ssui-access-button.png" alt="Access Button"> button.</p>
+
+<ol>
+  <li>
+    <p>From the <strong>My Services</strong> screen, click on the service associated with the virtual machine you want to open the Web console for.</p>
+  </li>
+  <li>
+    <p>In <strong>Resources</strong>, click <strong>Access</strong> next to the virtual machine and select <strong>Web Console</strong>. A notification will appear to show the Cockpit interface is loading.</p>
+  </li>
+  <li>
+    <p>The Cockpit interface for the virtual machine will open in a new browser window. If you get a security warning by the browser, you will need to add this connection to the security exceptions. Click <strong>Advanced → Add Exception → Confirm Security Exception</strong>. After that, you will see the login screen. <img src="../images/cockpit-login-nb.png" alt="Cockpit Login"></p>
+  </li>
+  <li>
+    <p>Once you have logged in, you will see the tabs for the dashboard and the individual machines added to Cockpit. <img src="../images/cockpit-ui-nb.png" alt="Cockpit UI"></p>
+  </li>
+</ol>
+
+<h2 id="my-orders-tab">
+<a class="anchor" href="#my-orders-tab" aria-hidden="true"><span class="octicon octicon-link"></span></a>My Orders Tab</h2>
+
+<p>The <strong>My Orders</strong> tab lists all shopping cart orders which contain
+service requests added from the <strong>Service Catalog</strong>.</p>
+
+<p>Click on the tab to see a summary of each order, including the order
+number, requester, order date, and the number of items. Click the arrow
+next to an order number to see more details such as the requests
+associated with the order, request ID, whether it is approved or denied,
+and the current state of the request. You can reorder a request by
+clicking the <strong>Reorder</strong> button, then enter the options associated with
+the order, and add to shopping cart. You can click on more options
+<em>(represented by three dots)</em> next to an order to <strong>Remove</strong> the order.</p>
+
+<p><img src="../images/sui-orders.png" alt="Orders Tab"></p>
+
+<h2 id="service-catalog-tab">
+<a class="anchor" href="#service-catalog-tab" aria-hidden="true"><span class="octicon octicon-link"></span></a>Service Catalog Tab</h2>
+
+<p>The <strong>Service Catalog</strong> tab lists all service catalog items, displayed
+as tiles. These items must be configured on the administrative user
+interface before they will be accessible to the user here. You can
+filter or sort the service catalog items by <strong>Name</strong>, <strong>Description</strong>
+and <strong>Catalog Name</strong>.</p>
+
+<p><img src="../images/ssui-service-catalog-nb.png" alt="Service Catalog"></p>
+
+<p>Click on a service to go to the page where you can enter the requested
+information in the dialog fields under <strong>Service and VM Name</strong> and <strong>VM
+Characteristics</strong> associated with the service. Note that there is now an
+ability to add dynamic dialog elements within the Self Service user
+interface, meaning you can include a particular dialog field where
+ManageIQ will communicate to the instance and method, obtain the
+required information, and enter the value in the field dynamically.
+After you have entered all information in the dialog fields, click <strong>Add
+to Shopping Cart</strong>.</p>
+
+<p><strong>Shopping Cart:</strong></p>
+
+<p>The Self Service user interface has adopted a shopping cart model for
+ordering services, instead of ordering them individually. Click on the
+shopping cart icon at the top to view all services added to the shopping
+cart that are available to order. You can delete a particular service
+from the cart if required, and order the services in the cart all at one
+time. Or, you can even choose to clear all the services in the cart and
+exit.</p>
+
+<p><img src="../images/ssui-shopping-cart-nb.png" alt="Shopping Cart"></p>
+
+<p>If you click <strong>Add to Shopping Cart</strong> for the same item, you will see a
+pop up window alerting you that there is an identical item in the cart
+but if you want to add it anyway.</p>
+
+<p><img src="../images/ssui_duplicate_item.png" alt="Duplicate Item in the Shopping Cart"></p>
+
+

@@ -1,0 +1,37 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h3"><a href="#order-a-service-template">Order a Service Template</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#request">Request:</a></li>
+<li class="toc-entry toc-h4"><a href="#response">Response:</a></li>
+</ul>
+</li>
+</ul><h3 id="order-a-service-template">
+<a class="anchor" href="#order-a-service-template" aria-hidden="true"><span class="octicon octicon-link"></span></a>Order a Service Template</h3>
+
+<h4 id="request">
+<a class="anchor" href="#request" aria-hidden="true"><span class="octicon octicon-link"></span></a>Request:</h4>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/service_catalogs/:c_id/service_templates/:s_id
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"order"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"field1"</span><span class="p">:</span><span class="w"> </span><span class="s2">"field 1 value"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"field2"</span><span class="p">:</span><span class="w"> </span><span class="s2">"field 2 value"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="response">
+<a class="anchor" href="#response" aria-hidden="true"><span class="octicon octicon-link"></span></a>Response:</h4>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/api/service_requests/:id"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"approval_state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pending_approval"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"requester_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;requester name&gt;"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"request_state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pending"</span><span class="p">,</span><span class="w">
+  </span><span class="err">...</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+

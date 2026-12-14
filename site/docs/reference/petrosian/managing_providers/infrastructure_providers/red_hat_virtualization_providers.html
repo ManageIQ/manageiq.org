@@ -1,0 +1,215 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h1"><a href="#red-hat-virtualization-providers">Red Hat Virtualization Providers</a>
+<ul>
+<li class="toc-entry toc-h2"><a href="#enabling-red-hat-virtualization-capacity-and-utilization-data-collection">Enabling Red Hat Virtualization Capacity and Utilization Data Collection</a></li>
+<li class="toc-entry toc-h2"><a href="#adding-a-red-hat-virtualization-provider">Adding a Red Hat Virtualization Provider</a></li>
+<li class="toc-entry toc-h2"><a href="#authenticating-red-hat-virtualization-hosts">Authenticating Red Hat Virtualization Hosts</a></li>
+</ul>
+</li>
+</ul><h1 id="red-hat-virtualization-providers">
+<a class="anchor" href="#red-hat-virtualization-providers" aria-hidden="true"><span class="octicon octicon-link"></span></a>Red Hat Virtualization Providers</h1>
+
+<p>To use a Red Hat Virtualization provider, add it to the appliance and
+authenticate its hosts. You can also configure capacity and utilization
+data collection to help track usage and find common issues.</p>
+
+<h2 id="enabling-red-hat-virtualization-capacity-and-utilization-data-collection">
+<a class="anchor" href="#enabling-red-hat-virtualization-capacity-and-utilization-data-collection" aria-hidden="true"><span class="octicon octicon-link"></span></a>Enabling Red Hat Virtualization Capacity and Utilization Data Collection</h2>
+
+<p>Configure the following to collect capacity and utilization data from a Red Hat Virtualization provider:</p>
+
+<ul>
+  <li>
+    <p>In ManageIQ, enable the capacity and utilization server roles from the settings menu, in menu:Configuration[Server&gt; Server Control]. For more information on capacity and utilization collection, see <a href="../../deployment_planning_guide/index.html#assigning-the-capacity-and-utilization-server-roles">Assigning the Capacity and Utilization Server Roles</a> in the <em>Deployment Planning Guide</em>.</p>
+  </li>
+  <li>
+    <p>For information on selecting clusters and datastores used to collect data, see <a href="../../deployment_planning_guide/index.html#capacity-and-utilization-data-collected">Capacity and Utilization Data Collected</a> in the <em>General Configuration Guide</em>.</p>
+  </li>
+  <li>
+    <p>In your Red Hat Virtualization environment, install the Data
+Warehouse and Reports components, and create a ManageIQ user in the Data Warehouse database:</p>
+
+    <ul>
+      <li>
+        <p>To install the Data Warehouse and Reports components in a Red Hat Virtualization environment, see the <a href="https://access.redhat.com/documentation/en-us/red_hat_virtualization/4.1/html/data_warehouse_guide/">Data Warehouse Guide</a>.</p>
+      </li>
+      <li>
+        <p>To create a ManageIQ user in the Data Warehouse database, see <a href="../../deployment_planning_guide/index.html#data-collection-for-red-hat-virtualization">Data Collection for Red Hat Enterprise Virtualization</a> in the <em>Deployment Planning Guide</em>.</p>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<h2 id="adding-a-red-hat-virtualization-provider">
+<a class="anchor" href="#adding-a-red-hat-virtualization-provider" aria-hidden="true"><span class="octicon octicon-link"></span></a>Adding a Red Hat Virtualization Provider</h2>
+
+<p>After initial installation and creation of a ManageIQ
+environment, add a Red Hat Virtualization provider to the appliance.</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Compute &gt; Infrastructure &gt; Providers</strong>.</p>
+  </li>
+  <li>
+    <p>Click <strong>Configuration</strong>, then
+click <img src="../../images/1862.png" alt="Add a New Infrastructure Provider"> <strong>Add a New Infrastructure Provider</strong>.</p>
+  </li>
+  <li>
+    <p>Select <strong>Red Hat Virtualization</strong> from the <strong>Type</strong> list.</p>
+  </li>
+  <li>
+    <p>Enter a <strong>Name</strong> for the provider.</p>
+  </li>
+  <li>
+    <p>Select the appropriate <strong>Zone</strong> for the provider. If you do not specify a zone, it is set to <strong>default</strong>.</p>
+  </li>
+  <li>
+    <p>Under <strong>Endpoints</strong> in the <strong>Default</strong> tab, configure the following:</p>
+
+    <ul>
+      <li>
+        <p>Enter the <strong>Hostname</strong> or IPv4 or IPv6 address of the Red Hat Virtualization Manager.</p>
+
+        <p><strong>Important:</strong></p>
+
+        <p>The <strong>Hostname</strong> must be a unique fully qualified domain name.</p>
+      </li>
+      <li>
+        <p>Select <strong>Verify</strong> or <strong>Do not verify</strong> for <strong>SSL Verification</strong> to specify whether to authenticate securely to the provider using SSL.</p>
+
+        <ul>
+          <li>If you select <strong>Verify</strong> for <strong>SSL Verification</strong>, you can either paste a custom certificate in the <strong>Trusted CA Certificates</strong> field in PEM format, or leave the <strong>Trusted CA Certificates</strong> field empty if your Red Hat Virtualization provider has a trusted Certificate Authority.</li>
+        </ul>
+      </li>
+      <li>
+        <p>Enter the <strong>API Port</strong> if your provider uses a non-standard port for access.</p>
+      </li>
+      <li>
+        <p>Provide the login credentials for the Red Hat Virtualization administrative user:</p>
+
+        <ul>
+          <li>
+            <p>Enter the user name (formatted as <code class="language-plaintext highlighter-rouge">admin@internal</code>) in the <strong>Username</strong> field.</p>
+          </li>
+          <li>
+            <p>Enter the password in the <strong>Password</strong> field.</p>
+          </li>
+          <li>
+            <p>Click <strong>Validate</strong> to confirm ManageIQ can connect to the Red Hat Virtualization Manager.</p>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p>Under <strong>Endpoints</strong> in the <strong>Metrics</strong> tab, you can configure capacity and utilization metrics collection by providing login credentials for the ManageIQ user of the Red Hat Virtualization Data Warehouse database. You can also configure this later by editing the provider. Configure the following in the <strong>Metrics</strong> tab:</p>
+
+    <p><strong>Important</strong></p>
+
+    <p>To collect capacity and utilization data from a Red Hat Virtualization provider, the capacity and utilization server roles must be enabled in ManageIQ. The Red Hat Virtualization environment must also contain the Data Warehouse and Reports components and a ManageIQ user. Specific clusters, hosts, and datastores can also be configured for
+collection. See <a href="#enabling-red-hat-virtualization-capacity-and-utilization-data-collection">Enabling Red Hat Virtualization Capacity and Utilization Data Collection</a> for configuration details.</p>
+
+    <ul>
+      <li>
+        <p>Enter the database hostname or IPv4 or IPv6 address in <strong>Hostname</strong>.</p>
+      </li>
+      <li>
+        <p>Enter the <strong>API Port</strong> if your provider uses a non-standard port for access.</p>
+      </li>
+      <li>
+        <p>Enter the database user name in the <strong>Username</strong> field.</p>
+      </li>
+      <li>
+        <p>Enter the user password in the <strong>Password</strong> field.</p>
+      </li>
+      <li>
+        <p>Enter the <strong>Database Name</strong>.</p>
+      </li>
+      <li>
+        <p>Click <strong>Validate</strong> to confirm ManageIQ can connect to the database.</p>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p>Click <strong>Add</strong> to finish adding the Red Hat Virtualization provider.</p>
+  </li>
+</ol>
+
+<h2 id="authenticating-red-hat-virtualization-hosts">
+<a class="anchor" href="#authenticating-red-hat-virtualization-hosts" aria-hidden="true"><span class="octicon octicon-link"></span></a>Authenticating Red Hat Virtualization Hosts</h2>
+
+<p>After adding a Red Hat Virtualization infrastructure provider, you must
+authenticate its hosts to enable full functionality.</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Compute &gt; Infrastructure &gt; Providers</strong>.</p>
+  </li>
+  <li>
+    <p>Click on a provider to display its summary screen.</p>
+  </li>
+  <li>
+    <p>On the summary screen, click <strong>Hosts</strong> in the <strong>Relationships</strong>
+information box to display the hosts on that provider.</p>
+  </li>
+  <li>
+    <p>Select the hosts to authenticate. You can select all hosts using the
+<strong>Check All</strong> option.</p>
+  </li>
+  <li>
+    <p>Click <strong>Configuration</strong>.</p>
+  </li>
+  <li>
+    <p>Click <img src="../../images/1851.png" alt="Edit this item"> (<strong>Edit this item</strong>).</p>
+  </li>
+  <li>
+    <p>In the <strong>Credentials</strong> area, enter credentials for the following, as
+required:</p>
+
+    <ol>
+      <li>
+        <p><strong>Default</strong>: This field is mandatory. Users should have
+privileged access such as, root or administrator.</p>
+      </li>
+      <li>
+        <p><strong>Remote Login</strong>: Credentials for this field are required if SSH
+login is disabled for the <strong>Default</strong> account.</p>
+      </li>
+      <li>
+        <p><strong>Web Services</strong>: This tab is used for access to Web Services in
+Red Hat Virtualization.</p>
+      </li>
+      <li>
+        <p><strong>IPMI</strong>: This tab is used for access to IPMI.</p>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <p>Click <strong>Validate</strong>.</p>
+  </li>
+  <li>
+    <p>If editing multiple hosts:</p>
+
+    <ol>
+      <li>
+        <p>Select a host from the <strong>Select Host to validate against</strong> list.</p>
+      </li>
+      <li>
+        <p>If required, enter credentials for <strong>Remote Login</strong>, <strong>Web
+Services</strong>, and <strong>IPMI</strong> in their respective tabs; click
+<strong>Validate</strong>.</p>
+      </li>
+      <li>
+        <p>Select another host to validate each of these credentials
+against.</p>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <p>Click <strong>Add</strong>.</p>
+  </li>
+</ol>
+
+

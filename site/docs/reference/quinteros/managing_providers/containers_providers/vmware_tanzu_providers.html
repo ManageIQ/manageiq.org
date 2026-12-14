@@ -1,0 +1,87 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h1"><a href="#vmware-tanzu-container-provider">VMware Tanzu Container Provider</a></li>
+</ul><h1 id="vmware-tanzu-container-provider">
+<a class="anchor" href="#vmware-tanzu-container-provider" aria-hidden="true"><span class="octicon octicon-link"></span></a>VMware Tanzu Container Provider</h1>
+
+<p>After initial installation and creation of a ManageIQ
+environment you can add a VMware Tanzu Container provider.</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Compute &gt; Containers &gt; Providers</strong>.</p>
+  </li>
+  <li>
+    <p>Click <strong>Configuration</strong>, then
+click <img src="../../images/1862.png" alt="Add a New Containers Provider">
+ (<strong>Add a New Containers Provider</strong>).</p>
+  </li>
+  <li>
+    <p>From the <strong>Type</strong> list, select <strong>VMware Tanzu</strong>.</p>
+  </li>
+  <li>
+    <p>Enter a <strong>Name</strong> for the provider.</p>
+  </li>
+  <li>
+    <p>Enter the appropriate <strong>Zone</strong> for the provider. If you do not
+specify a zone, it is set to <code class="language-plaintext highlighter-rouge">default</code>.</p>
+  </li>
+  <li>
+    <p>In the <strong>Default</strong> tab, configure the following for the VMware Tanzu
+provider:</p>
+
+    <ol>
+      <li>
+        <p>Select a <strong>Security Protocol</strong> method to specify how to
+authenticate the provider:</p>
+
+        <ul>
+          <li>
+            <p><strong>SSL</strong>: Authenticate the provider securely using a trusted
+Certificate Authority. Select this option if the provider
+has a valid SSL certificate and it is signed by a trusted
+Certificate Authority. No further configuration is required
+for this option.</p>
+          </li>
+          <li>
+            <p><strong>SSL trusting custom CA</strong>: Authenticate the provider with a
+self-signed certificate. For this option, copy your
+provider’s CA certificate to the <strong>Trusted CA
+Certificates</strong> box in PEM format.</p>
+          </li>
+          <li>
+            <p><strong>SSL without validation</strong>: Authenticate the provider
+insecurely (not recommended).</p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p>Enter the <strong>Hostname</strong> (or IPv4 or IPv6 address) of the provider.</p>
+
+        <p><strong>Important:</strong></p>
+
+        <p>The <strong>Hostname</strong> must use a unique fully qualified domain name.</p>
+      </li>
+      <li>
+        <p>Enter the <strong>API Port</strong> of the provider. The default port is
+<code class="language-plaintext highlighter-rouge">8443</code>.</p>
+      </li>
+      <li>
+        <p>Enter the <strong>Username</strong> of your user.  This user must have cluster
+level access to the VMware Tanzu cluster.</p>
+      </li>
+      <li>
+        <p>Enter the <strong>Password</strong> of your user.</p>
+      </li>
+      <li>
+        <p>Click <strong>Validate</strong> to confirm that ManageIQ can connect
+to the VMware Tanzu provider.</p>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <p>Click <strong>Add</strong>.</p>
+  </li>
+</ol>
+

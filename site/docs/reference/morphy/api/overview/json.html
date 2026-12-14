@@ -1,0 +1,484 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#json-specification">JSON Specification</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#general-conventions">General Conventions</a></li>
+<li class="toc-entry toc-h3"><a href="#basic-types">Basic types</a></li>
+<li class="toc-entry toc-h3"><a href="#common-attributes-and-actions">Common Attributes and Actions</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#attributes">Attributes</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#actions">Actions</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#about-permissions-and-security">About permissions and security:</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#collections">Collections</a></li>
+<li class="toc-entry toc-h3"><a href="#action-specification">Action Specification</a></li>
+<li class="toc-entry toc-h3"><a href="#collection-actions">Collection actions</a></li>
+<li class="toc-entry toc-h3"><a href="#resource-actions">Resource actions</a></li>
+<li class="toc-entry toc-h3"><a href="#action-responses">Action Responses</a></li>
+</ul>
+</li>
+</ul><h2 id="json-specification">
+<a class="anchor" href="#json-specification" aria-hidden="true"><span class="octicon octicon-link"></span></a>JSON Specification</h2>
+
+<h3 id="general-conventions">
+<a class="anchor" href="#general-conventions" aria-hidden="true"><span class="octicon octicon-link"></span></a>General Conventions</h3>
+
+<p>The API uses <a href="http://www.json.org">JSON</a> throughout; the
+<a href="http://www.w3.org/Protocols/rfc1341/4_Content-Type.html">Content-Type</a>
+for all requests and responses is <strong>application/json</strong>.</p>
+
+<p>As is general practice with REST, clients should not make assumptions
+about the server’s URL space. Clients are expected to discover all URL’s
+by navigating the API. To keep this document readable, we still mention
+specific URL’s, generally in the form of an absolute path. Clients
+should not use these, or assume that the actual URL structure follows
+these examples, and instead use discovered URL’s. Any client should
+start its discovery with the API entry point, here denoted with
+<strong>/api</strong>.</p>
+
+<ul>
+  <li>
+    <p><a href="#basic-types">Basic Types</a></p>
+  </li>
+  <li>
+    <p><a href="#common-attributes-and-actions">Common Attributes and Actions</a></p>
+
+    <ul>
+      <li><a href="#attributes">Attributes</a></li>
+    </ul>
+  </li>
+  <li>
+    <p><a href="#actions">Actions</a></p>
+  </li>
+  <li>
+    <p><a href="#collections">Collections</a></p>
+  </li>
+  <li>
+    <p><a href="#action-specification">Action Specification</a></p>
+  </li>
+  <li>
+    <p><a href="#collection-actions">Collection Actions</a></p>
+  </li>
+  <li>
+    <p><a href="#resource-actions">Resource Actions</a></p>
+  </li>
+  <li>
+    <p><a href="#action-responses">Action Responses</a></p>
+  </li>
+</ul>
+
+<h3 id="basic-types">
+<a class="anchor" href="#basic-types" aria-hidden="true"><span class="octicon octicon-link"></span></a>Basic types</h3>
+
+<p>The following are basic data types and type combinators that are used
+throughout:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Explanation</th>
+      <th>Example serialization</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Integer</strong></td>
+      <td>Integer value</td>
+      <td>{ “memsize” : 2048 }</td>
+    </tr>
+    <tr>
+      <td><strong>String</strong></td>
+      <td>JSON string</td>
+      <td>{ “state” : “running” }</td>
+    </tr>
+    <tr>
+      <td><strong>URL</strong></td>
+      <td>Absolute URL</td>
+      <td>{ “href” : “http://SERVER/vms/1/start” }</td>
+    </tr>
+    <tr>
+      <td><strong>Timestamp</strong></td>
+      <td>Timestamp in ISO8601 format</td>
+      <td>{ “created” : “2013-12-05T08:15:30Z” }</td>
+    </tr>
+    <tr>
+      <td><strong>Array[T]</strong></td>
+      <td>Array where each entry has type T</td>
+      <td>{ “vms” : [ { “id” : “1” }, { “id” : “2” }] }</td>
+    </tr>
+    <tr>
+      <td><strong>Ref[T]</strong></td>
+      <td>A reference to a T, used to model relations, the T is a valid Resource identifier</td>
+      <td>{ “vm” : { “href” : URL } }</td>
+    </tr>
+    <tr>
+      <td><strong>Collection</strong></td>
+      <td>Array[T] where T represents a Ref[T], this might allow actions to be executed on all members as a single unit</td>
+      <td>{ “vms” : { “count” : 2, “resources” : [ { “href” : URL}, { “href” : URL } ], “actions” : [] }</td>
+    </tr>
+    <tr>
+      <td><strong>Struct</strong></td>
+      <td>A structure with sub-attributes</td>
+      <td>“power_state”: {“state” : “ON”, “last_boot_time” : “2013-05-29T15:28Z”, “state_change_time” : “2013-05-29T15:28Z”}</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="common-attributes-and-actions">
+<a class="anchor" href="#common-attributes-and-actions" aria-hidden="true"><span class="octicon octicon-link"></span></a>Common Attributes and Actions</h3>
+
+<p>The following describes attributes and actions that are shared by all
+resources and collections defined in this API.</p>
+
+<h4 id="attributes">
+<a class="anchor" href="#attributes" aria-hidden="true"><span class="octicon octicon-link"></span></a>Attributes</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>id</td>
+      <td>String</td>
+      <td>A string identifier for the referenced resource</td>
+    </tr>
+    <tr>
+      <td>href</td>
+      <td>Ref(self)</td>
+      <td>A unique self reference</td>
+    </tr>
+    <tr>
+      <td>name</td>
+      <td>String</td>
+      <td>A human name of the resource</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"id"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"10"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/vms/10"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"first_vm"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="actions">
+<a class="anchor" href="#actions" aria-hidden="true"><span class="octicon octicon-link"></span></a>Actions</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Action</th>
+      <th>HTTP method</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>create</td>
+      <td>POST</td>
+      <td>Create new resource in the collection</td>
+    </tr>
+    <tr>
+      <td>edit</td>
+      <td>PUT/PATCH/POST</td>
+      <td>Edit attributes in resource</td>
+    </tr>
+    <tr>
+      <td>delete</td>
+      <td>DELETE</td>
+      <td>Delete resource</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Note:</strong></p>
+
+<h4 id="about-permissions-and-security">
+<a class="anchor" href="#about-permissions-and-security" aria-hidden="true"><span class="octicon octicon-link"></span></a>About permissions and security:</h4>
+
+<p>Advertising of the common actions depends purely on the role and permissions of that the current API user does have for the particular resource.</p>
+
+<h3 id="collections">
+<a class="anchor" href="#collections" aria-hidden="true"><span class="octicon octicon-link"></span></a>Collections</h3>
+
+<p>Resources can be grouped into collections. Each collection is homogeneous so that it contains only one type of resource, and is unordered. Resources can also exist outside any collection. In this case, we refer to these resources as singleton resources. Collections are themselves resources as well.</p>
+
+<p>Collections can exist globally, at the top level of an API, but can also be contained inside a single resource. In the latter case, we refer to these collections as sub-collections. Sub-collections are usually used
+to express some kind of “contained in” relationship</p>
+
+<p>Collections are serialized in JSON in the following way:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="err">String</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"count"</span><span class="p">:</span><span class="w"> </span><span class="err">Integer</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"subcount"</span><span class="p">:</span><span class="w"> </span><span class="err">Integer</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="err">...</span><span class="w"> </span><span class="p">],</span><span class="w">
+  </span><span class="nl">"actions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="err">...</span><span class="w"> </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Where the <strong>name</strong> attribute is the collection name. The <strong>count</strong>
+attribute in a collection always denotes the total number of items in
+the collection, not the number of items returned. <strong>subcount</strong> attribute
+in a collection depicts the number of items returned. Then the
+<strong>resources</strong> attribute is an Array[T] where T might be a list of
+references to the T or, if expanded a list of resources with all
+attributes. The <strong>actions</strong> then contains an Array of actions that can
+be performed against the collection resources.</p>
+
+<h3 id="action-specification">
+<a class="anchor" href="#action-specification" aria-hidden="true"><span class="octicon octicon-link"></span></a>Action Specification</h3>
+
+<p>The representation of each resource will only contain an action and its
+URL if the current user is presently allowed to perform that action
+against that resource. Actions will be contained in the <strong>actions</strong>
+attribute of a resource; that attribute contains an array of action
+definition, where each action definition has a rel, method and a href
+attribute.</p>
+
+<ul>
+  <li>
+    <p><strong>name</strong> attribute contains the action name</p>
+  </li>
+  <li>
+    <p><strong>method</strong> attribute states the HTTP method that must be used in a
+client HTTP request in order to perform the given action (eg. GET,
+POST, PUT, DELETE)</p>
+  </li>
+  <li>
+    <p><strong>href</strong> attribute contains the absolute URL that the HTTP request
+should be performed against</p>
+  </li>
+  <li>
+    <p><strong>form</strong> an optional attribute that references a JSON document which
+describes the resource attributes that can be provided in the
+message body when performing this action. This description will
+indicate which of those attributes are mandatory and which are
+optional.</p>
+  </li>
+</ul>
+
+<h3 id="collection-actions">
+<a class="anchor" href="#collection-actions" aria-hidden="true"><span class="octicon octicon-link"></span></a>Collection actions</h3>
+
+<p>The actions performed against a collection of resources are in most
+cases batch operations against multiple resources. The action request
+must include an HTTP body with the action name and the list of resource
+representations that the action will be performed against.</p>
+
+<p>The resource representation might include the resource attributes as
+they can change the way how the action is actually performed. In the
+example below, the first service is retired immediately, versus the
+second being retired at a later date with a retirement warning of 3
+days.</p>
+
+<p>Sample JSON request body for collection action:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/services
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"request_retire"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/services/101"</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/services/102"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"date"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"10/30/2015"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"warn"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Actions in collection:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="err">String</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"count"</span><span class="p">:</span><span class="w"> </span><span class="err">Integer</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="err">...</span><span class="w"> </span><span class="p">],</span><span class="w">
+  </span><span class="nl">"actions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"name"</span><span class="w">   </span><span class="p">:</span><span class="w"> </span><span class="s2">"start"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"method"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"post"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"href"</span><span class="w">   </span><span class="p">:</span><span class="w"> </span><span class="err">URL</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"name"</span><span class="w">   </span><span class="p">:</span><span class="w"> </span><span class="s2">"stop"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"method"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"post"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"href"</span><span class="w">   </span><span class="p">:</span><span class="w"> </span><span class="err">URL</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"name"</span><span class="w">   </span><span class="p">:</span><span class="w"> </span><span class="s2">"suspend"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"method"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"post"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"href"</span><span class="w">   </span><span class="p">:</span><span class="w"> </span><span class="err">URL</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"name"</span><span class="w">    </span><span class="p">:</span><span class="w"> </span><span class="s2">"edit"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"method"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"post"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"href"</span><span class="w">   </span><span class="p">:</span><span class="w"> </span><span class="err">URL</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"name"</span><span class="w">    </span><span class="p">:</span><span class="w"> </span><span class="s2">"delete"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"method"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"post"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"href"</span><span class="w">   </span><span class="p">:</span><span class="w"> </span><span class="err">URL</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"name"</span><span class="w">   </span><span class="p">:</span><span class="w"> </span><span class="s2">"delete"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"method"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"delete"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"href"</span><span class="w">   </span><span class="p">:</span><span class="w"> </span><span class="err">URL</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="resource-actions">
+<a class="anchor" href="#resource-actions" aria-hidden="true"><span class="octicon octicon-link"></span></a>Resource actions</h3>
+
+<p>An action performed against a given resource is always described in the
+body of the HTTP request. The HTTP body could contain a list of resource
+attributes that dictate how the state of the receiving resource is to be
+changed once the action is performed. At minimum the JSON document in
+the message body must contain the name of the action to be performed.</p>
+
+<p>In cases where no attributes are required to perform an action the HTTP
+body will contain an empty JSON document, in which case default values
+will be assigned to the corresponding attributes.</p>
+
+<p>Sample JSON request body for resource action:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/services/101
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w">   </span><span class="p">:</span><span class="w"> </span><span class="s2">"request_retire"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"date"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"10/30/2015"</span><span class="p">,</span><span class="w"> </span><span class="nl">"warn"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/vms/321
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w">   </span><span class="p">:</span><span class="w"> </span><span class="s2">"start"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>or Simply:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w">   </span><span class="p">:</span><span class="w"> </span><span class="s2">"start"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Actions in a resource:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"id"</span><span class="w">    </span><span class="p">:</span><span class="w"> </span><span class="err">String</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"href"</span><span class="w">  </span><span class="p">:</span><span class="w"> </span><span class="err">Ref(self)</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"name"</span><span class="w">  </span><span class="p">:</span><span class="w"> </span><span class="s2">"resource human name"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"actions"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"name"</span><span class="w">   </span><span class="p">:</span><span class="w"> </span><span class="s2">"edit"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"method"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"post"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"href"</span><span class="w">   </span><span class="p">:</span><span class="w"> </span><span class="err">URL</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="action-responses">
+<a class="anchor" href="#action-responses" aria-hidden="true"><span class="octicon octicon-link"></span></a>Action Responses</h3>
+
+<p>When performing actions on resources, there are two types of responses
+that one is to expect.</p>
+
+<ol>
+  <li>
+    <p>For actions that operate on the resource itself like a <em>create</em> or
+<em>edit</em>, the response is usually the updated resource. This includes
+creation of Provision or Automate requests where the created
+/api/provision_requests and /api/automation_requests gets
+returned.</p>
+  </li>
+  <li>
+    <p>For others like a <em>start</em> or <em>stop</em> action, the response includes an
+action result for each targetted resource. An action result has the
+following construct in the response:</p>
+  </li>
+</ol>
+
+<!-- end list -->
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"results"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"success"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="err">|</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"message"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="err">String</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="err">Ref</span><span class="p">[</span><span class="err">resource</span><span class="p">],</span><span class="w">
+      </span><span class="nl">"result"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="err">Struct</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"task_id"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="err">Id</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"task_href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="err">Ref</span><span class="p">[</span><span class="err">task</span><span class="p">]</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="err">...</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>results being an array of action results as one or more resources could
+be targeted in a request.</p>
+
+<p>NOTE:</p>
+
+<ul>
+  <li>
+    <p>success and message are always there.</p>
+  </li>
+  <li>
+    <p>result is optional and would exist when an action results in data,
+i.e. policy resolve.</p>
+  </li>
+  <li>
+    <p>href is populated for the resource being targeted by the action</p>
+  </li>
+  <li>
+    <p>task_id and task_href are optional. They are defined when actions
+are run asynchronously and a task is created, i.e.
+<a href="http://localhost:3000/api/tasks/:id">http://localhost:3000/api/tasks/:id</a> which can be monitored for
+action completion.</p>
+  </li>
+</ul>
+
+<p>Other action specific attributes could also be returned in the the
+action result.</p>
+
+<p>For tagging actions:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"tag_category"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="err">String</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"tag_name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="err">String</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"tag_href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="err">Ref</span><span class="p">[</span><span class="err">tags</span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>When executing actions on subcollections, like <em>policies</em>,
+<em>policy_profiles</em> and <em>service_templates</em>, the following is also
+provided in the action result:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"&lt;subcollection&gt;_id"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="err">Id</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"&lt;subcollection&gt;_href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="err">Ref</span><span class="p">[</span><span class="err">subcollection</span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+

@@ -1,0 +1,258 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#service-dialogs">Service Dialogs</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#creating-service-dialogs">Creating Service Dialogs</a></li>
+<li class="toc-entry toc-h3"><a href="#editing-service-dialogs">Editing Service Dialogs</a></li>
+<li class="toc-entry toc-h3"><a href="#copying-service-dialogs">Copying Service Dialogs</a></li>
+<li class="toc-entry toc-h3"><a href="#refreshing-dialog-fields-of-service-dialogs">Refreshing Dialog Fields of Service Dialogs</a></li>
+<li class="toc-entry toc-h3"><a href="#deleting-service-dialogs">Deleting Service Dialogs</a></li>
+</ul>
+</li>
+</ul><h2 id="service-dialogs">
+<a class="anchor" href="#service-dialogs" aria-hidden="true"><span class="octicon octicon-link"></span></a>Service Dialogs</h2>
+
+<p>Management of Service Dialogs is provided via the collection:</p>
+
+<pre><code class="language-data">/api/service_dialogs
+</code></pre>
+
+<p>The following actions are provided on service_dialogs resources:</p>
+
+<ul>
+  <li>
+    <p><a href="#creating-service-dialogs">Creating Service Dialogs</a></p>
+  </li>
+  <li>
+    <p><a href="#editing-service-dialogs">Editing Service Dialogs</a></p>
+  </li>
+  <li>
+    <p><a href="#copying-service-dialogs">Copying Service Dialogs</a></p>
+  </li>
+  <li>
+    <p><a href="#refreshing-dialog-fields-service-dialogs">Refreshing Dialog Fields of Service
+Dialogs</a></p>
+  </li>
+  <li>
+    <p><a href="#deleting-service-dialogs">Deleting Service Dialogs</a></p>
+  </li>
+</ul>
+
+<h3 id="creating-service-dialogs">
+<a class="anchor" href="#creating-service-dialogs" aria-hidden="true"><span class="octicon octicon-link"></span></a>Creating Service Dialogs</h3>
+
+<p>Service Dialogs can be created via a POST to the <em>service_dialogs</em>
+collection or via the <strong>create</strong> action signature which also allows
+creation of multiple service_dialogs in a single request.</p>
+
+<pre><code class="language-data">POST /api/service_dialogs
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"description"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Dialog"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"label"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"dialog_label"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"dialog_tabs"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"description"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Dialog Tab"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"position"</span><span class="w">    </span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"label"</span><span class="w">       </span><span class="p">:</span><span class="w"> </span><span class="s2">"dialog_tab_label"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"dialog_groups"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"description"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Dialog Group"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"label"</span><span class="w">       </span><span class="p">:</span><span class="w"> </span><span class="s2">"group_label"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"dialog_fields"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+            </span><span class="p">{</span><span class="w">
+              </span><span class="nl">"name"</span><span class="w">  </span><span class="p">:</span><span class="w"> </span><span class="s2">"A Dialog Field"</span><span class="p">,</span><span class="w">
+              </span><span class="nl">"label"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"dialog_field_label"</span><span class="w">
+            </span><span class="p">}</span><span class="w">
+          </span><span class="p">]</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+      </span><span class="p">]</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>or creating multiple Service Dialogs:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"create"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"description"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Dialog 1"</span><span class="p">,</span><span class="w"> </span><span class="nl">"label"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"dialog_1_label"</span><span class="p">,</span><span class="w"> </span><span class="err">...</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"description"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Dialog 2"</span><span class="p">,</span><span class="w"> </span><span class="nl">"label"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"dialog_2_label"</span><span class="p">,</span><span class="w"> </span><span class="err">...</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="err">...</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p><strong>Note:</strong></p>
+
+<p>Please refer to the <a href="../appendices/resource_attributes.html#service_dialogs">Resource Attributes</a> page
+for a list of available attributes when creating Service Dialogs.</p>
+
+<h3 id="editing-service-dialogs">
+<a class="anchor" href="#editing-service-dialogs" aria-hidden="true"><span class="octicon octicon-link"></span></a>Editing Service Dialogs</h3>
+
+<p>Service Dialogs can be updated via the <em>edit</em> action as follows:</p>
+
+<pre><code class="language-data">POST /api/service_dialogs/:id
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"edit"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"label"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"updated_label"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"content"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"dialog_tabs"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="s2">"id"</span><span class="w"> </span><span class="err">:</span><span class="w"> </span><span class="s2">"11"</span><span class="p">,</span><span class="w">
+        </span><span class="s2">"label"</span><span class="w"> </span><span class="err">:</span><span class="w"> </span><span class="s2">"updated_tab_label"</span><span class="p">,</span><span class="w">
+        </span><span class="s2">"dialogs_groups"</span><span class="w"> </span><span class="err">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+          </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"id"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"31"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"dialog_fields"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+               </span><span class="p">{</span><span class="w"> </span><span class="nl">"id"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"41"</span><span class="w"> </span><span class="p">}</span><span class="w">
+            </span><span class="p">]</span><span class="w">
+          </span><span class="p">}</span><span class="w">
+        </span><span class="p">]</span><span class="w">
+      </span><span class="p">]</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>or editing multiple Service Dialogs in a single request as follows:</p>
+
+<pre><code class="language-data">POST /api/service_dialogs
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"edit"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/service_dialogs/21"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"label"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"updated_label_1"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"content"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="err">...</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/service_dialogs/22"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"label"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"updated_label_2"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"content"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="err">...</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="err">...</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="copying-service-dialogs">
+<a class="anchor" href="#copying-service-dialogs" aria-hidden="true"><span class="octicon octicon-link"></span></a>Copying Service Dialogs</h3>
+
+<p>Service Dialogs can be copied to create new Service Dialogs via the
+<em>copy</em> action as follows:</p>
+
+<pre><code class="language-data">POST /api/service_dialogs/:id
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"copy"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>When a label is not specified, the new Service Dialog will be named
+<strong>Copy of …​</strong> the name of the Service Dialog being copied</p>
+
+<p>Optionally, the label of the new Service Dialog can also be specified as
+follows:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"copy"</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"label"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"test_service_dialog_label"</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Multiple Service Dialogs can also be copied in a single request as
+follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/service_dialogs
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"copy"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/service_dialogs/11"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"label"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"test_service_dialog_label_1"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/service_dialogs/12"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"label"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"test_service_dialog_label_2"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="err">...</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="refreshing-dialog-fields-of-service-dialogs">
+<a class="anchor" href="#refreshing-dialog-fields-of-service-dialogs" aria-hidden="true"><span class="octicon octicon-link"></span></a>Refreshing Dialog Fields of Service Dialogs</h3>
+
+<p>Refreshing dialog fields for a Service Dialog is done as follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/service_dialogs/:id
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"refresh_dialog_fields"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"resource_action_id"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"6"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"target_id"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"12"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"target_type"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"service_template_ansible_tower"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"dialog_fields"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"my_field1"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"my field1 value"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"my_field2"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"my field2 value"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"my_field3"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"my field3 value"</span><span class="p">,</span><span class="w">
+      </span><span class="err">...</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="nl">"fields"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">"my_field1"</span><span class="p">,</span><span class="w"> </span><span class="s2">"my_field3"</span><span class="w"> </span><span class="p">]</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="deleting-service-dialogs">
+<a class="anchor" href="#deleting-service-dialogs" aria-hidden="true"><span class="octicon octicon-link"></span></a>Deleting Service Dialogs</h3>
+
+<p>Deleting a Service Dialog can be done via the <em>delete</em> action as
+follows:</p>
+
+<pre><code class="language-data">POST /api/service_dialogs/:id
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"delete"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>or via the DELETE HTTP method as follows:</p>
+
+<pre><code class="language-data">DELETE /api/service_dialogs/:id
+</code></pre>
+
+<p>One can also delete multiple Service Dialogs via the <em>delete</em> action on
+the collection with references to the service dialogs to delete as
+follows:</p>
+
+<pre><code class="language-data">POST /api/service_dialogs
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"delete"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/service_dialogs/101"</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/service_dialogs/102"</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/service_dialogs/103"</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="err">...</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+

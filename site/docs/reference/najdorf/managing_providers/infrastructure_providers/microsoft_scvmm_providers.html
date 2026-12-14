@@ -1,0 +1,160 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h1"><a href="#microsoft-scvmm-providers">Microsoft SCVMM Providers</a>
+<ul>
+<li class="toc-entry toc-h2"><a href="#authenticating-to-microsoft-scvmm">Authenticating to Microsoft SCVMM</a></li>
+<li class="toc-entry toc-h2"><a href="#adding-a-microsoft-scvmm-provider">Adding a Microsoft SCVMM Provider</a></li>
+</ul>
+</li>
+</ul><h1 id="microsoft-scvmm-providers">
+<a class="anchor" href="#microsoft-scvmm-providers" aria-hidden="true"><span class="octicon octicon-link"></span></a>Microsoft SCVMM Providers</h1>
+
+<p>To use a Microsoft System Center Virtual Machine Manager (SCVMM)
+provider, add it to the appliance and set up the SCVMM server for
+authentication.</p>
+
+<p><strong>Note:</strong></p>
+
+<p>To use a SCVMM provider, you must have at least one network adapter available for communication between the host and the SCVMM management server. Make sure that <strong>Used by Management</strong> is checked for this network adapter in the SCVMM host properties.</p>
+
+<h2 id="authenticating-to-microsoft-scvmm">
+<a class="anchor" href="#authenticating-to-microsoft-scvmm" aria-hidden="true"><span class="octicon octicon-link"></span></a>Authenticating to Microsoft SCVMM</h2>
+
+<p>Before you can add a Microsoft SCVMM provider to your ManageIQ
+environment, you must enable WinRM to listen for HTTP traffic on
+Microsoft SCVMM servers. You must also set the appropriate execution
+policy on the Microsoft SCVMM server to allow PowerShell scripts from
+the appliance to run remotely.</p>
+
+<ol>
+  <li>
+    <p>Log in to the Microsoft SCVMM server.</p>
+  </li>
+  <li>
+    <p>Enable WinRM for configuration.</p>
+
+    <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code>winrm quickconfig
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Set the following options:</p>
+
+    <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code>winrm set winrm/config/client/auth @{Basic="true"}
+winrm set winrm/config/service/auth @{Basic="true"}
+winrm set winrm/config/service @{AllowUnencrypted="true"}
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>For Windows 2012 R2 with PowerShell 4.0, use the following syntax to
+set these options:</p>
+
+    <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code>winrm set winrm/config/client/auth '@{Basic="true"}'
+winrm set winrm/config/service/auth '@{Basic="true"}'
+winrm set winrm/config/service '@{AllowUnencrypted="true"}'
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Enable remote script execution on the SCVMM server using the
+Set-ExecutionPolicy cmdlet.</p>
+
+    <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code>Set-ExecutionPolicy RemoteSigned
+</code></pre></div>    </div>
+
+    <p>For more information on SCVMM remote script execution policies, see
+<a href="http://technet.microsoft.com/en-us/library/ee176961.aspx">Using the Set-ExecutionPolicy
+Cmdlet</a>.</p>
+  </li>
+</ol>
+
+<p>If PowerShell returns an error, search for <code class="language-plaintext highlighter-rouge">log_dos_error_results</code> in
+the <code class="language-plaintext highlighter-rouge">evm.log</code> and <code class="language-plaintext highlighter-rouge">scvmm.log</code> files for information.</p>
+
+<h2 id="adding-a-microsoft-scvmm-provider">
+<a class="anchor" href="#adding-a-microsoft-scvmm-provider" aria-hidden="true"><span class="octicon octicon-link"></span></a>Adding a Microsoft SCVMM Provider</h2>
+
+<p>After initial installation and creation of a ManageIQ
+environment, add a Microsoft System Center Virtual Machine Manager
+(SCVMM) provider to the appliance.</p>
+
+<p><strong>Note:</strong></p>
+
+<p>To authenticate the provider using a self-signed Certificate Authority (CA), configure the ManageIQ appliance to trust the
+certificate using the steps in <a href="#app-self_signed_CA">Using a Self-Signed CA Certificate</a> before adding
+the provider.</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Compute &gt; Infrastructure &gt; Providers</strong>.</p>
+  </li>
+  <li>
+    <p>Click <strong>Configuration</strong>, then click
+<img src="../../images/1862.png" alt="1862"> (<strong>Add a New Infrastructure Provider</strong>).</p>
+  </li>
+  <li>
+    <p>Enter the <strong>Name</strong> of the provider to add. The <strong>Name</strong> is how the
+device is labeled in the console.</p>
+  </li>
+  <li>
+    <p>Select <strong>Microsoft System Center VMM</strong> from the <strong>Type</strong> list.</p>
+  </li>
+  <li>
+    <p>Enter the <strong>Host Name or IP address(IPv4 or IPv6)</strong> of the provider.</p>
+
+    <div class="important">
+
+The **Host Name** must use a unique fully qualified domain name.
+
+</div>
+  </li>
+  <li>
+    <p>Select <strong>Kerberos</strong> or <strong>Basic (SSL)</strong> from the <strong>Security
+Protocol</strong> list.</p>
+
+    <ol>
+      <li>
+        <p>For <strong>Kerberos</strong>:</p>
+
+        <ol>
+          <li>
+            <p>Enter the user name and realm in the <strong>Username</strong> field.</p>
+          </li>
+          <li>
+            <p>Enter the password in the <strong>Password</strong> field.</p>
+          </li>
+          <li>
+            <p>Enter the password again in the <strong>Confirm Password</strong> field.</p>
+          </li>
+        </ol>
+      </li>
+      <li>
+        <p>For <strong>Basic (SSL)</strong>:</p>
+
+        <ol>
+          <li>
+            <p>Enter the user name in the <strong>Username</strong> field.</p>
+          </li>
+          <li>
+            <p>Enter the password in the <strong>Password</strong> field.</p>
+          </li>
+          <li>
+            <p>Enter the password again in the <strong>Confirm Password</strong> field.</p>
+          </li>
+        </ol>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <p>Click <strong>Validate</strong> to confirm that ManageIQ can connect to
+the Microsoft System Center Virtual Machine Manager.</p>
+  </li>
+  <li>
+    <p>Click <strong>Add</strong>.</p>
+  </li>
+</ol>
+
+

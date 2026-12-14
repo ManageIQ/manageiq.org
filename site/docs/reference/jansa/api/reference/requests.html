@@ -1,0 +1,303 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#request-support">Request Support</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#creating-requests">Creating Requests</a></li>
+<li class="toc-entry toc-h3"><a href="#querying-requests">Querying Requests</a></li>
+<li class="toc-entry toc-h3"><a href="#editing-requests">Editing Requests</a></li>
+<li class="toc-entry toc-h3"><a href="#approving-or-denying-requests">Approving or Denying Requests</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#approving-a-request">Approving a Request</a></li>
+<li class="toc-entry toc-h4"><a href="#denying-a-request">Denying a Request</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#request-types">Request Types</a></li>
+</ul>
+</li>
+</ul><h2 id="request-support">
+<a class="anchor" href="#request-support" aria-hidden="true"><span class="octicon octicon-link"></span></a>Request Support</h2>
+
+<p>Support for Requests in the API is provided and implemented by specific
+request types as listed here:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>API Collection</th>
+      <th>Request Type</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>/api/automation_requests</td>
+      <td><a href="automation_requests.html">Automation Requests</a></td>
+    </tr>
+    <tr>
+      <td>/api/provision_requests</td>
+      <td><a href="provision_requests.html">Provision Requests</a></td>
+    </tr>
+    <tr>
+      <td>/api/service_requests</td>
+      <td><a href="services.html#service-requests">Service Requests</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>A lower level support for creating and updating requests is also
+provided by the following:</p>
+
+<pre><code class="language-data">/api/requests
+</code></pre>
+
+<ul>
+  <li>
+    <p><a href="#creating-requests">Creating Requests</a></p>
+  </li>
+  <li>
+    <p><a href="#querying-requests">Querying Requests</a></p>
+  </li>
+  <li>
+    <p><a href="#editing-requests">Editing Requests</a></p>
+  </li>
+  <li>
+    <p><a href="#approving-denying-requests">Approving or Denying Requests</a></p>
+  </li>
+  <li>
+    <p><a href="#request-types">Request Types</a></p>
+  </li>
+</ul>
+
+<h3 id="creating-requests">
+<a class="anchor" href="#creating-requests" aria-hidden="true"><span class="octicon octicon-link"></span></a>Creating Requests</h3>
+
+<p>Either by specifying a <em>create</em> action or by posting the request
+directly to <strong>/api/requests</strong>.</p>
+
+<p>As an example:</p>
+
+<pre><code class="language-data">POST /api/requests
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"options"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"request_type"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"service_reconfigure"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"src_id"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"4"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"service_param1"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"updated_value1"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"service_param2"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"updated_value2"</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"requester"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"user_name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"admin"</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"auto_approve"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="err">|</span><span class="w"> </span><span class="kc">false</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Response:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"results"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"97"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Service Reconfigure for: svc4"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"approval_state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pending_approval"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ServiceReconfigureRequest"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"created_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2016-11-10T21:39:08Z"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"updated_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2016-11-10T21:39:08Z"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"requester_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"requester_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Administrator"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"request_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"service_reconfigure"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"request_state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pending"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Service Reconfigure - Request Created"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Ok"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"options"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"request_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"service_reconfigure"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"src_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"4"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"service_param1"</span><span class="p">:</span><span class="w"> </span><span class="s2">"updated_value1"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"service_param2"</span><span class="p">:</span><span class="w"> </span><span class="s2">"updated_value2"</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="nl">"userid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"admin"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"source_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"4"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"source_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Service"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"tenant_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"process"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="querying-requests">
+<a class="anchor" href="#querying-requests" aria-hidden="true"><span class="octicon octicon-link"></span></a>Querying Requests</h3>
+
+<p>Once a request is created, the response result as shown above will
+include the id of request itself.</p>
+
+<p>In the above example, the request could be queried periodically until
+the <strong>request_state</strong> reaches the <strong>finished</strong> state.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/requests/97
+</code></pre></div></div>
+
+<p><strong>NOTE</strong>: The requests tasks of a request can also be queried by
+expanding the request_tasks subcollection:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/requests/:id?expand=request_tasks
+</code></pre></div></div>
+
+<h3 id="editing-requests">
+<a class="anchor" href="#editing-requests" aria-hidden="true"><span class="octicon octicon-link"></span></a>Editing Requests</h3>
+
+<p>Updating requests is provided by specifying an <em>edit</em> action as follows:</p>
+
+<pre><code class="language-data">POST /api/requests/97
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"edit"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"options"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"service_param1"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"new_updated_value1"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"service_param2"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"new_updated_value2"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="nl">"requester"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"user_name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"admin"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Response:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/requests/97"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"97"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"options"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"request_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"service_reconfigure"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"src_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"4"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"service_param1"</span><span class="p">:</span><span class="w"> </span><span class="s2">"new_updated_value1"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"service_param2"</span><span class="p">:</span><span class="w"> </span><span class="s2">"new_updated_value2"</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Service Reconfigure for: svc3"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"approval_state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pending_approval"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ServiceReconfigureRequest"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"created_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2016-11-10T21:39:08Z"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"updated_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2016-11-10T22:11:03Z"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"requester_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"requester_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Administrator"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"request_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"service_reconfigure"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"request_state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pending"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Service Reconfigure - Request Created"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Ok"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"userid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"admin"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"source_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"4"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"source_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Service"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"tenant_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"process"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="approving-or-denying-requests">
+<a class="anchor" href="#approving-or-denying-requests" aria-hidden="true"><span class="octicon octicon-link"></span></a>Approving or Denying Requests</h3>
+
+<p>If a request is not auto approved, it can be approved or denied via the
+actions <em>approve</em> and <em>deny</em> on the request resource.</p>
+
+<h4 id="approving-a-request">
+<a class="anchor" href="#approving-a-request" aria-hidden="true"><span class="octicon octicon-link"></span></a>Approving a Request</h4>
+
+<pre><code class="language-data">POST /api/requests/:id
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"approve"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"reason"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"reason for approval"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="denying-a-request">
+<a class="anchor" href="#denying-a-request" aria-hidden="true"><span class="octicon octicon-link"></span></a>Denying a Request</h4>
+
+<pre><code class="language-data">POST /api/requests/:id
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"deny"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"reason"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"reason for denial"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="request-types">
+<a class="anchor" href="#request-types" aria-hidden="true"><span class="octicon octicon-link"></span></a>Request Types</h3>
+
+<p>The details for creating each type of request using the lower level API,
+including validation of <em>request_type</em> and necessary options is driven
+by the model.</p>
+
+<p>The basic structure for creating the request is as follows:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"options"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"request_type"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span><span class="w">
+    </span><span class="err">...</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"requester"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"user_name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"auto_approve"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="err">|</span><span class="w"> </span><span class="kc">false</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>The list of supported <em>request_type</em> values as of this writing is shown
+here below:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>request_type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>automation</td>
+      <td>Automation</td>
+    </tr>
+    <tr>
+      <td>clone_to_service</td>
+      <td>Service Provision</td>
+    </tr>
+    <tr>
+      <td>clone_to_template</td>
+      <td>VM Publish</td>
+    </tr>
+    <tr>
+      <td>clone_to_vm</td>
+      <td>VM Clone</td>
+    </tr>
+    <tr>
+      <td>host_pxe_install</td>
+      <td>Host Provision</td>
+    </tr>
+    <tr>
+      <td>provision_via_foreman</td>
+      <td>Foreman Provision</td>
+    </tr>
+    <tr>
+      <td>service_reconfigure</td>
+      <td>Service Reconfigure</td>
+    </tr>
+    <tr>
+      <td>template</td>
+      <td>VM Provision</td>
+    </tr>
+    <tr>
+      <td>vm_migrate</td>
+      <td>VM Migrate</td>
+    </tr>
+    <tr>
+      <td>vm_reconfigure</td>
+      <td>VM Reconfigure</td>
+    </tr>
+  </tbody>
+</table>
+

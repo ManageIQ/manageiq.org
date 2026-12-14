@@ -1,0 +1,225 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#active-directory">Active Directory</a></li>
+<li class="toc-entry toc-h2"><a href="#enabling-network-manager">Enabling Network Manager</a></li>
+<li class="toc-entry toc-h2"><a href="#discovering-ad-domains">Discovering AD Domains</a></li>
+<li class="toc-entry toc-h2"><a href="#joining-ad-domain">Joining AD Domain</a></li>
+<li class="toc-entry toc-h2"><a href="#allowing-ad-users-to-login">Allowing AD Users to Login</a></li>
+<li class="toc-entry toc-h2"><a href="#configure-sssd">Configure SSSD</a></li>
+<li class="toc-entry toc-h2"><a href="#configure-apache">Configure Apache</a></li>
+<li class="toc-entry toc-h2"><a href="#configure-administrative-ui">Configure Administrative UI</a></li>
+</ul><h2 id="active-directory">
+<a class="anchor" href="#active-directory" aria-hidden="true"><span class="octicon octicon-link"></span></a>Active Directory</h2>
+
+<p>In this guide we will cover how to manually configure a 7.1 Appliance’s
+external authentication to work against Active Directory. This provides
+AD users access to the Appliance UI as well as the REST API.</p>
+
+<ol>
+  <li>
+    <p><a href="#enabling-nm">Enabling Network Manager</a></p>
+  </li>
+  <li>
+    <p><a href="#discovering-ad-domain">Discovering AD Domain</a></p>
+  </li>
+  <li>
+    <p><a href="#joining-ad-domain">Joining AD Domain</a></p>
+  </li>
+  <li>
+    <p><a href="#allowing-ad-users-login">Allowing AD Users to Login to appliance</a></p>
+  </li>
+  <li>
+    <p><a href="#configure-sssd">Configure SSSD</a></p>
+  </li>
+  <li>
+    <p><a href="#configure-apache">Configure Apache</a></p>
+  </li>
+  <li>
+    <p><a href="#configure-admin-ui">Configure Administrative UI</a></p>
+  </li>
+</ol>
+
+<p>In these examples, the AD Domain shown will be EXAMPLE.COM</p>
+
+<h2 id="enabling-network-manager">
+<a class="anchor" href="#enabling-network-manager" aria-hidden="true"><span class="octicon octicon-link"></span></a>Enabling Network Manager</h2>
+
+<p>By default, the appliance is configured with Network Manager enabled.
+Having Network Manager enabled allows the <strong>realm</strong> command to discover
+the available Active Directory domains that can be joined. If not
+enabled, one can still join an AD domain if known by the domain name.</p>
+
+<p>If the appliance has Network Manager disabled, it can be enabled as
+follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code># systemctl enable NetworkManager
+# systemctl start NetworkManager
+</code></pre></div></div>
+
+<h2 id="discovering-ad-domains">
+<a class="anchor" href="#discovering-ad-domains" aria-hidden="true"><span class="octicon octicon-link"></span></a>Discovering AD Domains</h2>
+
+<p>This only works if Network Manager is enabled.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code># realm discover
+example.com
+  type: kerberos
+  realm-name: EXAMPLE.COM
+  domain-name: example.com
+  configured: kerberos-member
+  server-software: active-directory
+  client-software: sssd
+  required-package: oddjob
+  required-package: oddjob-mkhomedir
+  required-package: sssd
+  required-package: adcli
+  required-package: samba-common
+  login-formats: %U@example.com
+  login-policy: allow-realm-logins
+</code></pre></div></div>
+
+<h2 id="joining-ad-domain">
+<a class="anchor" href="#joining-ad-domain" aria-hidden="true"><span class="octicon octicon-link"></span></a>Joining AD Domain</h2>
+
+<p>When joining an AD domain, specify a user that has enough permission to
+be able to browse the directory.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code># realm join example.com -U user
+Password for user: xxxxxxxx
+#
+</code></pre></div></div>
+
+<h2 id="allowing-ad-users-to-login">
+<a class="anchor" href="#allowing-ad-users-to-login" aria-hidden="true"><span class="octicon octicon-link"></span></a>Allowing AD Users to Login</h2>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code># realm permit --all
+</code></pre></div></div>
+
+<h2 id="configure-sssd">
+<a class="anchor" href="#configure-sssd" aria-hidden="true"><span class="octicon octicon-link"></span></a>Configure SSSD</h2>
+
+<p>Update the <strong>/etc/sssd/sssd.conf</strong> file as follows:</p>
+
+<p><strong>Note</strong>: Starting with SSSD version 1.15.2, which will be available in
+CentOS version 7.4, SSSD will provide the domain name as a user
+attribute. The below examples show how to set <em>ldap_user_extra_attrs</em>
+and <em>user_attributes</em> to take advantage of this new feature. If running
+an appliance built with CentOS version prior to CentOS 7.4 do not
+include <em>domainname</em> for these attributes.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    [domain/example.com]
+    ad_domain = example.com
+    krb5_realm = EXAMPLE.COM
+    realmd_tags = manages-system joined-with-samba
+    cache_credentials = True
+    id_provider = ad
+    krb5_store_password_if_offline = True
+    default_shell = /bin/bash
+    ldap_id_mapping = True
+    use_fully_qualified_names = True
+    fallback_homedir = /home/%d/%u
+    access_provider = ad
+=&gt;  ad_gpo_map_permit = +httpd-auth
+=&gt;  ldap_user_extra_attrs = mail, givenname, sn, displayname, domainname
+
+=&gt;  [sssd]
+=&gt;  domains = example.com
+=&gt;  config_file_version = 2
+=&gt;  services = nss, pam, ifp
+=&gt;  default_domain_suffix = example.com
+
+=&gt;  [nss]
+=&gt;  homedir_substring = /home
+
+=&gt;  [pam]
+=&gt;  default_domain_suffix = example.com
+
+=&gt;  [ifp]
+=&gt;  default_domain_suffix = example.com
+=&gt;  allowed_uids = apache, root, manageiq
+=&gt;  user_attributes = +mail, +givenname, +sn, +displayname, +domainname
+</code></pre></div></div>
+
+<h2 id="configure-apache">
+<a class="anchor" href="#configure-apache" aria-hidden="true"><span class="octicon octicon-link"></span></a>Configure Apache</h2>
+
+<p>Make sure the Kerberos keytab created by <strong>realm join</strong> above is
+readable by Apache.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code># chgrp apache /etc/krb5.keytab
+# chmod 640    /etc/krb5.keytab
+</code></pre></div></div>
+
+<p>Create the Apache configuration files</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code># TEMPLATE_DIR="/opt/manageiq/manageiq-appliance/TEMPLATE"
+# cp ${TEMPLATE_DIR}/etc/pam.d/httpd-auth                         \
+                    /etc/pam.d/httpd-auth
+# cp ${TEMPLATE_DIR}/etc/httpd/conf.d/manageiq-remote-user.conf       \
+                    /etc/httpd/conf.d/
+# cp ${TEMPLATE_DIR}/etc/httpd/conf.d/manageiq-external-auth.conf.erb \
+                    /etc/httpd/conf.d/manageiq-external-auth.conf
+</code></pre></div></div>
+
+<p>Update the Apache configuration file
+<strong>/etc/httpd/conf.d/manageiq-external-auth.conf</strong> as follows to
+reference the Kerberos keytab appropriately.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>...
+    &lt;Location /dashboard/kerberos_authenticate&gt;
+      AuthType           GSSAPI
+      AuthName           "GSSAPI Single Sign On Login"
+=&gt;    GssapiCredStore    keytab:/etc/krb5.keytab
+      GssapiLocalName    on
+      Require            pam-account httpd-auth
+
+      ErrorDocument 401 /proxy_pages/invalid_sso_credentials.js
+    &lt;/Location&gt;
+
+...
+</code></pre></div></div>
+
+<p>Set appropriate SELinux permissions:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code># setsebool -P allow_httpd_mod_auth_pam on
+# setsebool -P httpd_dbus_sssd          on
+</code></pre></div></div>
+
+<p>Restart Services</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code># systemctl restart sssd
+# systemctl restart httpd
+</code></pre></div></div>
+
+<h2 id="configure-administrative-ui">
+<a class="anchor" href="#configure-administrative-ui" aria-hidden="true"><span class="octicon octicon-link"></span></a>Configure Administrative UI</h2>
+
+<p>Login as admin, then in <em>Configure→Configuration→Authentication</em></p>
+
+<ul>
+  <li>
+    <p>Set mode to External (httpd)</p>
+  </li>
+  <li>
+    <p>Check: <em>Get User Groups from External Authentication (httpd)</em></p>
+  </li>
+  <li>
+    <p>Check: <em>Enable Single Signon</em> if you want to allow Kerberos SSO to
+AD.</p>
+  </li>
+  <li>
+    <p>Click Save.</p>
+  </li>
+</ul>
+
+<p>The above steps need to be done on each UI and WebService enabled
+appliance.</p>
+
+<p>in <em>Configure→Configuration→Access Control</em></p>
+
+<ul>
+  <li>Make sure the user’s AD group for the appliance are created and
+appropriate roles assigned to those groups.</li>
+</ul>
+

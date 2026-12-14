@@ -1,0 +1,1053 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#service-management">Service Management</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#service-catalogs">Service Catalogs</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#creating-service-catalogs">Creating Service Catalogs</a></li>
+<li class="toc-entry toc-h4"><a href="#editing-service-catalogs">Editing Service Catalogs</a></li>
+<li class="toc-entry toc-h4"><a href="#assigning-service-templates">Assigning Service Templates</a></li>
+<li class="toc-entry toc-h4"><a href="#ordering-services-service-templates">Ordering Services Service Templates</a></li>
+<li class="toc-entry toc-h4"><a href="#refresh-service-dialog-fields">Refresh Service Dialog Fields</a>
+<ul>
+<li class="toc-entry toc-h5"><a href="#refresh-dialog-fields-of-service-templates-service-dialogs">Refresh Dialog Fields of Service Templates Service Dialogs</a></li>
+<li class="toc-entry toc-h5"><a href="#refresh-dialog-fields-of-service-dialogs">Refresh Dialog Fields of Service Dialogs</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h4"><a href="#deleting-service-catalogs">Deleting Service Catalogs</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#service-templates">Service Templates</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#creating-service-templates">Creating Service Templates</a></li>
+<li class="toc-entry toc-h4"><a href="#editing-service-templates">Editing Service Templates</a></li>
+<li class="toc-entry toc-h4"><a href="#deleting-service-templates">Deleting Service Templates</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#services-">Services ===</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#creating-services-">Creating Services ====</a></li>
+<li class="toc-entry toc-h4"><a href="#service-actions-">Service Actions ====</a></li>
+<li class="toc-entry toc-h4"><a href="#service-editing">Service Editing</a></li>
+<li class="toc-entry toc-h4"><a href="#adding-and-removing-resources-from-services">Adding and Removing Resources from Services</a></li>
+<li class="toc-entry toc-h4"><a href="#adding-provider-vms-to-services">Adding Provider VMs to Services</a></li>
+<li class="toc-entry toc-h4"><a href="#requesting-a-chargeback-report-for-a-service">Requesting a Chargeback Report for a Service</a></li>
+<li class="toc-entry toc-h4"><a href="#service-retiring-now">Service Retiring (now)</a></li>
+<li class="toc-entry toc-h4"><a href="#service-retiring-future">Service Retiring (future)</a></li>
+<li class="toc-entry toc-h4"><a href="#service-reconfiguring">Service Reconfiguring</a></li>
+<li class="toc-entry toc-h4"><a href="#starting-services">Starting Services</a></li>
+<li class="toc-entry toc-h4"><a href="#stopping-services">Stopping Services</a></li>
+<li class="toc-entry toc-h4"><a href="#suspending-services">Suspending Services</a></li>
+<li class="toc-entry toc-h4"><a href="#deleting-services">Deleting Services</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#service-requests-">Service Requests ===</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#querying-service-requests">Querying Service Requests</a></li>
+<li class="toc-entry toc-h4"><a href="#approving-or-denying-service-requests">Approving or Denying Service Requests</a>
+<ul>
+<li class="toc-entry toc-h5"><a href="#approving-a-service-request">Approving a Service Request</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h4"><a href="#denying-a-service-request">Denying a Service Request</a></li>
+<li class="toc-entry toc-h4"><a href="#adding-approvers-to-service-requests">Adding Approvers to Service Requests</a></li>
+<li class="toc-entry toc-h4"><a href="#removing-approvers-from-service-requests">Removing Approvers from Service Requests</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#editing-request-tasks">Editing Request Tasks</a></li>
+</ul>
+</li>
+</ul><h2 id="service-management">
+<a class="anchor" href="#service-management" aria-hidden="true"><span class="octicon octicon-link"></span></a>Service Management</h2>
+
+<p>Service management is provided via the following collections:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Path</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>/api/service_catalogs</td>
+      <td><a href="#service-catalogs">Service Catalogs</a></td>
+    </tr>
+    <tr>
+      <td>/api/service_templates</td>
+      <td><a href="#service-templates">Service Templates</a></td>
+    </tr>
+    <tr>
+      <td>/api/services</td>
+      <td><a href="#services">Services</a></td>
+    </tr>
+    <tr>
+      <td>/api/service_requests</td>
+      <td><a href="#service-requests">Service Requests</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="service-catalogs">
+<a class="anchor" href="#service-catalogs" aria-hidden="true"><span class="octicon octicon-link"></span></a>Service Catalogs</h3>
+
+<p>Full CRUD is available on service catalogs.</p>
+
+<ul>
+  <li>
+    <p><a href="#creating-service-catalogs">Creating Service Catalogs</a></p>
+  </li>
+  <li>
+    <p><a href="#editing-service-catalogs">Editing Service Catalogs</a></p>
+  </li>
+  <li>
+    <p><a href="#assigning-service-template">Assigning/Unassigning Service Templates from Service
+Catalogs</a></p>
+  </li>
+  <li>
+    <p><a href="#ordering-services">Ordering Services</a></p>
+  </li>
+  <li>
+    <p><a href="#refresh-service-dialog-fields">Refresh Service Dialog Fields</a></p>
+  </li>
+  <li>
+    <p><a href="#deleting-service-catalogs">Deleting Service Catalogs</a></p>
+  </li>
+</ul>
+
+<h4 id="creating-service-catalogs">
+<a class="anchor" href="#creating-service-catalogs" aria-hidden="true"><span class="octicon octicon-link"></span></a>Creating Service Catalogs</h4>
+
+<pre><code class="language-data">/api/service_catalogs
+</code></pre>
+
+<p>Creating service catalog is provided via the following actions:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Method</th>
+      <th>Versions</th>
+      <th>Comment</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>create</td>
+      <td>2.0.0</td>
+      <td>Preferred</td>
+    </tr>
+    <tr>
+      <td>add</td>
+      <td>since v1.0</td>
+      <td> </td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Example of creating service catalog with <em>create</em> method:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/service_catalogs
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+   </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"create"</span><span class="p">,</span><span class="w">
+   </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+     </span><span class="nl">"name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Sample Service Catalog"</span><span class="p">,</span><span class="w">
+     </span><span class="nl">"description"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Description of Sample Service Catalog"</span><span class="p">,</span><span class="w">
+     </span><span class="nl">"service_templates"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+       </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/service_templates/3"</span><span class="w"> </span><span class="p">},</span><span class="w">
+       </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/service_templates/4"</span><span class="w"> </span><span class="p">}</span><span class="w">
+     </span><span class="p">]</span><span class="w">
+   </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Optionally without the create action signature:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Sample Service Catalog"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"description"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Description of Sample Service Catalog"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"service_templates"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/service_templates/3"</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/service_templates/4"</span><span class="w"> </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p><strong>Note:</strong></p>
+
+<p>Please refer to the <a href="../appendices/resource_attributes.html#service-catalogs">Resource Attributes</a>
+page for a list of available attributes when creating Service Catalogs.</p>
+
+<h4 id="editing-service-catalogs">
+<a class="anchor" href="#editing-service-catalogs" aria-hidden="true"><span class="octicon octicon-link"></span></a>Editing Service Catalogs</h4>
+
+<p>Editing a service catalog via the <em>edit</em> action as follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/service_catalogs/:id
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"edit"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"description"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Updated Description of Third Service Catalog"</span><span class="w">
+   </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="assigning-service-templates">
+<a class="anchor" href="#assigning-service-templates" aria-hidden="true"><span class="octicon octicon-link"></span></a>Assigning Service Templates</h4>
+
+<p>Assign and Unassigning service templates to service catalogs is done via
+the <em>assign</em> and <em>unassign</em> actions as follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/service_catalogs/:id
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"assign"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/service_templates/5"</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/service_templates/6"</span><span class="w"> </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/service_catalogs/:id
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"unassign"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/service_templates/1"</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/service_templates/2"</span><span class="w"> </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="ordering-services-service-templates">
+<a class="anchor" href="#ordering-services-service-templates" aria-hidden="true"><span class="octicon octicon-link"></span></a>Ordering Services Service Templates</h4>
+
+<p>Ordering services is done by triggering an <em>order</em> action on service
+templates in a service catalog as follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/service_catalogs/:id/service_templates
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"order"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/service_templates/3"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"option_0_vm_target_name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"test-vm-0001"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"option_0_vm_target_hostname"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"test-vm-0001"</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p><strong>Note:</strong> If you need to include a password in the call to the Ordering Services, you can use the <code class="language-plaintext highlighter-rouge">password::dialog_password</code> field to supply the password as a parameter. This password is passed as a <code class="language-plaintext highlighter-rouge">string</code> datatype.</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"order"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/service_templates/3"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"option_0_vm_target_name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"test-vm-0001"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"option_0_vm_target_hostname"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"test-vm-0001"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"password::dialog_password"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"password"</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="refresh-service-dialog-fields">
+<a class="anchor" href="#refresh-service-dialog-fields" aria-hidden="true"><span class="octicon octicon-link"></span></a>Refresh Service Dialog Fields</h4>
+
+<p>Refreshing dialog fields is done via a <em>refresh_dialog_fields</em> action
+as shown in the following cases:</p>
+
+<h5 id="refresh-dialog-fields-of-service-templates-service-dialogs">
+<a class="anchor" href="#refresh-dialog-fields-of-service-templates-service-dialogs" aria-hidden="true"><span class="octicon octicon-link"></span></a>Refresh Dialog Fields of Service Templates Service Dialogs</h5>
+
+<p>Refreshing dialog fields for a service template service dialogs is done
+as follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/service_catalogs/:id/service_templates
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"refresh_dialog_fields"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/service_templates/3"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"dialog_fields"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"my_field1"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"my field1 value"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"my_field2"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"my field2 value"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"my_field3"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"my field3 value"</span><span class="p">,</span><span class="w">
+      </span><span class="err">...</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="nl">"fields"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">"my_field1"</span><span class="p">,</span><span class="w"> </span><span class="s2">"my_field3"</span><span class="w"> </span><span class="p">]</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h5 id="refresh-dialog-fields-of-service-dialogs">
+<a class="anchor" href="#refresh-dialog-fields-of-service-dialogs" aria-hidden="true"><span class="octicon octicon-link"></span></a>Refresh Dialog Fields of Service Dialogs</h5>
+
+<p>Refreshing dialog fields for a service dialog is done as follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/service_dialogs/:id
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"refresh_dialog_fields"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"dialog_fields"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"my_field1"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"my field1 value"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"my_field2"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"my field2 value"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"my_field3"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"my field3 value"</span><span class="p">,</span><span class="w">
+      </span><span class="err">...</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="nl">"fields"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">"my_field1"</span><span class="p">,</span><span class="w"> </span><span class="s2">"my_field3"</span><span class="w"> </span><span class="p">]</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="deleting-service-catalogs">
+<a class="anchor" href="#deleting-service-catalogs" aria-hidden="true"><span class="octicon octicon-link"></span></a>Deleting Service Catalogs</h4>
+
+<p>Single service catalogs can simply be deleted via the DELETE method as
+follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>DELETE /api/service_catalogs/:id
+</code></pre></div></div>
+
+<p>Multiple service catalogs can also be deleted with a single request as
+follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/service_catalogs
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"delete"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/service_catalogs/11"</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/service_catalogs/12"</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/service_catalogs/13"</span><span class="w"> </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="service-templates">
+<a class="anchor" href="#service-templates" aria-hidden="true"><span class="octicon octicon-link"></span></a>Service Templates</h3>
+
+<p>Management of Service Templates is available via the following
+collection:</p>
+
+<pre><code class="language-data">/api/service_templates
+</code></pre>
+
+<p>Full CRUD is available on service templates.</p>
+
+<ul>
+  <li>
+    <p><a href="#creating-service-templates">Creating Service Templates</a></p>
+  </li>
+  <li>
+    <p><a href="#editing-service-templates">Editing Service Templates</a></p>
+  </li>
+  <li>
+    <p><a href="#deleting-service-templates">Deleting Service Templates</a></p>
+  </li>
+</ul>
+
+<h4 id="creating-service-templates">
+<a class="anchor" href="#creating-service-templates" aria-hidden="true"><span class="octicon octicon-link"></span></a>Creating Service Templates</h4>
+
+<p>Service Templates can be created via a POST to the
+/api/service_templates collection:</p>
+
+<pre><code class="language-data">/api/service_templates
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Atomic Service Template"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"service_type"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"atomic"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"prov_type"</span><span class="w">    </span><span class="p">:</span><span class="w"> </span><span class="s2">"amazon"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"display"</span><span class="w">      </span><span class="p">:</span><span class="w"> </span><span class="s2">"false"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"config_info"</span><span class="w">  </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"miq_request_dialog_name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Dialog_Name"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"placement_auto"</span><span class="w">          </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">],</span><span class="w">
+    </span><span class="nl">"number_of_vms"</span><span class="w">           </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s2">"1"</span><span class="p">],</span><span class="w">
+    </span><span class="nl">"src_vm_id"</span><span class="w">               </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">11</span><span class="p">,</span><span class="w"> </span><span class="s2">"test_vm"</span><span class="p">],</span><span class="w">
+    </span><span class="nl">"vm_name"</span><span class="w">                 </span><span class="p">:</span><span class="w"> </span><span class="s2">"AtomicVMName"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"schedule_type"</span><span class="w">           </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"immediately"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Immediately on Approval"</span><span class="p">],</span><span class="w">
+    </span><span class="nl">"instance_type"</span><span class="w">           </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">21</span><span class="p">,</span><span class="w"> </span><span class="s2">"instance_flavor"</span><span class="p">],</span><span class="w">
+    </span><span class="nl">"src_ems_id"</span><span class="w">              </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="s2">"test_provider"</span><span class="p">],</span><span class="w">
+    </span><span class="nl">"provision"</span><span class="w">               </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"fqname"</span><span class="w">    </span><span class="p">:</span><span class="w"> </span><span class="s2">"/Sample/System/ProvisionEndpoint"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"dialog_id"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"21"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="nl">"retirement"</span><span class="w">              </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"fqname"</span><span class="w">    </span><span class="p">:</span><span class="w"> </span><span class="s2">"/Sample/System/RetirementEndpoint"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"dialog_id"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"22"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="editing-service-templates">
+<a class="anchor" href="#editing-service-templates" aria-hidden="true"><span class="octicon octicon-link"></span></a>Editing Service Templates</h4>
+
+<p>Editing a single service template as follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/service_templates/:id
+</code></pre></div></div>
+
+<pre><code class="language-data">{
+  "action" : "edit",
+  "resource" : {
+    "name" : "svc_template_01",
+    "description" : "This is a sample service template"
+  }
+}
+</code></pre>
+
+<h4 id="deleting-service-templates">
+<a class="anchor" href="#deleting-service-templates" aria-hidden="true"><span class="octicon octicon-link"></span></a>Deleting Service Templates</h4>
+
+<p>Deleting single service template via the DELETE method:</p>
+
+<pre><code class="language-data">DELETE /api/service_templates/:id
+</code></pre>
+
+<p>or via the <em>delete</em> action as follows:</p>
+
+<pre><code class="language-data">POST /api/service_templates/:id
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"delete"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Multiple service templates can also be deleted in bulk as follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/service_templates
+</code></pre></div></div>
+
+<pre><code class="language-data">{
+  "action" : "delete",
+  "resources" : [
+    { "href" : "http://localhost:3000/api/service_templates/11" },
+    { "href" : "http://localhost:3000/api/service_templates/12" }
+  ]
+}
+</code></pre>
+
+<h3 id="services-">
+<a class="anchor" href="#services-" aria-hidden="true"><span class="octicon octicon-link"></span></a>Services ===</h3>
+
+<p>Accessing services is via the <strong>services</strong> collection as follows:</p>
+
+<pre><code class="language-data">/api/services
+</code></pre>
+
+<p>or addressing an individual Service via the <strong>services</strong> resource:</p>
+
+<pre><code class="language-data">/api/services/:id
+</code></pre>
+
+<h4 id="creating-services-">
+<a class="anchor" href="#creating-services-" aria-hidden="true"><span class="octicon octicon-link"></span></a>Creating Services ====</h4>
+
+<p>In general, services are created once ordered from service catalogs.</p>
+
+<p>Service resources can also be created as follows:</p>
+
+<pre><code class="language-data">POST /api/services
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"create"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"test_service_name"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"description"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Test Service"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"parent_service"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/services/15"</span><span class="w"> </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>In the above example <em>parent_service</em> is an <em>href</em> or <em>id</em> reference to
+an existing service.</p>
+
+<p><strong>Note:</strong></p>
+
+<p>Please refer to the <a href="../appendices/resource_attributes.html#services">Resource Attributes</a> page for a
+list of available attributes when creating Services.</p>
+
+<h4 id="service-actions-">
+<a class="anchor" href="#service-actions-" aria-hidden="true"><span class="octicon octicon-link"></span></a>Service Actions ====</h4>
+
+<p>Once services are ordered from a catalog, they can be:</p>
+
+<ul>
+  <li>
+    <p><a href="#service-editing">Edited</a> (Basic)</p>
+  </li>
+  <li>
+    <p><a href="#service-retiring-now">Retired now</a></p>
+  </li>
+  <li>
+    <p><a href="#service-retiring-future">Retired in future</a></p>
+  </li>
+  <li>
+    <p><a href="#service-reconfiguring">Reconfigured</a></p>
+  </li>
+  <li>
+    <p><a href="#service-started">Started</a></p>
+  </li>
+  <li>
+    <p><a href="#service-stopped">Stopped</a></p>
+  </li>
+  <li>
+    <p><a href="#service-suspended">Suspended</a></p>
+  </li>
+  <li>
+    <p><a href="#service-deleting">Deleted</a></p>
+  </li>
+</ul>
+
+<p>Additional Service actions include:</p>
+
+<ul>
+  <li>
+    <p><a href="#service-add-remove-resources">Adding and Removing Resources from
+Services</a></p>
+  </li>
+  <li>
+    <p><a href="#service-add-provider-vms">Adding Provider VMs to Services</a></p>
+  </li>
+  <li>
+    <p><a href="#service-queue-chargeback-report">Requesting a Chargeback Report for a
+Service</a></p>
+  </li>
+</ul>
+
+<p>Other than service creates and edits, service actions return the action
+response as in the following example:</p>
+
+<p>Request:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/services/12
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"start"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Response:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"success"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Service id:12 name:'SampleService' starting"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"task_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"62"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"task_href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/tasks/62"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/services/12"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="service-editing">
+<a class="anchor" href="#service-editing" aria-hidden="true"><span class="octicon octicon-link"></span></a>Service Editing</h4>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/services/:id
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+   </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"edit"</span><span class="p">,</span><span class="w">
+   </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+     </span><span class="nl">"name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Updated Service Name"</span><span class="p">,</span><span class="w">
+     </span><span class="nl">"description"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Updated Service Description"</span><span class="w">
+   </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="adding-and-removing-resources-from-services">
+<a class="anchor" href="#adding-and-removing-resources-from-services" aria-hidden="true"><span class="octicon octicon-link"></span></a>Adding and Removing Resources from Services</h4>
+
+<p>Adding and removing resources from services is made available with the
+following actions:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>add_resource</td>
+    </tr>
+    <tr>
+      <td>remove_resource</td>
+    </tr>
+    <tr>
+      <td>remove_all_resources</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The following example adds a single resource to a service:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/services/:id
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"add_resource"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/vms/11"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>The following example bulk adds resources to multiple services:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/services
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+   </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"add_resource"</span><span class="p">,</span><span class="w">
+   </span><span class="nl">"resources"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+      </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/services/3"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/vms/11"</span><span class="w"> </span><span class="p">}</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/services/3"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhot:3000/api/vms/12"</span><span class="w"> </span><span class="p">}</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/services/4"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/vms/21"</span><span class="w"> </span><span class="p">}</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/services/5"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/vms/22"</span><span class="w"> </span><span class="p">}</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+   </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>The following example removes a single resource from a service:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/services/:id
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"remove_resource"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/vms/11"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>The following example removes resources in bulk from multiple services:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/services
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"remove_resource"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/services/3"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/vms/11"</span><span class="w"> </span><span class="p">}</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/services/3"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhot:3000/api/vms/12"</span><span class="w"> </span><span class="p">}</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/services/4"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/vms/21"</span><span class="w"> </span><span class="p">}</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/services/5"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/vms/22"</span><span class="w"> </span><span class="p">}</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>The following example removes all resources from a single service:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/services/:id
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"remove_all_resources"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>The following example removes all resources in bulk from multiple
+services:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/services
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"remove_all_resources"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/services/11"</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/services/12"</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/services/13"</span><span class="w"> </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="adding-provider-vms-to-services">
+<a class="anchor" href="#adding-provider-vms-to-services" aria-hidden="true"><span class="octicon octicon-link"></span></a>Adding Provider VMs to Services</h4>
+
+<p>For cases where VMs are created externally, i.e. via Ansible Playbooks,
+this action allows the system to identify the VMs created and link those
+VMs back to the service.</p>
+
+<pre><code class="language-data">POST /api/services/:id
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"add_provider_vms"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"provider"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhot:3000/api/providers/11"</span><span class="w"> </span><span class="p">}</span><span class="w">
+    </span><span class="nl">"uid_ems"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+      </span><span class="s2">"provider_vm_id1"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"provider_vm_id2"</span><span class="p">,</span><span class="w">
+      </span><span class="err">...</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="requesting-a-chargeback-report-for-a-service">
+<a class="anchor" href="#requesting-a-chargeback-report-for-a-service" aria-hidden="true"><span class="octicon octicon-link"></span></a>Requesting a Chargeback Report for a Service</h4>
+
+<p>This action will request a chargeback report for the service.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/services/:id
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"queue_chargeback_report"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>The queue_chargeback_report action will return an action response
+which includes the task reference as shown here:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"success"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Queued chargeback report generation for Service id:1 name:'test_service1'"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"task_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"39"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"task_href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/tasks/39"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>The task_href can be queried and upon completion of the task, the
+chargeback report for the service can be queried as follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/services/:id?attributes=chargeback_report
+</code></pre></div></div>
+
+<h4 id="service-retiring-now">
+<a class="anchor" href="#service-retiring-now" aria-hidden="true"><span class="octicon octicon-link"></span></a>Service Retiring (now)</h4>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/services/:id
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"request_retire"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="service-retiring-future">
+<a class="anchor" href="#service-retiring-future" aria-hidden="true"><span class="octicon octicon-link"></span></a>Service Retiring (future)</h4>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/services/:id
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"request_retire"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"date"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"10/30/2015"</span><span class="p">,</span><span class="w"> </span><span class="nl">"warn"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"5"</span><span class="w"> </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="service-reconfiguring">
+<a class="anchor" href="#service-reconfiguring" aria-hidden="true"><span class="octicon octicon-link"></span></a>Service Reconfiguring</h4>
+
+<p>When a service is defined with a Reconfigure Automation Entrypoint, the
+<em>reconfigure</em> action is shown as a valid action for that service.</p>
+
+<p>This action takes any of the dialog fields the service supports during
+reconfiguration.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/services/:id
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"reconfigure"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"field1"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"updated field1 value"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"field2"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"updated field2 value"</span><span class="p">,</span><span class="w">
+    </span><span class="err">...</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="starting-services">
+<a class="anchor" href="#starting-services" aria-hidden="true"><span class="octicon octicon-link"></span></a>Starting Services</h4>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/services/:id
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"start"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="stopping-services">
+<a class="anchor" href="#stopping-services" aria-hidden="true"><span class="octicon octicon-link"></span></a>Stopping Services</h4>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/services/:id
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"stop"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="suspending-services">
+<a class="anchor" href="#suspending-services" aria-hidden="true"><span class="octicon octicon-link"></span></a>Suspending Services</h4>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/services/:id
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"suspend"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="deleting-services">
+<a class="anchor" href="#deleting-services" aria-hidden="true"><span class="octicon octicon-link"></span></a>Deleting Services</h4>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>DELETE /api/services/:id
+</code></pre></div></div>
+
+<p>Or via the delete action for deleting multiple services:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/services
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"delete"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/services/101"</span><span class="p">,</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/services/102"</span><span class="p">,</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/services/103"</span><span class="w">
+    </span><span class="err">...</span><span class="w">
+  </span><span class="err">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="service-requests-">
+<a class="anchor" href="#service-requests-" aria-hidden="true"><span class="octicon octicon-link"></span></a>Service Requests ===</h3>
+
+<ul>
+  <li>
+    <p><a href="#querying-service-requests">Querying Service Requests</a></p>
+  </li>
+  <li>
+    <p><a href="#approving-denying-service-requests">Approving or Denying Service
+Requests</a></p>
+  </li>
+  <li>
+    <p><a href="#adding-approvers-service-requests">Adding Approvers to Service
+Requests</a></p>
+  </li>
+  <li>
+    <p><a href="#removing-approvers-service-requests">Removing Approvers to Service
+Requests</a></p>
+  </li>
+  <li>
+    <p><a href="#editing-request-tasks">Editing Request Tasks</a></p>
+  </li>
+</ul>
+
+<h4 id="querying-service-requests">
+<a class="anchor" href="#querying-service-requests" aria-hidden="true"><span class="octicon octicon-link"></span></a>Querying Service Requests</h4>
+
+<p>Once services are ordered from a catalog, service requests can be
+monitored as follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/service_requests/:id
+</code></pre></div></div>
+
+<p><strong>Note:</strong></p>
+
+<p>The request tasks of service requests can be queried by expanding the
+request_tasks as follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/service_requests/:id?expand=request_tasks
+</code></pre></div></div>
+
+<p>or by fetching them directly as follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/service_requests/:id/request_tasks?expand=resources
+</code></pre></div></div>
+
+<h4 id="approving-or-denying-service-requests">
+<a class="anchor" href="#approving-or-denying-service-requests" aria-hidden="true"><span class="octicon octicon-link"></span></a>Approving or Denying Service Requests</h4>
+
+<p>If a service request is not auto approved, it can be approved or denied
+via the actions <em>approve</em> and <em>deny</em> on the service request resource.</p>
+
+<h5 id="approving-a-service-request">
+<a class="anchor" href="#approving-a-service-request" aria-hidden="true"><span class="octicon octicon-link"></span></a>Approving a Service Request</h5>
+
+<pre><code class="language-data">POST /api/service_requests/:id
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"approve"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"reason"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"reason for approval"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="denying-a-service-request">
+<a class="anchor" href="#denying-a-service-request" aria-hidden="true"><span class="octicon octicon-link"></span></a>Denying a Service Request</h4>
+
+<pre><code class="language-data">POST /api/service_requests/:id
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"deny"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"reason"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"reason for denial"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="adding-approvers-to-service-requests">
+<a class="anchor" href="#adding-approvers-to-service-requests" aria-hidden="true"><span class="octicon octicon-link"></span></a>Adding Approvers to Service Requests</h4>
+
+<p>Approvers can be added to service requests with the <em>add_approver</em>
+action. Approvers can be specified by <em>user_id</em> or <em>user</em> reference
+including an <em>href</em> or <em>id</em> of the approver.</p>
+
+<pre><code class="language-data">POST /api/service_requests/:id
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"add_approver"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"user_id"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">11</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Or one of the following signatures:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"add_approver"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"user"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"id"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">11</span><span class="w">  </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"add_approver"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"user"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/users/11"</span><span class="w"> </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Approvers can also be added in bulk as follows:</p>
+
+<pre><code class="language-data">POST /api/service_requests
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"add_approver"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/service_requests/101"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"user_id"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"11"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/service_requests/102"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"user"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"id"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">11</span><span class="w"> </span><span class="p">}</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/service_requests/103"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"user"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/users/11"</span><span class="w"> </span><span class="p">}</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="removing-approvers-from-service-requests">
+<a class="anchor" href="#removing-approvers-from-service-requests" aria-hidden="true"><span class="octicon octicon-link"></span></a>Removing Approvers from Service Requests</h4>
+
+<p>Approvers can be removed from service requests with the
+<em>remove_approver</em> action. Approvers can be specified by <em>user_id</em> or
+<em>user</em> reference including an <em>href</em> or <em>id</em> of the approver.</p>
+
+<pre><code class="language-data">POST /api/service_requests/:id
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"remove_approver"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"user_id"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"11"</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Approvers can also be removed in bulk as follows:</p>
+
+<pre><code class="language-data">POST /api/service_requests
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"remove_approver"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/service_requests/101"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"user_id"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"11"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/service_requests/102"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"user"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"id"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"11"</span><span class="w"> </span><span class="p">}</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/service_requests/103"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"user"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/users/11"</span><span class="w"> </span><span class="p">}</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="editing-request-tasks">
+<a class="anchor" href="#editing-request-tasks" aria-hidden="true"><span class="octicon octicon-link"></span></a>Editing Request Tasks</h3>
+
+<p>Request tasks of Service Requests can be updated as follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/service_requests/:id/request_tasks/:request_task_id
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"edit"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"options"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"request_param_a"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"value_a"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"request_param_b"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"value_b"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+

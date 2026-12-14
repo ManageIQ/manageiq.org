@@ -1,0 +1,257 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h1"><a href="#installing-on-kubernetes--openshift">Installing on Kubernetes / Openshift</a>
+<ul>
+<li class="toc-entry toc-h2"><a href="#preparing-the-kubernetes-namespace">Preparing the Kubernetes namespace</a></li>
+<li class="toc-entry toc-h2"><a href="#new-installation">New Installation</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#create-the-custom-resource">Create the Custom Resource</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#migrating-from-appliances">Migrating from Appliances</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#notes">Notes</a></li>
+<li class="toc-entry toc-h3"><a href="#collect-data-from-the-appliance">Collect data from the appliance</a></li>
+<li class="toc-entry toc-h3"><a href="#restore-the-backup-into-the-kubernetes-environment">Restore the backup into the kubernetes environment</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#external-postgresql">External postgresql</a></li>
+</ul>
+</li>
+</ul><h1 id="installing-on-kubernetes--openshift">
+<a class="anchor" href="#installing-on-kubernetes--openshift" aria-hidden="true"><span class="octicon octicon-link"></span></a>Installing on Kubernetes / Openshift</h1>
+
+<h2 id="preparing-the-kubernetes-namespace">
+<a class="anchor" href="#preparing-the-kubernetes-namespace" aria-hidden="true"><span class="octicon octicon-link"></span></a>Preparing the Kubernetes namespace</h2>
+<p>The deploy directory referenced below can be found <a href="https://github.com/ManageIQ/manageiq-pods/tree/master/manageiq-operator/deploy">here</a></p>
+
+<ol>
+  <li>
+    <p>Search for the Custom Resource Definition (CRD) and create it if it doesn’t already exist.</p>
+
+    <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code> $ oc get crds | grep manageiqs.manageiq.org
+ $ oc create -f deploy/crds/manageiq.org_manageiqs_crd.yaml
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Set up RBAC.</p>
+
+    <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code> $ oc create -f deploy/role.yaml
+ $ oc create -f deploy/role_binding.yaml
+ $ oc create -f deploy/service_account.yaml
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Deploy the operator in your namespace.</p>
+
+    <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code> $ oc create -f deploy/operator.yaml
+</code></pre></div>    </div>
+  </li>
+</ol>
+
+<h2 id="new-installation">
+<a class="anchor" href="#new-installation" aria-hidden="true"><span class="octicon octicon-link"></span></a>New Installation</h2>
+
+<h3 id="create-the-custom-resource">
+<a class="anchor" href="#create-the-custom-resource" aria-hidden="true"><span class="octicon octicon-link"></span></a>Create the Custom Resource</h3>
+<p>Make any necessary changes (i.e applicationDomain) that apply to your environment then create the CR (Custom Resource).
+The operator will take action to deploy the application based on the information in the CR.
+It may take several minutes for the database to be initialized and the workers to enter a ready state.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    $ oc create -f deploy/crds/manageiq.org_v1alpha1_manageiq_cr.yaml
+</code></pre></div></div>
+
+<h2 id="migrating-from-appliances">
+<a class="anchor" href="#migrating-from-appliances" aria-hidden="true"><span class="octicon octicon-link"></span></a>Migrating from Appliances</h2>
+
+<h3 id="notes">
+<a class="anchor" href="#notes" aria-hidden="true"><span class="octicon octicon-link"></span></a>Notes</h3>
+
+<ul>
+  <li>
+    <p>Multi-server / multi-zone:
+Current architecture in podified limits us to running a single server and zone in a Kubernetes namespace.
+Therefore, when migrating from a multi-appliance and/or multi-zone appliance architecture, you will need to choose a single server to assume the identity of.
+This server should have the UI and web service roles enabled before taking the database backup to ensure that those workers will start when deployed in the podified environment.
+All desired roles and settings will need to be configured on this server.</p>
+  </li>
+  <li>
+    <p>Multi-region:
+Multi-region deployments are slightly more complicated in a podified environment since postgres isn’t as easily exposed outside the project / cluster.
+If all of the region databases are running outside of the cluster or all of the remote region databases are running outside of the cluster and the global database is in the cluster, everything is configured in the same way as appliances.
+If the global region database is migrated from an appliance to a pod, the replication subscriptions will need to be recreated.
+If any of the remote region databases are running in the cluster, the <code class="language-plaintext highlighter-rouge">postgresql</code> service for those databases will need to be exposed using a <a href="https://kubernetes.io/docs/concepts/services-networking/service/#nodeport">node port</a>.
+To publish the postgresql service on a node port, patch the service using <code class="language-plaintext highlighter-rouge">$ kubectl patch service/postgresql --patch '{"spec": {"type": "NodePort"}}'</code>.
+Now you will see the node port listed (31871 in this example) as well as the internal service port (5432).  This node port can be used along with the IP address of any node in the cluster to access the postgresql service.</p>
+
+    <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code>  $ oc get service/postgresql
+  NAME         TYPE       CLUSTER-IP   EXTERNAL-IP   PORT(S)          AGE
+  postgresql   NodePort   192.0.2.1    &lt;none&gt;        5432:31871/TCP   2m
+</code></pre></div>    </div>
+  </li>
+</ul>
+
+<h3 id="collect-data-from-the-appliance">
+<a class="anchor" href="#collect-data-from-the-appliance" aria-hidden="true"><span class="octicon octicon-link"></span></a>Collect data from the appliance</h3>
+<ol>
+  <li>
+    <p>Take a backup of the database</p>
+
+    <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code> $ pg_dump -Fc -d vmdb_production &gt; /root/pg_dump
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Export the encryption key and Base64 encode it for the Kubernetes Secret.</p>
+
+    <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code> $ vmdb &amp;&amp; rails r "puts Base64.encode64(ManageIQ::Password.v2_key.to_s)"
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Get the region number</p>
+
+    <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code> $ vmdb &amp;&amp; rails r "puts MiqRegion.my_region.region"
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Get the GUID of the server that you want to run as.</p>
+
+    <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code> $ vmdb &amp;&amp; cat GUID
+</code></pre></div>    </div>
+  </li>
+</ol>
+
+<h3 id="restore-the-backup-into-the-kubernetes-environment">
+<a class="anchor" href="#restore-the-backup-into-the-kubernetes-environment" aria-hidden="true"><span class="octicon octicon-link"></span></a>Restore the backup into the kubernetes environment</h3>
+<ol>
+  <li>
+    <p>Create a YAML file defining the Custom Resource (CR). Minimally you’ll need the following:</p>
+
+    <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code> apiVersion: manageiq.org/v1alpha1
+ kind: ManageIQ
+ metadata:
+   name: &lt;friendly name for you CR instance&gt;
+ spec:
+   applicationDomain: &lt;your application domain name&gt;
+   databaseRegion: &lt;region number from the appliance above&gt;
+   serverGuid: &lt;GUID value from appliance above&gt;
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Create the CR in your namespace. Once created, the operator will create several additional resources and start deploying the app.</p>
+
+    <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code> $ oc create -f &lt;file name from above&gt;
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Edit the app secret inserting the encryption key from the appliance. Replace the “encryption-key” value with the value we exported from the appliance above.</p>
+
+    <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code> $ oc edit secret app-secrets
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Find the orchestrator pod and start a debug session into it. Keep this running in the background…</p>
+
+    <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code> $ oc get pods -o name | grep orchestrator
+ $ oc debug pod/orchestrator-123456abcd-789ef
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Temporarily prevent the orchestrator from starting by adding the following to the deployment:</p>
+
+    <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code> $ oc edit deployment/orchestrator
+
+ spec:
+   template:
+     spec:
+       nodeSelector:
+         kubernetes.io/hostname: nope
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Delete the old replica set, the new one will sit in “pending” state.</p>
+
+    <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code> $ oc delete replicaset.apps/orchestrator-123456abcd
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Back in the debug pod from step 4:</p>
+
+    <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code> $ cd /var/www/miq/vmdb
+ $ source ./container_env
+ $ DISABLE_DATABASE_ENVIRONMENT_CHECK=1 rake db:drop db:create
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p><code class="language-plaintext highlighter-rouge">oc rsh</code> into the database pod and restore the database backup</p>
+
+    <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code> $ cd /var/lib/pgsql
+ # --- download your backup here ---
+ $ pg_restore -d vmdb_production &lt;your_backup_file&gt;
+ $ rm -f &lt;your_backup_file&gt;
+ $ exit
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Back in the debug pod from step 4:</p>
+
+    <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code> $ rake db:migrate
+ $ exit
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Delete the node selector that we added above <code class="language-plaintext highlighter-rouge">oc edit deployment/orchestrator</code> removing:</p>
+
+    <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code>spec:
+  template:
+    spec:
+      nodeSelector:
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Delete the pending orchestrator deployment</p>
+
+    <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code>$ oc delete replicaset.apps/orchestrator-98765cba
+</code></pre></div>    </div>
+  </li>
+</ol>
+
+<p>Done! The orchestrator will start deploying the rest of the pods required to run the application.</p>
+
+<h2 id="external-postgresql">
+<a class="anchor" href="#external-postgresql" aria-hidden="true"><span class="octicon octicon-link"></span></a>External postgresql</h2>
+
+<p>Running with an external Postgres server is an option, if you want the default internal Postgres you can skip this step. Additionally, if you want to secure the connection, you need to include the optional parameters <code class="language-plaintext highlighter-rouge">sslmode=verify-full</code> and <code class="language-plaintext highlighter-rouge">rootcertificate</code> when you create the secret. To do this, manually create the secret and substitute your values before you create the CR.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    $ oc create secret generic postgresql-secrets \
+      --from-literal=dbname=vmdb_production \
+      --from-literal=hostname=YOUR_HOSTNAME \
+      --from-literal=port=5432 \
+      --from-literal=password=YOUR_PASSWORD_HERE \
+      --from-literal=username=YOUR_USERNAME_HERE \
+      --from-literal=sslmode=verify-full \ # optional
+      --from-file=rootcertificate=path/to/optional/certificate.pem # optional
+</code></pre></div></div>
+
+<p>Note: If wanted, the secret name is also customizable by setting <code class="language-plaintext highlighter-rouge">databaseSecret</code> in the CR.</p>
+
+

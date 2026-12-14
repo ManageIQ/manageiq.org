@@ -1,0 +1,306 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h1"><a href="#openstack-providers">OpenStack Providers</a>
+<ul>
+<li class="toc-entry toc-h2"><a href="#adding-openstack-providers">Adding OpenStack Providers</a></li>
+<li class="toc-entry toc-h2"><a href="#configuring-the-overcloud-to-store-events">Configuring the Overcloud to Store Events</a></li>
+</ul>
+</li>
+</ul><h1 id="openstack-providers">
+<a class="anchor" href="#openstack-providers" aria-hidden="true"><span class="octicon octicon-link"></span></a>OpenStack Providers</h1>
+
+<h2 id="adding-openstack-providers">
+<a class="anchor" href="#adding-openstack-providers" aria-hidden="true"><span class="octicon octicon-link"></span></a>Adding OpenStack Providers</h2>
+
+<p>ManageIQ supports operating with the OpenStack <code class="language-plaintext highlighter-rouge">admin</code> tenant.
+When creating an OpenStack provider in ManageIQ, select the
+OpenStack provider’s <code class="language-plaintext highlighter-rouge">admin</code> user because it is the default
+administrator of the OpenStack <code class="language-plaintext highlighter-rouge">admin</code> tenant. When using the <code class="language-plaintext highlighter-rouge">admin</code>
+credentials, a user in ManageIQ provisions into the <code class="language-plaintext highlighter-rouge">admin</code>
+tenant, and sees images, networks, and instances that are associated
+with the <code class="language-plaintext highlighter-rouge">admin</code> tenant.</p>
+
+<p><strong>Note:</strong></p>
+
+<p>In OpenStack, you must add <code class="language-plaintext highlighter-rouge">admin</code> as a member of all tenants that users want to access and use in ManageIQ.</p>
+
+<p>See <a href="../managing_infrastructure_and_inventory/index.html#cloud-tenants">Cloud Tenants</a> in <em>Managing Infrastructure and Inventory</em> for information on working with OpenStack tenants (projects) in ManageIQ.</p>
+
+<p>When adding an OpenStack cloud or infrastructure provider, enable
+<em>tenant mapping</em> in ManageIQ to map any existing tenants
+from that provider.</p>
+
+<p>This means ManageIQ will create new cloud tenants to match
+each existing OpenStack tenant; each new cloud tenant and its
+corresponding OpenStack tenant will have identical resource assignments
+(including user and role synchronization) with the exception of quotas.
+Tenant quotas are not synchronized between ManageIQ and
+OpenStack, and are available for reporting purposes only. You can manage
+quotas in ManageIQ but this will not affect the quotas
+created in OpenStack.</p>
+
+<p>During a provider refresh, ManageIQ will also check for
+any changes to the tenant list in OpenStack. ManageIQ will
+create new cloud tenants to match any new tenants, and delete any cloud
+tenants whose corresponding OpenStack tenants no longer exist.
+ManageIQ will also replicate any changes to OpenStack
+tenants to their corresponding cloud tenants.</p>
+
+<p>If you leave tenant mapping disabled, ManageIQ will not
+create cloud tenants or tenant object hierarchy from OpenStack.</p>
+
+<p><strong>Note:</strong></p>
+
+<p>You can set whether ManageIQ should use the Telemetry service or Advanced Message Queueing Protocol (AMQP) for event monitoring. If you choose Telemetry, you should first configure the <strong>ceilometer</strong> service on the overcloud to store events. See <a href="../managing_providers/index.html#configuring-the-overcloud-to-store-events">Configuring the Overcloud to Store Events</a> for instructions.</p>
+
+<p>For more information, see <a href="https://access.redhat.com/documentation/en-us/red_hat_openstack_platform/11/html/architecture_guide/components#comp-telemetry" target="_blank">OpenStack Telemetry
+(ceilometer)</a> in the Red Hat OpenStack Platform <em>Architecture Guide</em>.</p>
+
+<p><strong>Note:</strong></p>
+
+<p>To authenticate the provider using a self-signed Certificate Authority (CA), configure the ManageIQ appliance to trust the certificate using the steps in <a href="#app-self_signed_CA">Using a Self-Signed CA Certificate</a> before adding the provider.</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Compute &gt; Clouds &gt; Providers</strong>.</p>
+  </li>
+  <li>
+    <p>Click <strong>Configuration</strong>, then click
+<img src="../images/1862.png" alt="1862"> (<strong>Add a New Cloud Provider</strong>).</p>
+  </li>
+  <li>
+    <p>From the <strong>Type</strong> list, select <strong>OpenStack</strong>.</p>
+  </li>
+  <li>
+    <p>Enter a <strong>Name</strong> for the provider.</p>
+  </li>
+  <li>
+    <p>Select the appropriate <strong>Zone</strong> for the provider. By default, the
+zone is set to <strong>default</strong>.</p>
+
+    <p><strong>Note:</strong></p>
+
+    <p>For more information, see the definition of host aggregates and availability zones in <a href="https://access.redhat.com/documentation/en-us/red_hat_openstack_platform/11/html/architecture_guide/components#comp-compute">OpenStack Compute (nova)</a> in the Red Hat OpenStack Platform <em>Architecture Guide</em>.</p>
+  </li>
+  <li>
+    <p>Enter the OpenStack region in <strong>Provider Region</strong>.</p>
+  </li>
+  <li>
+    <p>(Optional) Select an associated <strong>Openstack Infra Provider</strong></p>
+  </li>
+  <li>
+    <p>Select the appropriate <strong>API Version</strong> from the list. The default is
+<code class="language-plaintext highlighter-rouge">Keystone v2</code>.</p>
+
+    <p>If you select <code class="language-plaintext highlighter-rouge">Keystone v3</code>, enter the <code class="language-plaintext highlighter-rouge">Keystone V3 Domain ID</code> that
+ManageIQ should use. This is the domain of the user account
+you will be specifying later in the <strong>Default</strong> tab. If domains are
+not configured in the provider, enter <strong>default</strong>.</p>
+
+    <p><strong>Note:</strong></p>
+
+    <p>Keystone API v3 is required to create cloud tenants on OpenStack
+cloud providers.</p>
+
+    <p><strong>Note:</strong></p>
+
+    <ul>
+      <li>With Keystone API v3, domains are used to determine administrative
+boundaries of service entities in OpenStack. Domains allow you to
+group users together for various purposes, such as setting
+domain-specific configuration or security options. For more
+information, see <a href="https://access.redhat.com/documentation/en-us/red_hat_openstack_platform/11/html-single/architecture_guide/#comp-identity">OpenStack Identity
+(keystone)</a>
+in the Red Hat OpenStack Platform <em>Architecture Guide</em>.</li>
+    </ul>
+  </li>
+</ol>
+
+<ul>
+  <li>The provider you are creating will be able to see projects for the
+given domain only. To see projects for other domains, add it as
+another cloud provider. For more information on domain management in
+OpenStack, see <a href="https://access.redhat.com/documentation/en-us/red_hat_openstack_platform/11/html-single/users_and_identity_management_guide/#Domains">Domain
+Management</a>
+in the Red Hat OpenStack Platform <em>Users and Identity Management
+Guide</em>.</li>
+</ul>
+
+<ol>
+  <li>
+    <p>(Optional) Enable tenant mapping by toggling the <strong>Tenant Mapping
+Enabled</strong> option to <strong>Yes</strong>. This synchronizes resources and users
+between the OpenStack cloud provider and ManageIQ. By
+default, tenant mapping is disabled.</p>
+  </li>
+  <li>
+    <p>In the <strong>Default</strong> tab, under <strong>Endpoints</strong>, configure the host and authentication details of your OpenStack provider:</p>
+
+    <ol>
+      <li>
+        <p>Select a <strong>Security Protocol</strong> method to specify how to authenticate the provider:</p>
+
+        <ul>
+          <li>
+            <p><strong>SSL without validation</strong>: Authenticate the provider insecurely using SSL.</p>
+          </li>
+          <li>
+            <p><strong>SSL</strong>: Authenticate the provider securely using a trusted Certificate Authority. Select this option if the provider has a valid SSL certificate and it is signed by a trusted
+Certificate Authority. No further configuration is required for this option. This is the recommended authentication
+method.</p>
+          </li>
+          <li>
+            <p><strong>Non-SSL</strong>: Connect to the provider insecurely using only
+HTTP protocol, without SSL.</p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p>In <strong>Hostname (or IPv4 or IPv6 address)</strong>, enter the public IP
+or fully qualified domain name of the OpenStack Keystone
+service.</p>
+
+        <p><strong>Note:</strong></p>
+
+        <p>The hostname required here is also the <strong>OS_AUTH_URL</strong> value in the <strong>~/overcloudrc</strong> file generated by the director (see <a href="https://access.redhat.com/documentation/en-us/red_hat_openstack_platform/11/html-single/director_installation_and_usage/#sect-Accessing_the_Overcloud">Accessing the Overcloud</a> in Red Hat OpenStack Platform <em>Director Installation and Usage</em>), or the <strong>~/keystonerc_admin</strong> file generated by Packstack (see <a href="https://access.redhat.com/articles/1127153">Evaluating OpenStack: Single-Node Deployment</a>).</p>
+      </li>
+      <li>
+        <p>In <strong>API Port</strong>, set the public port used by the OpenStack
+Keystone service. By default, OpenStack uses port 5000 for
+non-SSL security protocol. For SSL, API port is 13000 by
+default.</p>
+      </li>
+      <li>
+        <p>In the <strong>Username</strong> field, enter the name of a user in the
+OpenStack environment.</p>
+
+        <div class="important">
+
+In environments that use Keystone v3 authentication, the user
+must have the **admin** role for the relevant domain.
+
+</div>
+      </li>
+      <li>
+        <p>In the <strong>Password</strong> field, enter the password for the user.</p>
+      </li>
+      <li>
+        <p>Click <strong>Validate</strong> to confirm ManageIQ can connect to the
+OpenStack provider.</p>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <p>Next, configure how ManageIQ should receive events from the
+OpenStack provider. Click the <strong>Events</strong> tab in the <strong>Endpoints</strong>
+section to start.</p>
+
+    <ul>
+      <li>
+        <p>To use the Telemetry service of the OpenStack provider, select <strong>Ceilometer</strong>. Before you do so, the provider must first be configured accordingly. See <a href="../managing_providers/index.html#configuring-the-overcloud-to-store-events">Configuring the Overcloud to Store Events</a> for details.</p>
+      </li>
+      <li>
+        <p>If you prefer to use the AMQP Messaging bus instead, or eventing
+is not enabled on Ceilometer, select <strong>AMQP</strong> and configure the
+following:</p>
+
+        <ol>
+          <li>
+            <p>Select a <strong>Security Protocol</strong> method.</p>
+          </li>
+          <li>
+            <p>In <strong>Hostname (or IPv4 or IPv6 address)</strong> (of the <strong>Events</strong>
+tab, under <strong>Endpoints</strong>), enter the public IP or fully
+qualified domain name of the AMQP host.</p>
+          </li>
+          <li>
+            <p>In the <strong>API Port</strong>, set the public port used by AMQP. By
+default, OpenStack uses port 5672 for this.</p>
+          </li>
+          <li>
+            <p>In the <strong>Username</strong> field, enter the name of an OpenStack
+user with privileged access (for example, <strong>admin</strong>). Then,
+provide its corresponding password in the <strong>Password</strong>
+field.</p>
+          </li>
+          <li>
+            <p>Click <strong>Validate</strong> to confirm the credentials.</p>
+          </li>
+        </ol>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p>Click <strong>Add</strong> after configuring the cloud provider.</p>
+  </li>
+</ol>
+
+<p><strong>Note:</strong></p>
+
+<ul>
+  <li>
+    <p>To collect inventory and metrics from an OpenStack environment, the
+ManageIQ appliance requires that the adminURL endpoint for
+the OpenStack environment be on a non-private network. Hence, the
+OpenStack adminURL endpoint should be assigned an IP address other
+than <code class="language-plaintext highlighter-rouge">192.168.x.x</code>. Additionally, all the Keystone endpoints must be
+accessible, otherwise refresh will fail.</p>
+  </li>
+  <li>
+    <p>Collecting capacity and utilization data from an OpenStack cloud provider requires selecting the <strong>Collect for All Clusters</strong> option under <strong>Configuration</strong>, in the settings menu. For information, see <a href="../general_configuration/index.html#capacity-and-utilization-collection">Capacity and Utilization Collections</a> in the <em>General Configuration Guide</em>.</p>
+  </li>
+</ul>
+
+<h2 id="configuring-the-overcloud-to-store-events">
+<a class="anchor" href="#configuring-the-overcloud-to-store-events" aria-hidden="true"><span class="octicon octicon-link"></span></a>Configuring the Overcloud to Store Events</h2>
+
+<p>By default, the Telemetry service does not store events emitted by other
+services in a Red Hat OpenStack Platform environment. The following
+procedure outlines how to enable the Telemetry service on your OpenStack
+cloud provider to store such events. This ensures that events are
+exposed to ManageIQ when a Red Hat OpenStack Platform environment
+is added as a cloud provider.</p>
+
+<ol>
+  <li>
+    <p>Log in to the undercloud host.</p>
+  </li>
+  <li>
+    <p>Create an environment file called <em>ceilometer.yaml</em>, and add the
+following contents:</p>
+
+    <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code>parameter_defaults:
+  CeilometerStoreEvents: true
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Please see the below <strong>NOTE</strong>.</p>
+  </li>
+</ol>
+
+<p>If your OpenStack cloud provider was not deployed through the
+undercloud, you can also set this manually. To do so:</p>
+
+<ol>
+  <li>
+    <p>Log in to your Controller node.</p>
+  </li>
+  <li>
+    <p>Edit <em>/etc/ceilometer/ceilometer.conf</em>, and specify the following
+option:</p>
+
+    <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code>store_events = True
+</code></pre></div>    </div>
+  </li>
+</ol>
+
+<p><strong>Note:</strong></p>
+
+<p>Passing the newly created environment file to the overcloud deployment is environment specific and requires executing commands in particular order depending on use of variables. For further information please see
+<a href="https://access.redhat.com/documentation/en-us/red_hat_openstack_platform/11/html/director_installation_and_usage/"><em>Director Installation and Usage</em></a>
+in the Red Hat OpenStack Platform documentation.</p>
+
+

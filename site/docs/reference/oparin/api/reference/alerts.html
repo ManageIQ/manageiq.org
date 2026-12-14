@@ -1,0 +1,221 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#alert-management">Alert Management</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#querying-alerts">Querying Alerts</a></li>
+<li class="toc-entry toc-h3"><a href="#querying-alert-actions">Querying Alert Actions</a></li>
+<li class="toc-entry toc-h3"><a href="#creating-alert-actions">Creating Alert Actions</a></li>
+<li class="toc-entry toc-h3"><a href="#querying-alert-definitions">Querying Alert Definitions</a></li>
+<li class="toc-entry toc-h3"><a href="#creating-alert-definitions">Creating Alert Definitions</a></li>
+<li class="toc-entry toc-h3"><a href="#editing-alert-definitions">Editing Alert Definitions</a></li>
+<li class="toc-entry toc-h3"><a href="#deleting-alert-definitions">Deleting Alert Definitions</a></li>
+</ul>
+</li>
+</ul><h2 id="alert-management">
+<a class="anchor" href="#alert-management" aria-hidden="true"><span class="octicon octicon-link"></span></a>Alert Management</h2>
+
+<p>Management of alerts, alert actions and alert definitions is provided
+via the following collections and subcollections:</p>
+
+<pre><code class="language-data">/api/alerts
+/api/alerts/:id/alert_actions
+
+/api/alert_definitions
+</code></pre>
+
+<p>Queries of alerts:</p>
+
+<ul>
+  <li><a href="#querying-alerts">Querying Alerts</a></li>
+</ul>
+
+<p>Queries and creation of alert actions:</p>
+
+<ul>
+  <li>
+    <p><a href="#querying-alert-actions">Querying Alert Actions</a></p>
+  </li>
+  <li>
+    <p><a href="#creating-alert-actions">Creating Alert Actions</a></p>
+  </li>
+</ul>
+
+<p>Full CRUD actions on alert definitions:</p>
+
+<ul>
+  <li>
+    <p><a href="#querying-alert-definitions">Querying Alert Definitions</a></p>
+  </li>
+  <li>
+    <p><a href="#creating-alert-definitions">Creating Alert Definitions</a></p>
+  </li>
+  <li>
+    <p><a href="#editing-alert-definitions">Editing Alert Definitions</a></p>
+  </li>
+  <li>
+    <p><a href="#deleting-alert-definitions">Deleting Alert Definitions</a></p>
+  </li>
+</ul>
+
+<h3 id="querying-alerts">
+<a class="anchor" href="#querying-alerts" aria-hidden="true"><span class="octicon octicon-link"></span></a>Querying Alerts</h3>
+
+<p>Querying all alerts in the system is simply:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/alerts
+</code></pre></div></div>
+
+<p>Getting details on a specific alert:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/alerts/:id
+</code></pre></div></div>
+
+<h3 id="querying-alert-actions">
+<a class="anchor" href="#querying-alert-actions" aria-hidden="true"><span class="octicon octicon-link"></span></a>Querying Alert Actions</h3>
+
+<p>Querying all alert actions of a specific alert is done via the
+subcollection as follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/alerts/:alert_id/alert_actions
+</code></pre></div></div>
+
+<p>Querying an alert action of a specific alert is done via the
+subcollection resource as follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/alerts/:alert_id/alert_actions/:alert_action_id
+</code></pre></div></div>
+
+<h3 id="creating-alert-actions">
+<a class="anchor" href="#creating-alert-actions" aria-hidden="true"><span class="octicon octicon-link"></span></a>Creating Alert Actions</h3>
+
+<p>Creating an alert action for a specific alert can be done by the
+following POST:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/alerts/:alert_id/alert_actions
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action_type"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"custom_automation"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"comment"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Comment about the Alert Action"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="querying-alert-definitions">
+<a class="anchor" href="#querying-alert-definitions" aria-hidden="true"><span class="octicon octicon-link"></span></a>Querying Alert Definitions</h3>
+
+<p>Querying all alert definitions in the system is simply:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/alert_definitions
+</code></pre></div></div>
+
+<p>Getting details on a specific alert definition:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/alert_definitions/:id
+</code></pre></div></div>
+
+<h3 id="creating-alert-definitions">
+<a class="anchor" href="#creating-alert-definitions" aria-hidden="true"><span class="octicon octicon-link"></span></a>Creating Alert Definitions</h3>
+
+<p>Alert definitions can be created via a POST to the alert definitions
+collection or via the <strong>create</strong> action signature which also allows
+creation of multiple alert definitions in a single request.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/alert_definitions
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"description"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Test Alert Definition"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"db"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"ContainerNode"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"expression"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"eval_method"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"dwh_generic"</span><span class="p">,</span><span class="w"> </span><span class="nl">"mode"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"internal"</span><span class="p">,</span><span class="w"> </span><span class="nl">"options"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{}</span><span class="w"> </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"options"</span><span class="w">    </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"notifications"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"delay_next_evaluation"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">600</span><span class="p">,</span><span class="w"> </span><span class="nl">"evm_event"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"enabled"</span><span class="w">    </span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>or creating multiple alert definitions:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"create"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"description"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Sample Alert Definition 1"</span><span class="p">,</span><span class="w"> </span><span class="err">...</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"description"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Sample Alert Definition 2"</span><span class="p">,</span><span class="w"> </span><span class="err">...</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="err">...</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p><strong>Note:</strong></p>
+
+<p>Please refer to the <a href="../appendices/resource_attributes.html#alert-definitions">Resource Attributes</a>
+page for a list of available attributes when creating alert definitions.</p>
+
+<h3 id="editing-alert-definitions">
+<a class="anchor" href="#editing-alert-definitions" aria-hidden="true"><span class="octicon octicon-link"></span></a>Editing Alert Definitions</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/alert_definitions/:id
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"edit"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"options"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"notifications"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"delay_next_evaluation"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">1200</span><span class="p">,</span><span class="w"> </span><span class="nl">"evm:event"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>or editing multiple alert definitions:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/alert_definitions
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"edit"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/alert_definitions/101"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"options"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"notifications"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"delay_next_evaluation"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">1200</span><span class="p">,</span><span class="w"> </span><span class="nl">"evm:event"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/alert_definitions/102"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"options"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"notifications"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"delay_next_evaluation"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">1200</span><span class="p">,</span><span class="w"> </span><span class="nl">"evm:event"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="err">...</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="deleting-alert-definitions">
+<a class="anchor" href="#deleting-alert-definitions" aria-hidden="true"><span class="octicon octicon-link"></span></a>Deleting Alert Definitions</h3>
+
+<p>Alert definitions can be deleted via either the <strong>delete</strong> POST action
+or via the DELETE HTTP method.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/alert_definitions/101
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"delete"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>or simply:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>DELETE /api/alert_definitions/101
+</code></pre></div></div>
+
+<p>Deleting multiple alert definitions can be done as follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/alert_definitions
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"delete"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/alert_definitions/101"</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/alert_definitions/102"</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="err">...</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+

@@ -1,0 +1,315 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h3"><a href="#reconfigure-a-vm---set-memory-and-cpus">Reconfigure a VM - Set Memory and CPUs</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#request">Request:</a></li>
+<li class="toc-entry toc-h4"><a href="#response">Response:</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#reconfigure-a-vm---add-a-disk">Reconfigure a VM - Add a disk</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#request-1">Request:</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#reconfigure-a-vm---remove-a-disk">Reconfigure a VM - Remove a disk</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#request-2">Request:</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#reconfigure-a-vm---resize-a-disk">Reconfigure a VM - Resize a disk</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#request-3">Request:</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#reconfigure-a-vm---add-a-network-adapter">Reconfigure a VM - Add a Network Adapter</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#request-4">Request:</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#reconfigure-a-vm---remove-a-network-adapter">Reconfigure a VM - Remove a Network Adapter</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#request-5">Request:</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#reconfigure-a-vm---modify-a-network-adapter">Reconfigure a VM - Modify a Network Adapter</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#request-6">Request:</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#reconfigure-a-vm---connect-a-cd-rom">Reconfigure a VM - Connect a CD-ROM</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#request-7">Request:</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#reconfigure-a-vm---disconnect-a-cd-rom">Reconfigure a VM - Disconnect a CD-ROM</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#request-8">Request:</a></li>
+</ul>
+</li>
+</ul><h3 id="reconfigure-a-vm---set-memory-and-cpus">
+<a class="anchor" href="#reconfigure-a-vm---set-memory-and-cpus" aria-hidden="true"><span class="octicon octicon-link"></span></a>Reconfigure a VM - Set Memory and CPUs</h3>
+
+<p>If a VM is running it might not be possible to change CPUs and/or memory.  Refer to the <code class="language-plaintext highlighter-rouge">cpu_hot_add_enabled</code>, <code class="language-plaintext highlighter-rouge">cpu_hot_remove_enabled</code>, and <code class="language-plaintext highlighter-rouge">memory_hot_add_enabled</code> properties of the VM to see if what you would like to change is possible.</p>
+
+<h4 id="request">
+<a class="anchor" href="#request" aria-hidden="true"><span class="octicon octicon-link"></span></a>Request:</h4>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/requests
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"create"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"options"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"request_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"vm_reconfigure"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"src_ids"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"2"</span><span class="p">],</span><span class="w">
+    </span><span class="nl">"vm_memory"</span><span class="p">:</span><span class="w"> </span><span class="s2">"8192"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"number_of_cpus"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"cores_per_socket"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="response">
+<a class="anchor" href="#response" aria-hidden="true"><span class="octicon octicon-link"></span></a>Response:</h4>
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"results"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/requests/5"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"5"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"VM Reconfigure for: VM1 - Memory: 8192 MB"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"approval_state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"approved"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"VmReconfigureRequest"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"created_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-12-15T19:25:41Z"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"updated_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-12-15T19:25:41Z"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"requester_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"requester_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Administrator"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"request_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"vm_reconfigure"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"request_state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pending"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"VM Reconfigure - Request Created"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Ok"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"options"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"src_ids"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+          </span><span class="s2">"2"</span><span class="w">
+        </span><span class="p">],</span><span class="w">
+        </span><span class="nl">"request_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"vm_reconfigure"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"vm_memory"</span><span class="p">:</span><span class="w"> </span><span class="s2">"8192"</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="nl">"userid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"admin"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"tenant_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"process"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"initiated_by"</span><span class="p">:</span><span class="w"> </span><span class="s2">"user"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="reconfigure-a-vm---add-a-disk">
+<a class="anchor" href="#reconfigure-a-vm---add-a-disk" aria-hidden="true"><span class="octicon octicon-link"></span></a>Reconfigure a VM - Add a disk</h3>
+
+<h4 id="request-1">
+<a class="anchor" href="#request-1" aria-hidden="true"><span class="octicon octicon-link"></span></a>Request:</h4>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/requests
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"create"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"options"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"request_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"vm_reconfigure"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"src_ids"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"2"</span><span class="p">],</span><span class="w">
+    </span><span class="nl">"disk_add"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+      </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"new_controller_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"VirtualLsiLogicController"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"thin_provisioned"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"disk_size_in_mb"</span><span class="p">:</span><span class="w"> </span><span class="mi">10240</span><span class="p">,</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>The new_controller_type parameter is optional and only used if there are no more open ports on the existing controllers and a new one has to be added.</p>
+
+<p>The valid options are:</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">VirtualLsiLogicController</code></li>
+  <li><code class="language-plaintext highlighter-rouge">ParaVirtualSCSIController</code></li>
+  <li><code class="language-plaintext highlighter-rouge">VirtualBusLogicController</code></li>
+  <li><code class="language-plaintext highlighter-rouge">VirtualLsiLogicSASController</code></li>
+</ul>
+
+<h3 id="reconfigure-a-vm---remove-a-disk">
+<a class="anchor" href="#reconfigure-a-vm---remove-a-disk" aria-hidden="true"><span class="octicon octicon-link"></span></a>Reconfigure a VM - Remove a disk</h3>
+
+<h4 id="request-2">
+<a class="anchor" href="#request-2" aria-hidden="true"><span class="octicon octicon-link"></span></a>Request:</h4>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/requests
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"create"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"options"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"request_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"vm_reconfigure"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"src_ids"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"2"</span><span class="p">],</span><span class="w">
+    </span><span class="nl">"disk_remove"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+      </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"disk_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"[Datastore 0] vm/vm_1.vmdk"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"delete_backing"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>You can retrieve the disk_name from the disk’s <code class="language-plaintext highlighter-rouge">filename</code> property
+Delete backing is optional and defaults to true.</p>
+
+<h3 id="reconfigure-a-vm---resize-a-disk">
+<a class="anchor" href="#reconfigure-a-vm---resize-a-disk" aria-hidden="true"><span class="octicon octicon-link"></span></a>Reconfigure a VM - Resize a disk</h3>
+
+<h4 id="request-3">
+<a class="anchor" href="#request-3" aria-hidden="true"><span class="octicon octicon-link"></span></a>Request:</h4>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/requests
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"create"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"options"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"request_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"vm_reconfigure"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"src_ids"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"2"</span><span class="p">],</span><span class="w">
+    </span><span class="nl">"disk_remove"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+      </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"disk_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"[Datastore 0] vm/vm_1.vmdk"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"disk_size_in_mb"</span><span class="p">:</span><span class="w"> </span><span class="mi">20480</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>You can retrieve the disk_name from the disk’s <code class="language-plaintext highlighter-rouge">filename</code> property
+Decreasing a disk’s size is not supported</p>
+
+<h3 id="reconfigure-a-vm---add-a-network-adapter">
+<a class="anchor" href="#reconfigure-a-vm---add-a-network-adapter" aria-hidden="true"><span class="octicon octicon-link"></span></a>Reconfigure a VM - Add a Network Adapter</h3>
+
+<h4 id="request-4">
+<a class="anchor" href="#request-4" aria-hidden="true"><span class="octicon octicon-link"></span></a>Request:</h4>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/requests
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"create"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"options"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"request_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"vm_reconfigure"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"src_ids"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"2"</span><span class="p">],</span><span class="w">
+    </span><span class="nl">"network_adapter_add"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+      </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"network"</span><span class="p">:</span><span class="w"> </span><span class="s2">"VM Network"</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="reconfigure-a-vm---remove-a-network-adapter">
+<a class="anchor" href="#reconfigure-a-vm---remove-a-network-adapter" aria-hidden="true"><span class="octicon octicon-link"></span></a>Reconfigure a VM - Remove a Network Adapter</h3>
+
+<h4 id="request-5">
+<a class="anchor" href="#request-5" aria-hidden="true"><span class="octicon octicon-link"></span></a>Request:</h4>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/requests
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"create"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"options"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"request_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"vm_reconfigure"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"src_ids"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"2"</span><span class="p">],</span><span class="w">
+    </span><span class="nl">"network_adapter_remove"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+      </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"network"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Network Adapter 1"</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="reconfigure-a-vm---modify-a-network-adapter">
+<a class="anchor" href="#reconfigure-a-vm---modify-a-network-adapter" aria-hidden="true"><span class="octicon octicon-link"></span></a>Reconfigure a VM - Modify a Network Adapter</h3>
+
+<h4 id="request-6">
+<a class="anchor" href="#request-6" aria-hidden="true"><span class="octicon octicon-link"></span></a>Request:</h4>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/requests
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"create"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"options"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"request_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"vm_reconfigure"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"src_ids"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"2"</span><span class="p">],</span><span class="w">
+    </span><span class="nl">"network_adapter_edit"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+      </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Network Adapter 1"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"network"</span><span class="p">:</span><span class="w"> </span><span class="s2">"VM Network 2"</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="reconfigure-a-vm---connect-a-cd-rom">
+<a class="anchor" href="#reconfigure-a-vm---connect-a-cd-rom" aria-hidden="true"><span class="octicon octicon-link"></span></a>Reconfigure a VM - Connect a CD-ROM</h3>
+
+<h4 id="request-7">
+<a class="anchor" href="#request-7" aria-hidden="true"><span class="octicon octicon-link"></span></a>Request:</h4>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/requests
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"create"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"options"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"request_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"vm_reconfigure"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"src_ids"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"2"</span><span class="p">],</span><span class="w">
+    </span><span class="nl">"cdrom_connect"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+      </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"device_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CD/DVD drive 1"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"storage_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"filename"</span><span class="p">:</span><span class="w"> </span><span class="s2">"file.iso"</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="reconfigure-a-vm---disconnect-a-cd-rom">
+<a class="anchor" href="#reconfigure-a-vm---disconnect-a-cd-rom" aria-hidden="true"><span class="octicon octicon-link"></span></a>Reconfigure a VM - Disconnect a CD-ROM</h3>
+
+<h4 id="request-8">
+<a class="anchor" href="#request-8" aria-hidden="true"><span class="octicon octicon-link"></span></a>Request:</h4>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/requests
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"create"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"options"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"request_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"vm_reconfigure"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"src_ids"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"2"</span><span class="p">],</span><span class="w">
+    </span><span class="nl">"cdrom_disconnect"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+      </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"device_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CD/DVD drive 1"</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+

@@ -1,0 +1,106 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#pagination">Pagination</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#about-max_results_per_page">About max_results_per_page</a></li>
+</ul>
+</li>
+</ul><h2 id="pagination">
+<a class="anchor" href="#pagination" aria-hidden="true"><span class="octicon octicon-link"></span></a>Pagination</h2>
+
+<p>Pagination is enabled by default. When querying collections and the
+<em>limit</em> query parameter is not specified, only 1000 resources are
+returned by default. This is driven by the new advanced setting:</p>
+
+<pre><code class="language-data">:api:
+  :max_results_per_page: 1000
+</code></pre>
+
+<p>Example GET with offset and limit specified.</p>
+
+<pre><code class="language-data">GET /api/vms?offset=2&amp;limit=2&amp;sort_by=name&amp;expand=resources
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"name"</span><span class="w">      </span><span class="p">:</span><span class="w"> </span><span class="s2">"vms"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"count"</span><span class="w">     </span><span class="p">:</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"subcount"</span><span class="w">  </span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"pages"</span><span class="w">     </span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="w">   </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/vms/7254"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"id"</span><span class="w">     </span><span class="p">:</span><span class="w">  </span><span class="s2">"7254"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"vendor"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"vmware"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"name"</span><span class="w">   </span><span class="p">:</span><span class="w"> </span><span class="s2">"test-vm1"</span><span class="p">,</span><span class="w">
+      </span><span class="err">...</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="w">   </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/vms/7257"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"id"</span><span class="w">     </span><span class="p">:</span><span class="w"> </span><span class="s2">"7257"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"vendor"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"vmware"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"name"</span><span class="w">   </span><span class="p">:</span><span class="w"> </span><span class="s2">"test-vm2"</span><span class="p">,</span><span class="w">
+      </span><span class="err">...</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">],</span><span class="w">
+ </span><span class="nl">"actions"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="err">...</span><span class="w">
+  </span><span class="p">],</span><span class="w">
+ </span><span class="nl">"links"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+   </span><span class="nl">"self"</span><span class="w">     </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/vms?offset=2&amp;limit=2&amp;sort_by=name&amp;expand=resources"</span><span class="p">,</span><span class="w">
+   </span><span class="nl">"next"</span><span class="w">     </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/vms?offset=4&amp;limit=2&amp;sort_by=name&amp;expand=resources"</span><span class="p">,</span><span class="w">
+   </span><span class="nl">"previous"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/vms?offset=0&amp;limit=2&amp;sort_by=name&amp;expand=resources"</span><span class="p">,</span><span class="w">
+   </span><span class="nl">"first"</span><span class="w">    </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/vms?offset=0&amp;limit=2&amp;sort_by=name&amp;expand=resources"</span><span class="p">,</span><span class="w">
+   </span><span class="nl">"last"</span><span class="w">     </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/vms?offset=6&amp;limit=2&amp;sort_by=name&amp;expand=resources"</span><span class="w">
+ </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>With pagination enabled by default, collection queries now return the
+following:</p>
+
+<ul>
+  <li>
+    <p>“pages” metadata which is the total number of pages for the <em>limit</em>
+specified (or the default 1000).</p>
+  </li>
+  <li>
+    <p>“links” metadata section which includes the necessary URL’s for
+fetching the current page, next and previous pages, as well as the
+first and last pages.</p>
+  </li>
+</ul>
+
+<p><em>Notes:</em></p>
+
+<ul>
+  <li>
+    <p>When the page being returned is the first page (i.e. offset = 0),
+the <em>previous</em> link is not returned.</p>
+  </li>
+  <li>
+    <p>When the page being returned is the last page, the <em>next</em> page link
+is not returned.</p>
+  </li>
+  <li>
+    <p>For small result sets where <em>limit</em> is less than
+max_results_per_page, the <em>limit</em> will be honored.</p>
+  </li>
+  <li>
+    <p>For large result sets where the <em>limit</em> is greater than
+max_results_per_page, <em>limit</em> will be ignored and the result will
+be limited to the first max_results_per_page resources.</p>
+  </li>
+</ul>
+
+<h3 id="about-max_results_per_page">
+<a class="anchor" href="#about-max_results_per_page" aria-hidden="true"><span class="octicon octicon-link"></span></a>About max_results_per_page</h3>
+
+<p>If the default value for max_results_per_page does not meet your
+needs, it can be changed using the Advanced Settings feature in the UI.
+However, it is <em>NOT</em> recommended to set it to some arbitrarily large
+number in an effort to circumvent the pagination feature. The pagination
+feature is designed to prevent excessive load on the API workers, which
+is easy to do with large collections such as metric rollups and event
+streams that may have millions of records.</p>
+

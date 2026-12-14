@@ -1,0 +1,660 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#openid-connect">OpenID-Connect</a></li>
+<li class="toc-entry toc-h2"><a href="#requirements">Requirements</a></li>
+<li class="toc-entry toc-h2"><a href="#configuring-keycloak">Configuring Keycloak</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#oidc-assertions">OIDC Assertions</a></li>
+<li class="toc-entry toc-h3"><a href="#apache-configuration">Apache Configuration</a></li>
+<li class="toc-entry toc-h3"><a href="#oidc-configuration">OIDC Configuration</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#configuring-the-administrative-ui">Configuring the Administrative UI</a></li>
+<li class="toc-entry toc-h2"><a href="#re-enabling-local-login">Re-Enabling Local Login</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#administrative-ui">Administrative UI:</a></li>
+<li class="toc-entry toc-h3"><a href="#appliance-console-interface">Appliance Console Interface:</a></li>
+<li class="toc-entry toc-h3"><a href="#appliance-console-cli">Appliance Console CLI:</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#configuring-oidc-using-the-cli">Configuring OIDC using the CLI</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#configure-openid-connect">Configure OpenID-Connect</a></li>
+<li class="toc-entry toc-h3"><a href="#unconfigure-openid-connect">Unconfigure OpenID-Connect</a></li>
+</ul>
+</li>
+</ul><h2 id="openid-connect">
+<a class="anchor" href="#openid-connect" aria-hidden="true"><span class="octicon octicon-link"></span></a>OpenID-Connect</h2>
+
+<p>External Authentication on the Appliance has been enhanced to support
+OpenID-Connect, which will also be referred to as <em>OIDC</em>.</p>
+
+<p>The OIDC implementation has been tested with KeyCloak 3.2.1.</p>
+
+<p>In this guide we will cover how to manually configure an Appliance’s
+external authentication to work with OIDC. The OIDC implementation has
+been tested with KeyCloak but is implemented generically using Apache’s
+mod_auth_openidc module and should work with other OIDC Identity
+Providers.</p>
+
+<p>The current implementation secures the Appliance’s Web
+administrative and Self-Service UI with OIDC.</p>
+
+<ol>
+  <li>
+    <p><a href="#requirements">Requirements</a></p>
+  </li>
+  <li>
+    <p><a href="#configuring-keycloak">Configuring Keycloak</a></p>
+  </li>
+  <li>
+    <p><a href="#oidc-assertions">OIDC Assertions</a></p>
+  </li>
+  <li>
+    <p><a href="#apache-configuration">Apache Configuration</a></p>
+  </li>
+  <li>
+    <p><a href="#oidc-configuration">OIDC Configuration</a></p>
+  </li>
+  <li>
+    <p><a href="#configuring-the-administrative-ui">Configuring the Administrative
+UI</a></p>
+  </li>
+  <li>
+    <p><a href="#re-enabling-local-login">Re-Enabling Local Login</a></p>
+  </li>
+  <li>
+    <p><a href="#oidc-configuration-cli">Configuring OIDC using the CLI</a></p>
+  </li>
+</ol>
+
+<h2 id="requirements">
+<a class="anchor" href="#requirements" aria-hidden="true"><span class="octicon octicon-link"></span></a>Requirements</h2>
+
+<p>The following is needed in order to enable OIDC Authentication to the
+Appliance:</p>
+
+<ul>
+  <li>
+    <p>A CentOS/RHEL 7.5 based Appliance</p>
+  </li>
+  <li>
+    <p>A OIDC Identity Provider, (e.g. KeyCloak 3.2.1 or Later)</p>
+  </li>
+</ul>
+
+<h2 id="configuring-keycloak">
+<a class="anchor" href="#configuring-keycloak" aria-hidden="true"><span class="octicon octicon-link"></span></a>Configuring Keycloak</h2>
+
+<p>For KeyCloak, a Realm can be created for one or more Appliances with
+individual Clients defined one per Appliance where the Client ID
+identifies the individual appliance, e.g. the appliance hostname.</p>
+
+<p>Adding a Client in the KeyCloak ManageIQ Realm:</p>
+
+<ul>
+  <li>
+    <p>Set Client ID as &lt;miq-appliance&gt;</p>
+  </li>
+  <li>
+    <p>Set Client protocol as <strong>openid-connect</strong>.</p>
+  </li>
+</ul>
+
+<p>The Client definition for the appliance can then be updated with the
+following:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Setting</th>
+      <th>Value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Client Protocol</td>
+      <td>openid-connect</td>
+    </tr>
+    <tr>
+      <td>Access Type</td>
+      <td>confidential</td>
+    </tr>
+    <tr>
+      <td>Valid Redirect URIs</td>
+      <td>
+<a href="https://&lt;miq-appliance">https://&lt;miq-appliance</a>&gt;</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>
+<a href="https://&lt;miq-appliance">https://&lt;miq-appliance</a>/ui/service/&gt;</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>
+<a href="https://&lt;miq-appliance">https://&lt;miq-appliance</a>/oidc_login/redirect_uri&gt;</td>
+    </tr>
+    <tr>
+      <td>User Info Signed</td>
+      <td>unsigned</td>
+    </tr>
+    <tr>
+      <td>Request Object Signature Algorithm</td>
+      <td>any</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><em>Note</em>: The trailing / for the /ui/service/ entry is required.</p>
+
+<p>The value used for OIDCClientSecret (<em>oidc_client_secret</em>) in the
+<em>manageiq-external-auth-oidc.conf</em> file is taken from the Keycloak
+Client’s <em>Credentials / Secret</em> value. To generate a new client secret,
+First set the <em>Credentials / Client Authenticator</em> to <em>Client Id and
+Secret</em> . Then <em>Regenerate Secret</em> button.</p>
+
+<h3 id="oidc-assertions">
+<a class="anchor" href="#oidc-assertions" aria-hidden="true"><span class="octicon octicon-link"></span></a>OIDC Assertions</h3>
+
+<p>For authenticating to the appliance, the following remote user
+parameters are looked at by the appliance upon a successful login and
+redirect from the Identity Provider.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>HTTP Environment</th>
+      <th>OIDC Assertion</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>REMOTE_USER</td>
+      <td>username</td>
+    </tr>
+    <tr>
+      <td>REMOTE_USER_EMAIL</td>
+      <td>email</td>
+    </tr>
+    <tr>
+      <td>REMOTE_USER_FIRSTNAME</td>
+      <td>firstname</td>
+    </tr>
+    <tr>
+      <td>REMOTE_USER_LASTNAME</td>
+      <td>lastname</td>
+    </tr>
+    <tr>
+      <td>REMOTE_USER_FULLNAME</td>
+      <td>fullname</td>
+    </tr>
+    <tr>
+      <td>REMOTE_USER_GROUPS</td>
+      <td>groups</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>For KeyCloak, the above OIDC Assertions can be created for the Appliance
+Client in KeyCloak as Mappers.</p>
+
+<p>The following mappers are automatically generated when the OIDC client
+is created:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Category</th>
+      <th>Mapper Type</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>email</td>
+      <td>Token mapper</td>
+      <td>User Property</td>
+    </tr>
+    <tr>
+      <td>family name</td>
+      <td>Token mapper</td>
+      <td>User Property</td>
+    </tr>
+    <tr>
+      <td>given name</td>
+      <td>Token mapper</td>
+      <td>User Property</td>
+    </tr>
+    <tr>
+      <td>full name</td>
+      <td>Token mapper</td>
+      <td>User’s full name</td>
+    </tr>
+    <tr>
+      <td>username</td>
+      <td>Token mapper</td>
+      <td>User Property</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The following <em>Group Membership</em> mapper must be manually created:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Consent Required</th>
+      <th>Mapper Type</th>
+      <th>Token Claim Name</th>
+      <th>Full group path</th>
+      <th>Add to ID token</th>
+      <th>Add to access token</th>
+      <th>Add to userinfo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>groups</td>
+      <td>OFF</td>
+      <td>Group Membership</td>
+      <td>groups</td>
+      <td>OFF</td>
+      <td>ON</td>
+      <td>OFF</td>
+      <td>OFF</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The following <em>User Session Note</em> mappers must be manually created:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Consent Required</th>
+      <th>Mapper Type</th>
+      <th>User Session Note</th>
+      <th>Token Claim Name</th>
+      <th>Claim JSON Type</th>
+      <th>Add to ID token</th>
+      <th>Add to access token</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Client Host</td>
+      <td>OFF</td>
+      <td>User Session Note</td>
+      <td>clientHost</td>
+      <td>clientHost</td>
+      <td>String</td>
+      <td>ON</td>
+      <td>ON</td>
+    </tr>
+    <tr>
+      <td>Client ID</td>
+      <td>OFF</td>
+      <td>User Session Note</td>
+      <td>clientId</td>
+      <td>clientId</td>
+      <td>String</td>
+      <td>ON</td>
+      <td>ON</td>
+    </tr>
+    <tr>
+      <td>Client IP Address</td>
+      <td>OFF</td>
+      <td>User Session Note</td>
+      <td>clientAddress</td>
+      <td>clientAddress</td>
+      <td>String</td>
+      <td>ON</td>
+      <td>ON</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="apache-configuration">
+<a class="anchor" href="#apache-configuration" aria-hidden="true"><span class="octicon octicon-link"></span></a>Apache Configuration</h3>
+
+<p>Copy the Apache OIDC template configuration files:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code># TEMPLATE_DIR="/opt/manageiq/manageiq-appliance/TEMPLATE"
+# cp ${TEMPLATE_DIR}/etc/httpd/conf.d/manageiq-remote-user-openidc.conf \
+    /etc/httpd/conf.d/
+# cp ${TEMPLATE_DIR}/etc/httpd/conf.d/manageiq-external-auth-openidc.conf.erb \
+    /etc/httpd/conf.d/manageiq-external-auth-openidc.conf
+</code></pre></div></div>
+
+<h3 id="oidc-configuration">
+<a class="anchor" href="#oidc-configuration" aria-hidden="true"><span class="octicon octicon-link"></span></a>OIDC Configuration</h3>
+
+<p>The Apache <em>/etc/httpd/conf.d/manageiq-external-auth-openidc.conf</em>
+configuration files must be updated with installation specific values:</p>
+
+<p>The defaults in the <em>manageiq-external-auth-oidc.conf</em> file are:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>LogLevel</td>
+      <td>warn</td>
+    </tr>
+    <tr>
+      <td>OIDCCryptoPassphrase</td>
+      <td>sp-cookie</td>
+    </tr>
+    <tr>
+      <td>OIDCOAuthRemoteUserClaim</td>
+      <td>username</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Installation specific values must be specified in the
+<em>manageiq-external-auth-oidc.conf</em> file for the following parameters,
+where the <em>parameter</em> including the &lt;%= …​ %&gt; anchors need to be
+replaced with the appropriate values:</p>
+
+<table>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>Parameter</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>
+<p>ServerName</p>
+<p>and</p>
+<p>OIDCRedirectURI</p>
+</td>
+<td><p>miq_appliance</p></td>
+<td><p>FQDN of the appliance</p></td>
+</tr>
+<tr class="even">
+<td><p>OIDCProviderMetadataURL</p></td>
+<td><p>oidc_provider_metadata_url</p></td>
+<td><p>The OpenID-Connect Provider URL, i.e. <a href="http://&lt;keycloak_server&gt;:8080/auth/realms/miq/.well-known/openid-configuration">http://&lt;keycloak_server&gt;:8080/auth/realms/miq/.well-known/openid-configuration</a></p></td>
+</tr>
+<tr class="odd">
+<td>
+<p>OIDCClientID</p>
+<p>and</p>
+<p>OIDCOAuthClientID</p>
+</td>
+<td><p>oidc_client_id</p></td>
+<td><p>The OpenID-Connect Client ID</p></td>
+</tr>
+<tr class="even">
+<td>
+<p>OIDCClientSecret</p>
+<p>end</p>
+<p>OIDCOAuthClientSecret</p>
+</td>
+<td><p>oidc_client_secret</p></td>
+<td><p>The OpenID-Connect Client Secret</p></td>
+</tr>
+<tr class="odd">
+<td><p>OIDCOAuthIntrospectionEndpoint</p></td>
+<td><p>oidc_introspection_endpoint</p></td>
+<td><p>The OpenID-Connect Introspection Endpoint</p></td>
+</tr>
+</tbody>
+</table>
+
+<p>Optional parameters can be appended to the end fo the configuration file
+to avoid SSL verification. These can be used when a valid SSL server
+certificate is not available for communicating with the OpenID Provider.</p>
+
+<p><strong>NOTE: Using these parameters is insecure and should only be used in a
+development environment.</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>OIDCSSLValidateServer</td>
+      <td>Off</td>
+    </tr>
+    <tr>
+      <td>OIDCOAuthSSLValidateServer</td>
+      <td>Off</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Finally, restart Apache on the appliance as follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code># systemctl restart httpd
+</code></pre></div></div>
+
+<h2 id="configuring-the-administrative-ui">
+<a class="anchor" href="#configuring-the-administrative-ui" aria-hidden="true"><span class="octicon octicon-link"></span></a>Configuring the Administrative UI</h2>
+
+<p>After having configured Apache for OIDC, the next step is to update the
+Appliance Administrative UI to be OIDC aware and function accordingly.</p>
+
+<p>Login as admin, then in <em>Configure→Configuration→Authentication</em></p>
+
+<ul>
+  <li>
+    <p>Set mode to External (httpd)</p>
+  </li>
+  <li>
+    <p>Check: <em>Provider Type: Enable Enable OpenID-Connect</em> - This enables
+the OIDC login button on the login screen, that redirects to the
+OIDC protected page for authentication, and supports the OIDC logout
+process.</p>
+  </li>
+  <li>
+    <p>Optional: Check: <em>Enable Single Signon</em> - With this option enabled,
+initial access to the Appliance Administrative UI will redirect to
+the OIDC Identity Provider authentication screen. Note that logouts
+from the Appliance will return the user to the Appliance login
+screen allowing them to login as admin unless <em>Disable Local Login</em>
+is checked below.</p>
+  </li>
+  <li>
+    <p>Optional: Check: <em>Disable Local Login</em> - Do this <strong>only</strong> if you
+need to disable <em>admin</em> login to appliance and only allow OIDC based
+authentication. Note that if there are issues with the Identity
+Provider or you need admin access to the appliance you won’t be able
+to login until you re-enable the Local Login as described below.</p>
+  </li>
+  <li>
+    <p>Check: <em>Get User Groups from External Authentication (httpd)</em></p>
+  </li>
+  <li>
+    <p>Click Save.</p>
+  </li>
+</ul>
+
+<p>The above steps need to be done on each UI enabled appliance.</p>
+
+<p>In Configure→Configuration→Access Control</p>
+
+<ul>
+  <li>Make sure the user’s groups are created on the Appliance and
+appropriate roles assigned to those groups.</li>
+</ul>
+
+<h2 id="re-enabling-local-login">
+<a class="anchor" href="#re-enabling-local-login" aria-hidden="true"><span class="octicon octicon-link"></span></a>Re-Enabling Local Login</h2>
+
+<p>If the Local Login has been disabled in the Administrative UI and there
+is a need to be able to login as <em>admin</em>, the Local Login can be
+re-enabled using either of the following methods:</p>
+
+<h3 id="administrative-ui">
+<a class="anchor" href="#administrative-ui" aria-hidden="true"><span class="octicon octicon-link"></span></a>Administrative UI:</h3>
+
+<p>This option is available if the Identity Provider is available and one
+can login using a user with enough administrative privileges to update
+it:</p>
+
+<ul>
+  <li>
+    <p>Login as administrative user,</p>
+  </li>
+  <li>
+    <p>In then in <em>Configure→Configuration→Authentication</em> uncheck <em>Disable
+Local Login</em> and save.</p>
+  </li>
+</ul>
+
+<h3 id="appliance-console-interface">
+<a class="anchor" href="#appliance-console-interface" aria-hidden="true"><span class="octicon octicon-link"></span></a>Appliance Console Interface:</h3>
+
+<ul>
+  <li>
+    <p>ssh to the appliance as root</p>
+  </li>
+  <li>
+    <p>Run <em>appliance_console</em></p>
+  </li>
+  <li>
+    <p>Select menu entry <em>Update External Authentication Options</em></p>
+  </li>
+  <li>
+    <p>Select <em>Enable Local Login</em></p>
+  </li>
+  <li>
+    <p>then <em>Apply updates</em></p>
+  </li>
+</ul>
+
+<h3 id="appliance-console-cli">
+<a class="anchor" href="#appliance-console-cli" aria-hidden="true"><span class="octicon octicon-link"></span></a>Appliance Console CLI:</h3>
+
+<ul>
+  <li>
+    <p>ssh to the appliance as root</p>
+  </li>
+  <li>
+    <p>Run <em>appliance_console_cli –extauth-opts</em>
+<strong>local_login_disabled=false</strong></p>
+  </li>
+</ul>
+
+<h2 id="configuring-oidc-using-the-cli">
+<a class="anchor" href="#configuring-oidc-using-the-cli" aria-hidden="true"><span class="octicon octicon-link"></span></a>Configuring OIDC using the CLI</h2>
+
+<p>Another way to configure OpenID-Connect on the appliance is to use the
+appliance console CLI instead of the above steps. The <code class="language-plaintext highlighter-rouge">--oidc-config</code>
+subcommand of the appliance console CLI allows one to configure the
+appliance for OpenID-Connect Authentication by updating both Apache
+configurations as well as the necessary Administrative UI settings. The
+<code class="language-plaintext highlighter-rouge">--oidc-unconfig</code> subcommand is also provided for unconfiguring the
+appliance OpenID-Connect Authentication and reverting the appliance to
+Database Authentication.</p>
+
+<p>Usage of the new Appliance Console CLI subcommands are as follows:</p>
+
+<h3 id="configure-openid-connect">
+<a class="anchor" href="#configure-openid-connect" aria-hidden="true"><span class="octicon octicon-link"></span></a>Configure OpenID-Connect</h3>
+
+<p>To configure the appliance for OpenID-Connect Authentication:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code># appliance_console_cli --oidc-config
+                        [--oidc-client-host]
+                        --oidc-url
+                        --oidc-client-id
+                        --oidc-client-secret
+                        [--oidc-introspection-endpoint]
+                        [--oidc-enable-sso]
+                        [--oidc-insecure]
+</code></pre></div></div>
+
+<p>When the <code class="language-plaintext highlighter-rouge">--oidc-introspection-endpoint</code> is not specified, an attempt
+will be made to fetch the introspection endpoint by querying the
+OpenID-Connect Provider URL.</p>
+
+<p>When the <code class="language-plaintext highlighter-rouge">--oidc-client-host</code> is not specified, the configured appliance
+host is used for the ServerName and OpenID-Connect Redirect URI in the
+OpenID-Connect Apache configuration file. The <code class="language-plaintext highlighter-rouge">--oidc-client-host</code> is
+usually the externally reachable FQDN of the appliance.</p>
+
+<p>When <code class="language-plaintext highlighter-rouge">--oidc-insecure</code> is specified no SSL verification will be done
+when attempting to fetch the introspection endpoint and SSL verification
+will be disabled using parameters <code class="language-plaintext highlighter-rouge">OIDCSSLValidateServer</code> and
+<code class="language-plaintext highlighter-rouge">OIDCOAuthSSLValidateServer</code> as described above.</p>
+
+<p>Configuring OpenID-Connect requires the following parameters:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>--oidc-url</td>
+      <td>This is the OpenID-Connect Provider URL</td>
+    </tr>
+    <tr>
+      <td>--oidc-client-id</td>
+      <td>The OpenID-Connect Provider Cliend ID</td>
+    </tr>
+    <tr>
+      <td>--oidc-client-secret</td>
+      <td>The OpenID-Connect Provider Client Secret</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The <code class="language-plaintext highlighter-rouge">--oidc-url</code> varies for different providers. An example provider URL
+for keycloak:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>--oidc-url=http://keycloak-server:8080/auth/realms/miq-realm/.well-known/openid-configuration
+</code></pre></div></div>
+
+<p>With <strong>miq-realm</strong> being the Keycloak Realm this OpenID-Connect
+appliance client is being configured for.</p>
+
+<p>The <code class="language-plaintext highlighter-rouge">--oidc-client-id</code> is the Client ID specified for the appliance in
+the OpenID-Connect provider, usually just <code class="language-plaintext highlighter-rouge">&lt;miq-appliance-fqdn&gt;</code></p>
+
+<p>By default, SSO is not enabled, so from the Appliance login page, the
+user clicks on Log In to Corporate System to get redirected to the
+OpenID-Connect login page. With the <code class="language-plaintext highlighter-rouge">--oidc-enable-sso</code> option
+specified, the Appliance redirects the user to the OpenID-Connect login
+page for logging in.</p>
+
+<h3 id="unconfigure-openid-connect">
+<a class="anchor" href="#unconfigure-openid-connect" aria-hidden="true"><span class="octicon octicon-link"></span></a>Unconfigure OpenID-Connect</h3>
+
+<p>To unconfigure the appliance from OpenID-Connect Authentication and
+revert to Database authentication:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code># appliance_console_cli --oidc-unconfig
+</code></pre></div></div>
+
+<p>This will remove the Apache external authentication OpenID-Connect
+configuration files and revert the appliance’s authentication settings
+to Database mode.</p>
+

@@ -1,0 +1,60 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h1"><a href="#oracle-cloud-providers">Oracle Cloud Providers</a>
+<ul>
+<li class="toc-entry toc-h2"><a href="#adding-an-oracle-cloud-provider">Adding an Oracle Cloud Provider</a></li>
+</ul>
+</li>
+</ul><h1 id="oracle-cloud-providers">
+<a class="anchor" href="#oracle-cloud-providers" aria-hidden="true"><span class="octicon octicon-link"></span></a>Oracle Cloud Providers</h1>
+
+<h2 id="adding-an-oracle-cloud-provider">
+<a class="anchor" href="#adding-an-oracle-cloud-provider" aria-hidden="true"><span class="octicon octicon-link"></span></a>Adding an Oracle Cloud Provider</h2>
+
+<p>Complete the following procedure to add an Oracle Cloud provider in ManageIQ.</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Compute &gt; Clouds &gt; Providers</strong>.</p>
+  </li>
+  <li>
+    <p>Click <strong>Configuration</strong>, then click
+ <img src="../../images/1862.png" alt="1862"> <strong>Add a New Cloud Provider</strong>.</p>
+  </li>
+  <li>
+    <p>From the <strong>Type</strong> list, select <strong>Oracle Cloud</strong>.</p>
+  </li>
+  <li>Enter a <strong>Name</strong> for the provider.</li>
+  <li>Select the appropriate <strong>Zone</strong>.</li>
+  <li>Select the appropriate <strong>Region</strong>.</li>
+  <li>
+    <p>Enter your <strong>Tenant ID</strong> from https://cloud.oracle.com/tenancy, Copy the <code class="language-plaintext highlighter-rouge">OCID</code> on the <code class="language-plaintext highlighter-rouge">Tenancy Information</code> tab</p>
+  </li>
+  <li>
+    <p>Under <strong>Endpoint</strong></p>
+
+    <ol>
+      <li>
+        <p>Enter your <strong>User ID</strong>.  You can use your primary user or create a new user with Administrator permissions.  Once you have your user Copy the OCID and paste it into the User ID field.</p>
+      </li>
+      <li>
+        <p>Next you must create an API Key for the user that you have chosen to use.  From the user’s details page under Resources select <strong>API Keys</strong> and <strong>Add API Key</strong>.</p>
+      </li>
+      <li>
+        <p>Now select <strong>Generate API Key Pair</strong> and download the public key and private key</p>
+      </li>
+      <li>
+        <p>Copy and paste the content of these downloaded keys into the <strong>Private Key</strong> and <strong>Public Key</strong> forms respectively</p>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <p>Click <strong>Validate</strong> to validate the credentials.</p>
+
+    <p><strong>Note:</strong> The connection uses port 443. Make sure the port 443 is opened on any firewalls.</p>
+  </li>
+  <li>Click <strong>Add</strong>.</li>
+</ol>
+
+

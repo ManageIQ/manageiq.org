@@ -1,0 +1,212 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#orchestration-support">Orchestration Support</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#orchestration-templates-">Orchestration Templates ===</a></li>
+<li class="toc-entry toc-h3"><a href="#querying-orchestration-templates">Querying Orchestration Templates</a></li>
+<li class="toc-entry toc-h3"><a href="#creating-orchestration-templates">Creating Orchestration Templates</a></li>
+<li class="toc-entry toc-h3"><a href="#editing-orchestration-templates">Editing Orchestration Templates</a></li>
+<li class="toc-entry toc-h3"><a href="#copying-orchestration-templates">Copying Orchestration Templates</a></li>
+<li class="toc-entry toc-h3"><a href="#deleting-orchestration-templates">Deleting Orchestration Templates</a></li>
+</ul>
+</li>
+</ul><h2 id="orchestration-support">
+<a class="anchor" href="#orchestration-support" aria-hidden="true"><span class="octicon octicon-link"></span></a>Orchestration Support</h2>
+
+<p>Support for orchestration is provided by the following:</p>
+
+<ul>
+  <li><a href="#orchestration-templates">Orchestration Templates</a></li>
+</ul>
+
+<h3 id="orchestration-templates-">
+<a class="anchor" href="#orchestration-templates-" aria-hidden="true"><span class="octicon octicon-link"></span></a>Orchestration Templates ===</h3>
+
+<p>Management of orchestration templates is provided with the following
+collection:</p>
+
+<pre><code class="language-data">/api/orchestration_templates
+</code></pre>
+
+<p>Full CRUD actions on orchestration templates is available:</p>
+
+<ul>
+  <li>
+    <p><a href="#querying-orchestration-templates">Querying Orchestration
+Templates</a></p>
+  </li>
+  <li>
+    <p><a href="#creating-orchestration-templates">Creating Orchestration
+Templates</a></p>
+  </li>
+  <li>
+    <p><a href="#editing-orchestration-templates">Editing Orchestration Templates</a></p>
+  </li>
+  <li>
+    <p><a href="#copying-orchestration-templates">Copying Orchestration Templates</a></p>
+  </li>
+  <li>
+    <p><a href="#deleting-orchestration-templates">Deleting Orchestration
+Templates</a></p>
+  </li>
+</ul>
+
+<h3 id="querying-orchestration-templates">
+<a class="anchor" href="#querying-orchestration-templates" aria-hidden="true"><span class="octicon octicon-link"></span></a>Querying Orchestration Templates</h3>
+
+<p>Querying all orchestration templates in the system:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/orchestration_templates
+</code></pre></div></div>
+
+<p>Getting details on a specific orchestration template:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/orchestration_templates/:id
+</code></pre></div></div>
+
+<h3 id="creating-orchestration-templates">
+<a class="anchor" href="#creating-orchestration-templates" aria-hidden="true"><span class="octicon octicon-link"></span></a>Creating Orchestration Templates</h3>
+
+<p>Orchestration templates can be created via a POST to the orchestration
+templates collection or via the <strong>create</strong> action signature which also
+allows creation of multiple orchestration templates in a single request.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/orchestration_templates
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"azure-single-vm-from-user-image"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"type"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"OrchestrationTemplateAzure"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"description"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Create a single VM from a user image"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"content"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">" ... "</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"orderable"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+  </span><span class="err">...</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>or creating multiple orchestration templates:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"create"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"description"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"sample_orchestration_template1"</span><span class="p">,</span><span class="w"> </span><span class="err">...</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"description"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"sample_orchestration_template2"</span><span class="p">,</span><span class="w"> </span><span class="err">...</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="err">...</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p><strong>Note:</strong></p>
+
+<p>Please refer to the <a href="../appendices/resource_attributes.html#orchestration_templates">Resource Attributes</a>
+page for a list of available attributes when creating orchestration templates.</p>
+
+<h3 id="editing-orchestration-templates">
+<a class="anchor" href="#editing-orchestration-templates" aria-hidden="true"><span class="octicon octicon-link"></span></a>Editing Orchestration Templates</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/orchestration_templates/:id
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"edit"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"description"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"updated_sample_orchestration_template"</span><span class="p">,</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>or editing multiple orchestration templates:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/orchestration_templates
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"edit"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/orchestration_templates/101"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"description"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"updated_sample_orchestration_template1"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/orchestration_templates/102"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"description"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"updated_sample_orchestration_template2"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="err">...</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="copying-orchestration-templates">
+<a class="anchor" href="#copying-orchestration-templates" aria-hidden="true"><span class="octicon octicon-link"></span></a>Copying Orchestration Templates</h3>
+
+<p>This capability allows orchestration templates to be copied onto new
+orchestration templates with updated content via the <em>copy</em> action as
+follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/orchestration_templates/:id
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"copy"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"content"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"{ 'Description' : 'Copied Test Content' }"</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>or copying multiple orchestration templates:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/orchestration_templates
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"copy"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/orchestration_templates/101"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"content"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"{ 'Description' : 'Copied Test Content 1' }"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/orchestration_templates/102"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"content"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"{ 'Description' : 'Copied Test Content 2' }"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="err">...</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="deleting-orchestration-templates">
+<a class="anchor" href="#deleting-orchestration-templates" aria-hidden="true"><span class="octicon octicon-link"></span></a>Deleting Orchestration Templates</h3>
+
+<p>Orchestration templates can be deleted via either the <strong>delete</strong> POST
+action or via the DELETE HTTP method.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/orchestration_templates/101
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"delete"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>or simply:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>DELETE /api/orchestration_templates/101
+</code></pre></div></div>
+
+<p>Deleting multiple orchestration templates can be done as follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/orchestration_templates
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"delete"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/orchestration_templates/101"</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/orchestration_templates/102"</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="err">...</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+

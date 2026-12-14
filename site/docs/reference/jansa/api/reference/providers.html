@@ -1,0 +1,778 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#provider-support">Provider Support</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#querying-providers">Querying Providers</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#cloud-networks">Cloud Networks</a></li>
+<li class="toc-entry toc-h4"><a href="#cloud-subnets">Cloud Subnets</a></li>
+<li class="toc-entry toc-h4"><a href="#load-balancers">Load Balancers</a></li>
+<li class="toc-entry toc-h4"><a href="#virtual-machines">Virtual Machines</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#creating-providers">Creating Providers</a></li>
+<li class="toc-entry toc-h3"><a href="#specifying-credentials">Specifying Credentials</a></li>
+<li class="toc-entry toc-h3"><a href="#specifying-connection-configurations">Specifying Connection Configurations</a></li>
+<li class="toc-entry toc-h3"><a href="#editing-providers">Editing Providers</a></li>
+<li class="toc-entry toc-h3"><a href="#deleting-providers">Deleting Providers</a></li>
+<li class="toc-entry toc-h3"><a href="#refresh-providers">Refresh Providers</a></li>
+<li class="toc-entry toc-h3"><a href="#import-vm-to-provider">Import Vm to Provider</a></li>
+<li class="toc-entry toc-h3"><a href="#foreman-support">Foreman Support</a></li>
+<li class="toc-entry toc-h3"><a href="#provider-examples">Provider Examples</a></li>
+</ul>
+</li>
+</ul><h2 id="provider-support">
+<a class="anchor" href="#provider-support" aria-hidden="true"><span class="octicon octicon-link"></span></a>Provider Support</h2>
+
+<p>Provider management including CRUD operations as well as the <strong>refresh</strong>
+action is available via the REST API. Management of providers is
+through:</p>
+
+<pre><code class="language-data">/api/providers
+</code></pre>
+
+<ul>
+  <li>
+    <p><a href="#querying-providers">Querying Providers</a></p>
+  </li>
+  <li>
+    <p><a href="#creating-providers">Creating Providers</a></p>
+  </li>
+  <li>
+    <p><a href="#specifying-credentials">Specifying Credentials</a></p>
+  </li>
+  <li>
+    <p><a href="#specifying-connection-configurations">Specifying Connection
+Configurations</a></p>
+  </li>
+  <li>
+    <p><a href="#editing-providers">Editing Providers</a></p>
+  </li>
+  <li>
+    <p><a href="#deleting-providers">Deleting Providers</a></p>
+  </li>
+  <li>
+    <p><a href="#refresh-providers">Refresh Providers</a></p>
+  </li>
+  <li>
+    <p><a href="#import-vm-providers">Import Vm to Provider</a></p>
+  </li>
+  <li>
+    <p><a href="#foreman-support">Foreman Support</a></p>
+  </li>
+  <li>
+    <p><a href="#provider-examples">Provider Examples</a></p>
+  </li>
+</ul>
+
+<h3 id="querying-providers">
+<a class="anchor" href="#querying-providers" aria-hidden="true"><span class="octicon octicon-link"></span></a>Querying Providers</h3>
+
+<p>Providers can be queried as follows:</p>
+
+<pre><code class="language-data">GET /api/providers
+</code></pre>
+
+<p>A specific provider can also be queried by its id:</p>
+
+<pre><code class="language-data">GET /api/providers/:id
+</code></pre>
+
+<p>Foreman type providers can be queried by specifying the provider_class
+as follows:</p>
+
+<pre><code class="language-data">GET /api/providers?provider_class=provider
+</code></pre>
+
+<h4 id="cloud-networks">
+<a class="anchor" href="#cloud-networks" aria-hidden="true"><span class="octicon octicon-link"></span></a>Cloud Networks</h4>
+
+<p>The Cloud Networks of a provider can be queried by asking for the
+<em>cloud_networks</em> subcollection as follows:</p>
+
+<pre><code class="language-data">GET /api/providers/:id/cloud_networks
+</code></pre>
+
+<pre><code class="language-data">GET /api/providers/:id/cloud_networks/:cloud_network_id
+</code></pre>
+
+<p>Or expanding the Cloud Networks in addition to the provider as follows:</p>
+
+<pre><code class="language-data">GET /api/providers/:id?expand=cloud_networks
+</code></pre>
+
+<h4 id="cloud-subnets">
+<a class="anchor" href="#cloud-subnets" aria-hidden="true"><span class="octicon octicon-link"></span></a>Cloud Subnets</h4>
+
+<p>The Cloud Subnets of a provider can be queried by asking for the
+<em>cloud_subnets</em> subcollection as follows:</p>
+
+<pre><code class="language-data">GET /api/providers/:id/cloud_subnets
+</code></pre>
+
+<pre><code class="language-data">GET /api/providers/:id/cloud_subnets/:cloud_subnet_id
+</code></pre>
+
+<p>Or expanding the Cloud Subnets in addition to the provider as follows:</p>
+
+<pre><code class="language-data">GET /api/providers/:id?expand=cloud_subnets
+</code></pre>
+
+<h4 id="load-balancers">
+<a class="anchor" href="#load-balancers" aria-hidden="true"><span class="octicon octicon-link"></span></a>Load Balancers</h4>
+
+<p>Load Balancers of providers can be queried via the load_balancers
+subcollection as follows:</p>
+
+<p>Query all Load Balancers of a provider:</p>
+
+<pre><code class="language-data">GET /api/providers/:id/load_balancers
+</code></pre>
+
+<p>Query a specific Load Balancer of a provider:</p>
+
+<pre><code class="language-data">GET /api/providers/:id/load_balancers/:load_balancer_id
+</code></pre>
+
+<p>Or expanding the Load Balancers for the specific provider as follows:</p>
+
+<pre><code class="language-data">GET /api/providers/:id?expand=load_balancers
+</code></pre>
+
+<h4 id="virtual-machines">
+<a class="anchor" href="#virtual-machines" aria-hidden="true"><span class="octicon octicon-link"></span></a>Virtual Machines</h4>
+
+<p>Virtual Machines of providers can be queried via the vms subcollection
+as follows:</p>
+
+<p>Query all VMs of a provider:</p>
+
+<pre><code class="language-data">GET /api/providers/:id/vms
+</code></pre>
+
+<p>Query a specific VM of a provider:</p>
+
+<pre><code class="language-data">GET /api/providers/:id/vms/:vm_id
+</code></pre>
+
+<p>Or expanding the VMs for the specific provider as follows:</p>
+
+<pre><code class="language-data">GET /api/providers/:id?expand=vms
+</code></pre>
+
+<p>Query specific VMs of a provider and get their name and vendor
+attributes:</p>
+
+<pre><code class="language-data">GET /api/providers/:id/vms?filter[]=name='test*'&amp;attributes=name,vendor&amp;expand=resources
+</code></pre>
+
+<h3 id="creating-providers">
+<a class="anchor" href="#creating-providers" aria-hidden="true"><span class="octicon octicon-link"></span></a>Creating Providers</h3>
+
+<p>Creating a provider is done via the <strong>create</strong> action as follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/providers
+</code></pre></div></div>
+
+<pre><code class="language-data">{
+  "action" : "create",
+  "resource" : {
+    # New Provider JSON
+  }
+}
+</code></pre>
+
+<p>And like other <strong>create</strong> actions, the new provider data can simply be
+posted to the /api/providers URL.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/providers
+</code></pre></div></div>
+
+<pre><code class="language-data">{
+  # New Provider JSON
+}
+</code></pre>
+
+<div class="note">
+
+Please refer to the [Resource
+Attributes](../appendices/resource_attributes.html#providers) page for a
+list of available attributes when creating providers.
+
+</div>
+
+<p>For example, creating a VMware type provider:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/providers
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"vCenter 5"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"type"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"ManageIQ::Providers::Vmware::InfraManager"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"hostname"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"my_vcenter_50"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"ipaddress"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"192.168.150.1"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"zone"</span><span class="w"> </span><span class="p">:</span><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/zone/1"</span><span class="w"> </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"credentials"</span><span class="w"> </span><span class="p">:</span><span class="w">  </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"userid"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"vcenter_admin"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"password"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"vcenter_password"</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>If zone is not specified, the Default zone will be used.</p>
+
+<p>The <strong>type</strong> attribute specifies the supported provider class names
+which include:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ManageIQ::Providers::Amazon::CloudManager</td>
+    </tr>
+    <tr>
+      <td>ManageIQ::Providers::Azure::CloudManager</td>
+    </tr>
+    <tr>
+      <td>ManageIQ::Providers::Hawkular::MiddlewareManager</td>
+    </tr>
+    <tr>
+      <td>ManageIQ::Providers::Kubernetes::ContainerManager</td>
+    </tr>
+    <tr>
+      <td>ManageIQ::Providers::Microsoft::InfraManager</td>
+    </tr>
+    <tr>
+      <td>ManageIQ::Providers::Openshift::ContainerManager</td>
+    </tr>
+    <tr>
+      <td>ManageIQ::Providers::Openstack::CloudManager</td>
+    </tr>
+    <tr>
+      <td>ManageIQ::Providers::Openstack::InfraManager</td>
+    </tr>
+    <tr>
+      <td>ManageIQ::Providers::Lenovo::PhysicalInfraManager</td>
+    </tr>
+    <tr>
+      <td>ManageIQ::Providers::Redhat::InfraManager</td>
+    </tr>
+    <tr>
+      <td>ManageIQ::Providers::Vmware::CloudManager</td>
+    </tr>
+    <tr>
+      <td>ManageIQ::Providers::Vmware::InfraManager</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="note">
+
+Please note that the provider **type** classes have changed in the
+appliance from earlier releases (*v2.0.0* of the API). Please refer to
+the [Provider Types](../appendices/provider_types.html) page for a
+mapping from the old to the new types.
+
+</div>
+
+<h3 id="specifying-credentials">
+<a class="anchor" href="#specifying-credentials" aria-hidden="true"><span class="octicon octicon-link"></span></a>Specifying Credentials</h3>
+
+<p>When creating or updating providers, the credentials can be specified as
+a a single default set, or a compound set where additional credentials
+are necessary, for example AMPQ for OpenStack or Metrics for RHEVM.</p>
+
+<p>Single default credentials set:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"vCenter 50"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"type"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"ManageIQ::Providers::Vmware::InfraManager"</span><span class="p">,</span><span class="w">
+  </span><span class="err">...</span><span class="w">
+  </span><span class="nl">"credentials"</span><span class="w"> </span><span class="p">:</span><span class="w">  </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"userid"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"vc_admin"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"password"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"vc_password"</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Compound credentials set:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"RHEVM"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"type"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">" ManageIQ::Providers::Redhat::InfraManager"</span><span class="p">,</span><span class="w">
+  </span><span class="err">...</span><span class="w">
+  </span><span class="nl">"credentials"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+     </span><span class="p">{</span><span class="w">
+       </span><span class="nl">"userid"</span><span class="w">    </span><span class="p">:</span><span class="w"> </span><span class="s2">"default_userid"</span><span class="p">,</span><span class="w">
+       </span><span class="nl">"password"</span><span class="w">  </span><span class="p">:</span><span class="w"> </span><span class="s2">"default_password"</span><span class="w">
+     </span><span class="p">},</span><span class="w">
+     </span><span class="p">{</span><span class="w">
+       </span><span class="nl">"userid"</span><span class="w">    </span><span class="p">:</span><span class="w"> </span><span class="s2">"metrics_userid"</span><span class="p">,</span><span class="w">
+       </span><span class="nl">"password"</span><span class="w">  </span><span class="p">:</span><span class="w"> </span><span class="s2">"metrics_password"</span><span class="p">,</span><span class="w">
+       </span><span class="nl">"auth_type"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"metrics"</span><span class="w">
+     </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="specifying-connection-configurations">
+<a class="anchor" href="#specifying-connection-configurations" aria-hidden="true"><span class="octicon octicon-link"></span></a>Specifying Connection Configurations</h3>
+
+<p>When creating or updating providers, connection configurations can be
+set. Connection configurations can be used to specify resources such as
+an <code class="language-plaintext highlighter-rouge">amqp</code> event provider for OpenStack, adding Hawkular metrics, or an
+authentication token.</p>
+
+<p>Hawkular metrics:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Openshift Provider"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ManageIQ::Providers::Openshift::ContainerManager"</span><span class="p">,</span><span class="w">
+  </span><span class="err">...</span><span class="w">
+  </span><span class="nl">"connection_configurations"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"endpoint"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"role"</span><span class="w">                  </span><span class="p">:</span><span class="w"> </span><span class="s2">"hawkular"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"hostname"</span><span class="w">              </span><span class="p">:</span><span class="w"> </span><span class="s2">"hawkular_host"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"port"</span><span class="w">                  </span><span class="p">:</span><span class="w"> </span><span class="s2">"1443"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"security_protocol"</span><span class="w">     </span><span class="p">:</span><span class="w"> </span><span class="s2">"ssl-without-validation"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"certificate_authority"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"-----BEGIN CERTIFICATE-----"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"verify_ssl"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="nl">"authentication"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"role"</span><span class="w">     </span><span class="p">:</span><span class="w">  </span><span class="s2">"hawkular"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"auth_key"</span><span class="w"> </span><span class="p">:</span><span class="w">  </span><span class="s2">"hawkular_auth_key"</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Amqp event provider:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Openstack Provider"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ManageIQ::Providers::Openstack::CloudManager"</span><span class="p">,</span><span class="w">
+  </span><span class="err">...</span><span class="w">
+  </span><span class="nl">"connection_configurations"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"endpoint"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"role"</span><span class="w">              </span><span class="p">:</span><span class="w"> </span><span class="s2">"amqp"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"hostname"</span><span class="w">          </span><span class="p">:</span><span class="w"> </span><span class="s2">"amqphost.com"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"port"</span><span class="w">              </span><span class="p">:</span><span class="w"> </span><span class="s2">"5672"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"security_protocol"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"non-ssl"</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="nl">"authentication"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"userid"</span><span class="w">   </span><span class="p">:</span><span class="w"> </span><span class="s2">"amqp_userid"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"password"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"amqp_password"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"role"</span><span class="w">     </span><span class="p">:</span><span class="w"> </span><span class="s2">"amqp"</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Ceilometer event provider:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"name"</span><span class="w">              </span><span class="p">:</span><span class="w"> </span><span class="s2">"Openstack Provider"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"type"</span><span class="w">              </span><span class="p">:</span><span class="w"> </span><span class="s2">"ManageIQ::Providers::Openstack::CloudManager"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"hostname"</span><span class="w">          </span><span class="p">:</span><span class="w"> </span><span class="s2">"ceilometerhost.com"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"ipaddress"</span><span class="w">         </span><span class="p">:</span><span class="w"> </span><span class="s2">"192.168.150.1"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"security_protocol"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"ssl"</span><span class="p">,</span><span class="w">
+  </span><span class="err">...</span><span class="w">
+  </span><span class="nl">"connection_configurations"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"userid"</span><span class="w">   </span><span class="p">:</span><span class="w">  </span><span class="s2">"userid"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"password"</span><span class="w"> </span><span class="p">:</span><span class="w">  </span><span class="s2">"password"</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"connection_configurations"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+      </span><span class="s2">"endpoint"</span><span class="w"> </span><span class="err">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"role"</span><span class="w">   </span><span class="p">:</span><span class="w"> </span><span class="s2">"ceilometer"</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="err">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="editing-providers">
+<a class="anchor" href="#editing-providers" aria-hidden="true"><span class="octicon octicon-link"></span></a>Editing Providers</h3>
+
+<p>Editing provider is available via the <strong>edit</strong> action with the
+<strong>resource</strong> specifying the attributes to update for that provider.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/providers/:id
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"edit"</span><span class="w"> </span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"hostname"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"new_vcenter_50"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"ipaddress"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"192.168.150.2"</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<div class="note">
+
+type is a restricted attribute and cannot be edited.
+
+</div>
+
+<h3 id="deleting-providers">
+<a class="anchor" href="#deleting-providers" aria-hidden="true"><span class="octicon octicon-link"></span></a>Deleting Providers</h3>
+
+<p>Deleting a provider is done via the delete method:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>DELETE /api/providers/:id
+</code></pre></div></div>
+
+<p>or via the <strong>delete</strong> action as follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/providers/:id
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"delete"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>or by href:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/providers
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"delete"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/providers/:id"</span><span class="w"> </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="refresh-providers">
+<a class="anchor" href="#refresh-providers" aria-hidden="true"><span class="octicon octicon-link"></span></a>Refresh Providers</h3>
+
+<p>Performing a refresh of providers is done via the <strong>refresh</strong> action.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/providers/:id
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"refresh"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>You can also refresh multiple providers:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/providers
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"refresh"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/providers/:id"</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/providers/:id"</span><span class="w"> </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="import-vm-to-provider">
+<a class="anchor" href="#import-vm-to-provider" aria-hidden="true"><span class="octicon octicon-link"></span></a>Import Vm to Provider</h3>
+
+<p>Importing a VM into a provider is supported via the <em>import_vm</em> action.</p>
+
+<p>This is currently supported for importing a Vm from a VMware vCenter
+provider into a Red Hat Virtualization provider.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/providers/:id
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"import_vm"</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"source"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/vms/11"</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="nl">"target"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"name"</span><span class="w">       </span><span class="p">:</span><span class="w"> </span><span class="s2">"new_vm_name"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"cluster"</span><span class="w">    </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/clusters/201"</span><span class="w"> </span><span class="p">},</span><span class="w">
+      </span><span class="nl">"data_store"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/data_stores/301"</span><span class="w"> </span><span class="p">},</span><span class="w">
+      </span><span class="nl">"sparse"</span><span class="w">     </span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="foreman-support">
+<a class="anchor" href="#foreman-support" aria-hidden="true"><span class="octicon octicon-link"></span></a>Foreman Support</h3>
+
+<p>Management of Foreman providers is provided as a seperate class of
+providers. This is still accessed via the <strong>/api/providers</strong> entry
+point, but enabled by a new parameter:</p>
+
+<pre><code class="language-data">  GET|POST|DELETE /api/providers?provider_class=provider
+</code></pre>
+
+<p>The <strong>provider_class</strong> parameter is supported with <strong>/api/provider</strong>
+for all CRUD operations including the <strong>refresh</strong> action.</p>
+
+<p>An example of creating a Foreman provider:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/providers?provider_class=provider
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"type"</span><span class="w">      </span><span class="p">:</span><span class="w"> </span><span class="s2">"ManageIQ::Providers::Foreman::Provider"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"name"</span><span class="w">      </span><span class="p">:</span><span class="w"> </span><span class="s2">"new_foreman_111"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"url"</span><span class="w">       </span><span class="p">:</span><span class="w"> </span><span class="s2">"100.200.300.111"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"credentials"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"userid"</span><span class="w">   </span><span class="p">:</span><span class="w"> </span><span class="s2">"foreman_admin"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"password"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"foreman_password"</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>When creating providers with provider_class as <em>provider</em>, the <strong>type</strong>
+attribute specifies the supported provider class names which include:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ManageIQ::Providers::AnsibleTower::Provider</td>
+    </tr>
+    <tr>
+      <td>ManageIQ::Providers::Foreman::Provider</td>
+    </tr>
+    <tr>
+      <td>ManageIQ::Providers::Openstack::Provider</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="note">
+
+When managing providers of *provider* provider\_class, Tagging and
+Policy management does not currently apply. So requests including the
+tags, policies and policy\_profiles subcollections will be rejected.
+
+</div>
+
+<h3 id="provider-examples">
+<a class="anchor" href="#provider-examples" aria-hidden="true"><span class="octicon octicon-link"></span></a>Provider Examples</h3>
+
+<p>Below you will find example requests for creating various providers.</p>
+
+<p>Ansible Tower Automation Manager:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ManageIQ::Providers::AnsibleTower::AutomationManager"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"API test"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"api_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3.1.2"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"provider_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">10000000000012</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"credentials"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"userid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"userid"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"password"</span><span class="p">:</span><span class="w"> </span><span class="s2">"password"</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>AWS:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ManageIQ::Providers::Amazon::CloudManager"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"provider_region"</span><span class="p">:</span><span class="w"> </span><span class="s2">"us-east-1"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Amazon Example"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"credentials"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"userid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;access key id&gt;"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"password"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;secret access key&gt;"</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Azure:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ManageIQ::Providers::Azure::CloudManager"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Azure Example"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"provider_region"</span><span class="p">:</span><span class="w"> </span><span class="s2">"eastus"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"uid_ems"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;tenant_id&gt;"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"subscription"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;subscription_id&gt;"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"credentials"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"userid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;client id&gt;"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"password"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;client key&gt;"</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Kubernetes Container Manager:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ManageIQ::Providers::Kubernetes::ContainerManager"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Kubernetes Test"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"connection_configurations"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"endpoint"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"hostname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"00.0.00.00"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"port"</span><span class="p">:</span><span class="w"> </span><span class="s2">"6443"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"security_protocol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ssl"</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="nl">"authentication"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"authtype"</span><span class="p">:</span><span class="w"> </span><span class="s2">"bearer"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"auth_key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;token_here&gt;"</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Microsoft System Center VMM (SCVMM):</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ManageIQ::Providers::Microsoft::InfraManager"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SCVMM API example"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"api_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.1.0"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"connection_configurations"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"endpoint"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"hostname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"00.0.00.00"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"port"</span><span class="p">:</span><span class="w"> </span><span class="s2">"443"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"security_protocol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ssl"</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="nl">"authentication"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"username"</span><span class="p">:</span><span class="w"> </span><span class="s2">"username"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"password"</span><span class="p">:</span><span class="w"> </span><span class="s2">"password"</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>OpenShift Container Manager:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+   </span><span class="nl">"name"</span><span class="p">:</span><span class="s2">"ocp-example"</span><span class="p">,</span><span class="w">
+   </span><span class="nl">"port"</span><span class="p">:</span><span class="mi">8443</span><span class="p">,</span><span class="w">
+   </span><span class="nl">"type"</span><span class="p">:</span><span class="s2">"ManageIQ::Providers::Openshift::ContainerManager"</span><span class="p">,</span><span class="w">
+   </span><span class="nl">"hostname"</span><span class="p">:</span><span class="s2">"ocp.example.com"</span><span class="p">,</span><span class="w">
+   </span><span class="nl">"connection_configurations"</span><span class="p">:[</span><span class="w">
+      </span><span class="p">{</span><span class="w">
+         </span><span class="nl">"endpoint"</span><span class="p">:{</span><span class="w">
+            </span><span class="nl">"role"</span><span class="p">:</span><span class="s2">"default"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"security_protocol"</span><span class="p">:</span><span class="s2">"ssl-without-validation"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"verify_ssl"</span><span class="p">:</span><span class="mi">0</span><span class="w">
+         </span><span class="p">},</span><span class="w">
+         </span><span class="nl">"authentication"</span><span class="p">:{</span><span class="w">
+            </span><span class="nl">"authtype"</span><span class="p">:</span><span class="s2">"bearer"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"type"</span><span class="p">:</span><span class="s2">"AuthToken"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"auth_key"</span><span class="p">:</span><span class="s2">"&lt;auth key&gt;"</span><span class="w">
+         </span><span class="p">}</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+   </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>OpenStack Cloud Manager:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ManageIQ::Providers::Openstack::CloudManager"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"API Example"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"api_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"v2"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"connection_configurations"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"endpoint"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"role"</span><span class="p">:</span><span class="w"> </span><span class="s2">"default"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"hostname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"00.0.00.001"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"port"</span><span class="p">:</span><span class="w"> </span><span class="s2">"5000"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"security_protocol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"non-ssl"</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="nl">"authentication"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ManageIQ::Providers::Openstack::CloudManager::AuthKeyPair"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"fingerprint"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fingerprint"</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>OpenStack Infra Manager:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ManageIQ::Providers::Openstack::InfraManager"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"OSP API example"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"api_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"v2"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"connection_configurations"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"endpoint"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"hostname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"00.0.00.00"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"port"</span><span class="p">:</span><span class="w"> </span><span class="s2">"5000"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"security_protocol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"non-ssl"</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="nl">"authentications"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"username"</span><span class="p">:</span><span class="w"> </span><span class="s2">"username"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"password"</span><span class="p">:</span><span class="w"> </span><span class="s2">"password"</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Red Hat Virtualization Manager:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ManageIQ::Providers::Redhat::InfraManager"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Sample Rhevm"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"port"</span><span class="p">:</span><span class="w"> </span><span class="mi">5000</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"hostname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sample_rhevm.provider.com"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"ipaddress"</span><span class="p">:</span><span class="w"> </span><span class="s2">"100.200.300.4"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"security_protocol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"kerberos"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"certificate_authority"</span><span class="p">:</span><span class="w"> </span><span class="s2">"----BEGIN CERTIFICATE----..."</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"credentials"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"userid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"uname"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"password"</span><span class="p">:</span><span class="w"> </span><span class="s2">"password"</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>VMware Infra Manager:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ManageIQ::Providers::Vmware::InfraManager"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Sample VMWare provider"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"hostname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sample_vmware.provider.com"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"ipaddress"</span><span class="p">:</span><span class="w"> </span><span class="s2">"100.200.300.1"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"credentials"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"userid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"uname"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"password"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pword"</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>VMware Cloud Manager:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ManageIQ::Providers::Vmware::CloudManager"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"api_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"9.0"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Api Test"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"connection_configurations"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"endpoint"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"port"</span><span class="p">:</span><span class="w"> </span><span class="s2">"443"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"hostname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"00.0.00.000"</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="nl">"authentication"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"username"</span><span class="p">:</span><span class="w"> </span><span class="s2">"username"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"password"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pword"</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+

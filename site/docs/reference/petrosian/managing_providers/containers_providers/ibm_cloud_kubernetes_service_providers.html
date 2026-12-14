@@ -1,0 +1,142 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h1"><a href="#ibm-cloud-kubernetes-service-iks-container-provider">IBM Cloud Kubernetes Service (IKS) Container Provider</a>
+<ul>
+<li class="toc-entry toc-h2"><a href="#configuring-metrics-collection-for-ibm-cloud-kubernetes-service-iks-provider">Configuring Metrics Collection for IBM Cloud Kubernetes Service (IKS) Provider</a></li>
+</ul>
+</li>
+</ul><h1 id="ibm-cloud-kubernetes-service-iks-container-provider">
+<a class="anchor" href="#ibm-cloud-kubernetes-service-iks-container-provider" aria-hidden="true"><span class="octicon octicon-link"></span></a>IBM Cloud Kubernetes Service (IKS) Container Provider</h1>
+
+<p>After initial installation and creation of a ManageIQ
+environment you can add an IBM Cloud Kubernetes Service Container provider.</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Compute &gt; Containers &gt; Providers</strong>.</p>
+  </li>
+  <li>
+    <p>Click <strong>Configuration</strong>, then
+click <img src="../../images/1862.png" alt="Add a New Containers Provider">
+ (<strong>Add a New Containers Provider</strong>).</p>
+  </li>
+  <li>
+    <p>From the <strong>Type</strong> list, select <strong>IBM Cloud Kubernetes Service</strong>.</p>
+  </li>
+  <li>
+    <p>Enter a <strong>Name</strong> for the provider.</p>
+  </li>
+  <li>
+    <p>Enter the appropriate <strong>Zone</strong> for the provider. If you do not
+specify a zone, it is set to <code class="language-plaintext highlighter-rouge">default</code>.</p>
+  </li>
+  <li>
+    <p>Select a <strong>Security Protocol</strong> method to specify how to
+authenticate the provider:</p>
+
+    <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code>- **SSL**: Authenticate the provider securely using a trusted
+Certificate Authority. Select this option if the provider
+has a valid SSL certificate and it is signed by a trusted
+Certificate Authority. No further configuration is required
+for this option.
+
+- **SSL trusting custom CA**: Authenticate the provider with a
+self-signed certificate. For this option, copy your
+provider’s CA certificate to the **Trusted CA
+Certificates** box in PEM format.
+
+- **SSL without validation**: Authenticate the provider
+insecurely (not recommended).
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Enter the <strong>Hostname</strong> and <strong>API Port</strong> of the cluster. On IBM Cloud,
+these values can be retrieved by accessing the <code class="language-plaintext highlighter-rouge">Overview</code> page for your cluster.
+Under <code class="language-plaintext highlighter-rouge">Networking</code>, click <code class="language-plaintext highlighter-rouge">Copy link</code> to copy the <code class="language-plaintext highlighter-rouge">Public enabled</code> service endpoint
+URL for your cluster. The URL will be copied in the following
+format: <code class="language-plaintext highlighter-rouge">https://&lt;Hostname&gt;:&lt;API Port&gt;</code> and the necessary values can be extracted.</p>
+  </li>
+  <li>
+    <p>Enter your IBM Cloud <strong>API Key</strong>. For detailed instructions on how to
+create an IBM Cloud API key, see https://cloud.ibm.com/docs/account?topic=account-userapikey&amp;interface=ui#create_user_key
+<strong>Note:</strong> The API key must belong to the IBM Cloud user that created the cluster</p>
+  </li>
+  <li>
+    <p>Click <strong>Validate</strong> to confirm that ManageIQ can connect
+to the IBM Cloud Kubernetes Service.</p>
+  </li>
+  <li>
+    <p>Click <strong>Add</strong>.</p>
+  </li>
+</ol>
+
+<h2 id="configuring-metrics-collection-for-ibm-cloud-kubernetes-service-iks-provider">
+<a class="anchor" href="#configuring-metrics-collection-for-ibm-cloud-kubernetes-service-iks-provider" aria-hidden="true"><span class="octicon octicon-link"></span></a>Configuring Metrics Collection for IBM Cloud Kubernetes Service (IKS) Provider</h2>
+
+<ol>
+  <li>
+    <p>On IBM Cloud, create an <code class="language-plaintext highlighter-rouge">IBM Cloud Monitoring</code> service instance</p>
+  </li>
+  <li>
+    <p>Log in to IBM Cloud CLI i.e. <code class="language-plaintext highlighter-rouge">ibmcloud login -sso</code></p>
+  </li>
+  <li>
+    <p>Use the following command to retrieve the monitoring instance ID: <code class="language-plaintext highlighter-rouge">ibmcloud resource service-instance &lt;INSTANCE_NAME&gt; --output json | jq -r '.[].guid'</code></p>
+  </li>
+</ol>
+
+<p>Refer to the following table to determine the hostname for the <code class="language-plaintext highlighter-rouge">IBM Cloud Monitoring</code> service instance:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Region</th>
+      <th>Hostname</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>US South</td>
+      <td><code class="language-plaintext highlighter-rouge">us-south.monitoring.cloud.ibm.com</code></td>
+    </tr>
+    <tr>
+      <td>EU DE</td>
+      <td><code class="language-plaintext highlighter-rouge">eu-de.monitoring.cloud.ibm.com</code></td>
+    </tr>
+    <tr>
+      <td>EU GB</td>
+      <td><code class="language-plaintext highlighter-rouge">eu-gb.monitoring.cloud.ibm.com</code></td>
+    </tr>
+    <tr>
+      <td>JP OSA</td>
+      <td><code class="language-plaintext highlighter-rouge">jp-osa.monitoring.cloud.ibm.com</code></td>
+    </tr>
+    <tr>
+      <td>JP TOK</td>
+      <td><code class="language-plaintext highlighter-rouge">jp-tok.monitoring.cloud.ibm.com</code></td>
+    </tr>
+    <tr>
+      <td>US East</td>
+      <td><code class="language-plaintext highlighter-rouge">us-east.monitoring.cloud.ibm.com</code></td>
+    </tr>
+    <tr>
+      <td>AU SYD</td>
+      <td><code class="language-plaintext highlighter-rouge">au-syd.monitoring.cloud.ibm.com</code></td>
+    </tr>
+    <tr>
+      <td>CA TOR</td>
+      <td><code class="language-plaintext highlighter-rouge">ca-tor.monitoring.cloud.ibm.com</code></td>
+    </tr>
+    <tr>
+      <td>BR SAO</td>
+      <td><code class="language-plaintext highlighter-rouge">br-sao.monitoring.cloud.ibm.com</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<ol>
+  <li>Enter the <strong>Hostname</strong> and <strong>Monitoring Instance ID</strong> under the <strong>Metrics</strong> tab when creating the IKS provider</li>
+</ol>
+
