@@ -86,6 +86,6 @@ module Miq
   end
 
   def self.doc_branches
-    ENV.fetch('MIQ_REF_BRANCHES', 'master,spassky,radjabov,quinteros,petrosian,oparin,najdorf,morphy').split(',')
+    ENV.fetch('MIQ_REF_BRANCHES', 'master,spassky,radjabov').split(',')
   end
 end
