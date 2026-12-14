@@ -1,0 +1,206 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#automate-workspaces">Automate Workspaces</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#querying-automate-workspaces">Querying Automate Workspaces</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#request">Request:</a></li>
+<li class="toc-entry toc-h4"><a href="#response">Response:</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#editing-automate-workspaces">Editing Automate Workspaces</a></li>
+<li class="toc-entry toc-h3"><a href="#encrypting-automate-workspace-passwords">Encrypting Automate Workspace Passwords</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#request-1">Request:</a></li>
+<li class="toc-entry toc-h4"><a href="#response-1">Response:</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#decrypting-automate-workspace-passwords">Decrypting Automate Workspace Passwords</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#request-2">Request:</a></li>
+<li class="toc-entry toc-h4"><a href="#response-2">Response:</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul><h2 id="automate-workspaces">
+<a class="anchor" href="#automate-workspaces" aria-hidden="true"><span class="octicon octicon-link"></span></a>Automate Workspaces</h2>
+
+<p>Management of Automate Workspaces is provided with the following
+collection:</p>
+
+<pre><code class="language-data">/api/automate_workspaces
+</code></pre>
+
+<ul>
+  <li>
+    <p><a href="#querying-automate-workspaces">Querying Automate Workspaces</a></p>
+  </li>
+  <li>
+    <p><a href="#editing-automate-workspaces">Editing Automate Workspaces</a></p>
+  </li>
+  <li>
+    <p><a href="#encrypting-automate-workspace-passwords">Encrypting Automate Workspace
+Passwords</a></p>
+  </li>
+  <li>
+    <p><a href="#decrypting-automate-workspace-passwords">Decrypting Automate Workspace
+Passwords</a></p>
+  </li>
+</ul>
+
+<h3 id="querying-automate-workspaces">
+<a class="anchor" href="#querying-automate-workspaces" aria-hidden="true"><span class="octicon octicon-link"></span></a>Querying Automate Workspaces</h3>
+
+<p>It is not allowed to query the automate workspace collection, only
+individual automate workspaces can be fetched by guid.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/automate_workspaces/:guid
+</code></pre></div></div>
+
+<p>Example GET Request and Response:</p>
+
+<h4 id="request">
+<a class="anchor" href="#request" aria-hidden="true"><span class="octicon octicon-link"></span></a>Request:</h4>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/automate_workspaces/430a66a0-b564-4341-b9b2-85d6f467f26f
+</code></pre></div></div>
+
+<h4 id="response">
+<a class="anchor" href="#response" aria-hidden="true"><span class="octicon octicon-link"></span></a>Response:</h4>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/automate_workspaces/430a66a0-b564-4341-b9b2-85d6f467f26f"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"guid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"430a66a0-b564-4341-b9b2-85d6f467f26f"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"user_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"tenant_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"input"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"objects"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"root"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"var1"</span><span class="p">:</span><span class="w"> </span><span class="s2">"a"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"var2"</span><span class="p">:</span><span class="w"> </span><span class="s2">"b"</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="nl">"method_parameters"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"arg1"</span><span class="p">:</span><span class="w"> </span><span class="s2">"first_argument"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"actions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"edit"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"post"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/automate_workspaces/430a66a0-b564-4341-b9b2-85d6f467f26f"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"encrypt"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"post"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/automate_workspaces/430a66a0-b564-4341-b9b2-85d6f467f26f"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"decrypt"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"post"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/automate_workspaces/430a66a0-b564-4341-b9b2-85d6f467f26f"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="editing-automate-workspaces">
+<a class="anchor" href="#editing-automate-workspaces" aria-hidden="true"><span class="octicon octicon-link"></span></a>Editing Automate Workspaces</h3>
+
+<p>Updating Automate Workspaces can be done via the <em>edit</em> action as
+follows:</p>
+
+<pre><code class="language-data">POST /api/automate_workspaces/:guid
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"edit"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"objects"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"root"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"var3"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"c"</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="encrypting-automate-workspace-passwords">
+<a class="anchor" href="#encrypting-automate-workspace-passwords" aria-hidden="true"><span class="octicon octicon-link"></span></a>Encrypting Automate Workspace Passwords</h3>
+
+<p>Encrypting passwords in the automate workspace can be done as follows:</p>
+
+<h4 id="request-1">
+<a class="anchor" href="#request-1" aria-hidden="true"><span class="octicon octicon-link"></span></a>Request:</h4>
+
+<pre><code class="language-data">POST /api/automate_workspaces/:guid
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"encrypt"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"object"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"method_parameters"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"attribute"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"arg2"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"value"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"unencrypted_password"</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="response-1">
+<a class="anchor" href="#response-1" aria-hidden="true"><span class="octicon octicon-link"></span></a>Response:</h4>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/automate_workspaces/430a66a0-b564-4341-b9b2-85d6f467f26f"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"guid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"430a66a0-b564-4341-b9b2-85d6f467f26f"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"user_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"tenant_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"input"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"objects"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"root"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"var1"</span><span class="p">:</span><span class="w"> </span><span class="s2">"a"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"var2"</span><span class="p">:</span><span class="w"> </span><span class="s2">"b"</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="nl">"method_parameters"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"arg1"</span><span class="p">:</span><span class="w"> </span><span class="s2">"first_argument"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"arg2"</span><span class="p">:</span><span class="w"> </span><span class="s2">"password::********"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="decrypting-automate-workspace-passwords">
+<a class="anchor" href="#decrypting-automate-workspace-passwords" aria-hidden="true"><span class="octicon octicon-link"></span></a>Decrypting Automate Workspace Passwords</h3>
+
+<p>Encrypted passwords in the automate workspace can be decrypted
+individually as follows:</p>
+
+<h4 id="request-2">
+<a class="anchor" href="#request-2" aria-hidden="true"><span class="octicon octicon-link"></span></a>Request:</h4>
+
+<pre><code class="language-data">POST /api/automate_workspaces/:guid
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"decrypt"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"object"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"method_parameters"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"attribute"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"arg2"</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="response-2">
+<a class="anchor" href="#response-2" aria-hidden="true"><span class="octicon octicon-link"></span></a>Response:</h4>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"object"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"method_parameters"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"attribtue"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"arg2"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"value"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"unencrypted_password"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+

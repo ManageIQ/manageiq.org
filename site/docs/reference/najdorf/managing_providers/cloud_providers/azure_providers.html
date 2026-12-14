@@ -1,0 +1,211 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h1"><a href="#azure-providers">Azure Providers</a>
+<ul>
+<li class="toc-entry toc-h2"><a href="#adding-azure-providers">Adding Azure Providers</a></li>
+<li class="toc-entry toc-h2"><a href="#adding-azure-cloud-regions">Adding Azure Cloud Regions</a></li>
+<li class="toc-entry toc-h2"><a href="#disabling-azure-cloud-regions">Disabling Azure Cloud Regions</a></li>
+</ul>
+</li>
+</ul><h1 id="azure-providers">
+<a class="anchor" href="#azure-providers" aria-hidden="true"><span class="octicon octicon-link"></span></a>Azure Providers</h1>
+
+<h2 id="adding-azure-providers">
+<a class="anchor" href="#adding-azure-providers" aria-hidden="true"><span class="octicon octicon-link"></span></a>Adding Azure Providers</h2>
+
+<p>ManageIQ supports Microsoft Azure providers. Before
+ManageIQ can be authenticated to Microsoft Azure, you must
+complete a series of prerequisite steps using the Azure portal; see
+<a href="https://azure.microsoft.com/en-us/documentation/articles/resource-group-create-service-principal-portal/">Create Active Directory application and service principal account using
+the Azure
+portal</a>.
+Follow the steps to set up an Azure Active Directory (Azure AD) and
+assign the required permissions to it, then create an Azure Active
+Directory application, and obtain the <strong>Application ID</strong> (Client ID),
+<strong>Directory ID</strong> (Tenant ID), <strong>Subscription ID</strong>, and <strong>Key Value</strong>
+(Client Key) that are required to add and connect to the Azure instance
+as a provider in ManageIQ. Currently, all of these steps
+can be performed using either the Azure Resource Manager or Service
+Manager (Classic) mode.</p>
+
+<p><strong>Note:</strong></p>
+
+<p>In the steps described in <a href="https://azure.microsoft.com/en-us/documentation/articles/resource-group-create-service-principal-portal/">Create Active Directory application and service principal account using the Azure portal</a>:</p>
+
+<ul>
+  <li>
+    <p>The <strong>Application ID</strong> obtained during <em>Get Application ID and
+Authentication Key</em> is your <strong>Client ID</strong>. In the same section,
+after providing a description and a duration for the key, the
+<strong>VALUE</strong> displayed after clicking <strong>Save</strong> is your <strong>Client Key</strong>.
+If you choose an expiring key, make sure to note the expiration
+date, as you will need to generate a new key before that day in
+order to avoid an interruption.</p>
+  </li>
+  <li>
+    <p>The <strong>Directory ID</strong> obtained during <em>Get Tenant ID</em> is your
+<strong>Tenant ID</strong>. In Azure Active Directory (Azure AD), a tenant is a
+dedicated instance of the Azure AD service and is representative of
+an organization. It houses the users in a company and the
+information about them - their user profile data, permissions,
+groups, applications, and other information related to an
+organization and its security. To allow Azure AD users to sign in to
+your application, you must register your application in a tenant of
+your own which is assigned a Tenant ID (Directory ID).</p>
+  </li>
+  <li>
+    <p>During <em>Assign Application to Role</em>, select the <strong>Contributor</strong> role
+and not the <strong>Reader</strong> role.</p>
+  </li>
+  <li>
+    <p>To obtain your <strong>Subscription ID</strong>, log in to the Azure portal and
+click <strong>Subscriptions</strong> on the slide-out menu on the left. Find the
+appropriate subscription and see your Azure <strong>Subscription ID</strong>
+associated with it. Note that if the <strong>Subscriptions</strong> tab is not
+visible, then click on <strong>More services &gt;</strong> to find it. The Azure
+<strong>Subscription ID</strong> is like a billing unit for all of the services
+consumed in your Azure account, including virtual machines and
+storage. The <strong>Subscription ID</strong> is in the form of a Globally Unique
+Identifier (GUID).</p>
+  </li>
+</ul>
+
+<p>So, after a service principal account (instance of an application in a directory) has been created using the Azure portal, the following four pieces of information will be available within the Azure AD module.</p>
+
+<ul>
+  <li>
+    <p>Directory ID (Tenant ID)</p>
+  </li>
+  <li>
+    <p>Subscription ID</p>
+  </li>
+  <li>
+    <p>Application ID (Client ID)</p>
+  </li>
+  <li>
+    <p>Client Key</p>
+  </li>
+</ul>
+
+<p>You can now use these values in the procedure below to add an Azure cloud instance as a provider to ManageIQ.</p>
+
+<p><strong>To Add an Azure Cloud Provider</strong>:</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Compute &gt; Clouds &gt; Providers</strong>.</p>
+  </li>
+  <li>
+    <p>Click <strong>Configuration</strong>, then click
+<img src="../../images/1862.png" alt="1862"> (<strong>Add a New Cloud Provider</strong>).</p>
+  </li>
+  <li>
+    <p>Enter a <strong>Name</strong> for the provider.</p>
+  </li>
+  <li>
+    <p>From the <strong>Type</strong> list, select <strong>Azure</strong>.</p>
+  </li>
+  <li>
+    <p>Select a region from the <strong>Region</strong> list. One provider will be
+created for the selected region.</p>
+  </li>
+  <li>
+    <p>Enter <strong>Tenant ID</strong>.</p>
+  </li>
+  <li>
+    <p>Enter <strong>Subscription ID</strong>.</p>
+  </li>
+  <li>
+    <p>Enter <strong>Zone</strong>.</p>
+  </li>
+  <li>
+    <p>In the <strong>Credentials</strong> section, enter the <strong>Client ID</strong> and <strong>Client
+Key</strong>; click <strong>Validate</strong>.</p>
+  </li>
+  <li>
+    <p>Click <strong>Add</strong>.</p>
+  </li>
+</ol>
+
+<h2 id="adding-azure-cloud-regions">
+<a class="anchor" href="#adding-azure-cloud-regions" aria-hidden="true"><span class="octicon octicon-link"></span></a>Adding Azure Cloud Regions</h2>
+
+<p>ManageIQ allows administrators to add additional Azure cloud regions on
+the appliance server. You can use this capability to add new regions that have been
+set up since ManageIQ was released.  Once added the region it will be available when
+creating a new Azure provider.</p>
+
+<ol>
+  <li>
+    <p>Click <img src="../../images/config-gear.png" alt="config gear"> (<strong>Configuration</strong>).</p>
+  </li>
+  <li>
+    <p>Click on the <strong>Settings</strong> accordion, then click <strong>ManageIQ Region</strong> at the top.</p>
+  </li>
+  <li>
+    <p>Click on the <strong>Advanced</strong> tab.</p>
+  </li>
+  <li>
+    <p>Search for <code class="language-plaintext highlighter-rouge">:ems_azure:</code>, and enter the regions you want to add
+under <code class="language-plaintext highlighter-rouge">:additional_regions:</code>.</p>
+
+    <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code>Example. To add hypothetical `lunar-base-1` `lunar-base-2` regions:
+
+:ems_azure:
+  :additional_regions:
+    :lunar-base-1:
+      :name: lunar-base-1
+      :description: Lunar Base 1
+    :lunar-base-2:
+      :name: lunar-base-2
+      :description: Lunar Base 2
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+<h2 id="disabling-azure-cloud-regions">
+<a class="anchor" href="#disabling-azure-cloud-regions" aria-hidden="true"><span class="octicon octicon-link"></span></a>Disabling Azure Cloud Regions</h2>
+
+<p>ManageIQ allows administrators to disable Azure cloud regions on
+the appliance server. You can use this capability to disable certain
+classified regions. Once disabled, the region will not be available when
+adding a new Azure provider.</p>
+
+<ol>
+  <li>
+    <p>Click <img src="../../images/config-gear.png" alt="config gear"> (<strong>Configuration</strong>).</p>
+  </li>
+  <li>
+    <p>Click on the <strong>Settings</strong> accordion, then click <strong>Zones</strong>.</p>
+  </li>
+  <li>
+    <p>Click the zone where the ManageIQ server is located,
+then click on the EVM server.</p>
+  </li>
+  <li>
+    <p>Click on the <strong>Advanced</strong> tab.</p>
+  </li>
+  <li>
+    <p>Search for <code class="language-plaintext highlighter-rouge">:ems_azure:</code>, and enter the regions you want to disable
+under <code class="language-plaintext highlighter-rouge">:disabled_regions:</code>.</p>
+
+    <div class="language-plaintext highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code>Example. To disable the `us-gov-arizona` and `us-gov-texas` regions:
+
+:ems_azure:
+  :disabled_regions:
+  - us-gov-arizona
+  - us-gov-texas
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+

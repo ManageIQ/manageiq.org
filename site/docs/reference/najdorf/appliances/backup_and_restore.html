@@ -1,0 +1,60 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h1"><a href="#backup">Backup</a></li>
+<li class="toc-entry toc-h1"><a href="#restore">Restore</a></li>
+</ul><h1 id="backup">
+<a class="anchor" href="#backup" aria-hidden="true"><span class="octicon octicon-link"></span></a>Backup</h1>
+<p>Creating a backup of the appliance will be done using SSH or the console.</p>
+
+<ol>
+  <li>Launch <code class="language-plaintext highlighter-rouge">appliance_console</code>
+  a. Select <code class="language-plaintext highlighter-rouge">Stop EVM Server Processes</code> to stop the server processes
+  b. Select <code class="language-plaintext highlighter-rouge">Create Database Backup</code> and choose a backup location (/tmp/evm_db.backup is the default)
+  c. Select <code class="language-plaintext highlighter-rouge">Quit</code> to return to the shell</li>
+  <li>For convenience, create a TGZ containing all files required to restore the database
+    <div class="language-bash highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code>  <span class="nb">tar</span> <span class="nt">-czvf</span> /root/backup.tgz /tmp/evm_db.backup /var/www/miq/vmdb/GUID /var/www/miq/vmdb/certs/v2_key
+</code></pre></div>    </div>
+  </li>
+  <li>Save and/or rename <code class="language-plaintext highlighter-rouge">/root/backup.tgz</code>
+</li>
+</ol>
+
+<h1 id="restore">
+<a class="anchor" href="#restore" aria-hidden="true"><span class="octicon octicon-link"></span></a>Restore</h1>
+<p>Restoring a backup of the appliance will be done using SSH or the console.</p>
+
+<ol>
+  <li>Download a backup TGZ and place it in <code class="language-plaintext highlighter-rouge">/</code>
+</li>
+  <li>On the command line:
+    <div class="language-bash highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code>  <span class="nb">cd</span> /
+  <span class="nb">tar</span> <span class="nt">-zxf</span> /backup
+  <span class="nb">rm</span> <span class="nt">-f</span> /backup <span class="c"># if desired to save space</span>
+</code></pre></div>    </div>
+  </li>
+  <li>Launch <code class="language-plaintext highlighter-rouge">appliance_console</code>
+  a. If this is a brand new appliance and the database has not yet been initialized, select <code class="language-plaintext highlighter-rouge">Configure Application</code>. If this is an existing database appliance, this step can be skipped.
+    <ol>
+      <li>When prompted to configure the database, select <code class="language-plaintext highlighter-rouge">Create Internal Database</code>
+</li>
+      <li>When prompted to configure messaging, select <code class="language-plaintext highlighter-rouge">Make No messaging changes</code>
+</li>
+      <li>Choose a database disk</li>
+      <li>Answer y or n to “Should this appliance run as a standalone database server?”</li>
+      <li>Enter a region number (0), this is not important and will be overwritten on restore</li>
+      <li>Set a database password</li>
+      <li>Wait for database initialization to complete.
+  b. Select <code class="language-plaintext highlighter-rouge">Stop EVM Server Processes</code>
+  c. Select <code class="language-plaintext highlighter-rouge">Restore Database From Backup</code>
+</li>
+      <li>Decide whether you want to delete the backup file in /tmp after restore. (Yes)
+  d. Select <code class="language-plaintext highlighter-rouge">Start EVM Server Processes</code>
+</li>
+    </ol>
+  </li>
+  <li>After a few minutes, you can log into the web UI and see all of the data contained in the backup.</li>
+</ol>
+

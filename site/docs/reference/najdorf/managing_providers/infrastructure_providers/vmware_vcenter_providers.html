@@ -1,0 +1,234 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h1"><a href="#vmware-vcenter-providers">VMware vCenter Providers</a>
+<ul>
+<li class="toc-entry toc-h2"><a href="#adding-a-vmware-vcenter-provider">Adding a VMware vCenter Provider</a></li>
+<li class="toc-entry toc-h2"><a href="#using-a-non-administrator-account-for-vcenter-hosts">Using a Non-Administrator Account for vCenter Hosts</a></li>
+<li class="toc-entry toc-h2"><a href="#authenticating-vmware-vcenter-hosts">Authenticating VMware vCenter Hosts</a></li>
+</ul>
+</li>
+</ul><h1 id="vmware-vcenter-providers">
+<a class="anchor" href="#vmware-vcenter-providers" aria-hidden="true"><span class="octicon octicon-link"></span></a>VMware vCenter Providers</h1>
+
+<p>To use a VMware vCenter provider, add it to the appliance and
+authenticate its hosts.</p>
+
+<h2 id="adding-a-vmware-vcenter-provider">
+<a class="anchor" href="#adding-a-vmware-vcenter-provider" aria-hidden="true"><span class="octicon octicon-link"></span></a>Adding a VMware vCenter Provider</h2>
+
+<p>After initial installation and creation of a ManageIQ
+environment, add a VMware vCenter provider to the appliance.</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Compute &gt; Infrastructure &gt; Providers</strong>.</p>
+  </li>
+  <li>
+    <p>Click <strong>Configuration</strong>, then
+click <img src="../../images/1862.png" alt="Add a New Infrastructure Provider"> (<strong>Add
+a New Infrastructure Provider</strong>).</p>
+  </li>
+  <li>
+    <p>Enter the <strong>Name</strong> of the provider to add. The <strong>Name</strong> is how the
+device is labeled in the console.</p>
+  </li>
+  <li>
+    <p>Select <strong>VMware vCenter</strong> from the <strong>Type</strong> list.</p>
+  </li>
+  <li>
+    <p>Enter the <strong>Host Name or IP address(IPv4 or IPv6)</strong> of the provider.</p>
+
+    <div class="important">
+
+The **Host Name** must use a unique fully qualified domain name.
+
+</div>
+  </li>
+  <li>
+    <p>Select the appropriate <strong>Zone</strong> for the provider. By default, the
+zone is set to <strong>default</strong>.</p>
+  </li>
+  <li>
+    <p>Optional: Enter the <strong>Host Default VNC Start Port</strong> and <strong>Host Default VNC End Port</strong>. These properties are used for remote console access with VNC. If VNC is available from the hosts, list the available port range using the start and end port.</p>
+  </li>
+  <li>
+    <p>In the <strong>Credentials</strong> area, under <strong>Default</strong>, provide the login
+credentials required for the VMware vCenter administrative user:</p>
+
+    <ul>
+      <li>
+        <p>Enter the user name in the <strong>Username</strong> field.</p>
+      </li>
+      <li>
+        <p>Enter the password in the <strong>Password</strong> field.</p>
+      </li>
+      <li>
+        <p>Confirm the password in the <strong>Confirm Password</strong> field.</p>
+      </li>
+      <li>
+        <p>Click <strong>Validate</strong> to confirm ManageIQ can connect to the
+VMware vCenter.</p>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p>Click <strong>Add</strong>.</p>
+  </li>
+</ol>
+
+<h2 id="using-a-non-administrator-account-for-vcenter-hosts">
+<a class="anchor" href="#using-a-non-administrator-account-for-vcenter-hosts" aria-hidden="true"><span class="octicon octicon-link"></span></a>Using a Non-Administrator Account for vCenter Hosts</h2>
+
+<p>After adding a VMware vCenter infrastructure provider, you must
+authenticate its hosts to enable full functionality. You can use
+administrator credentials, or create another user assigned to a role
+created for ManageIQ. See the <a href="https://www.vmware.com/support/pubs/vsphere-esxi-vcenter-server-pubs.html">VMware
+documentation</a>
+for instructions on how to create a role.</p>
+
+<p>The following privileges should be enabled for the non-administrator
+user:</p>
+
+<p>From the Global group, check:</p>
+
+<ul>
+  <li>
+    <p>Cancel task</p>
+  </li>
+  <li>
+    <p>Diagnostics</p>
+  </li>
+  <li>
+    <p>Log Event</p>
+  </li>
+  <li>
+    <p>Set custom attribute</p>
+  </li>
+  <li>
+    <p>Settings</p>
+  </li>
+</ul>
+
+<p>Check the entire set of privileges for the following groups:</p>
+
+<ul>
+  <li>
+    <p>Alarms</p>
+  </li>
+  <li>
+    <p>Datastores</p>
+  </li>
+  <li>
+    <p>dvPort Group</p>
+  </li>
+  <li>
+    <p>Host</p>
+  </li>
+  <li>
+    <p>Network</p>
+  </li>
+  <li>
+    <p>Resource</p>
+  </li>
+  <li>
+    <p>Scheduled Task</p>
+  </li>
+  <li>
+    <p>Tasks</p>
+  </li>
+  <li>
+    <p>Virtual Machine</p>
+  </li>
+  <li>
+    <p>vSphere Distributed Switch</p>
+  </li>
+</ul>
+
+<p>Additionally, you must assign the new role to the following objects:</p>
+
+<ul>
+  <li>
+    <p><strong>Datacenter</strong>: At the Datacenter the ManageIQ user/group
+must have at least the read-only role at the Datacenter level (Not
+Propagated) to be able to see the datacenter. Without this access,
+relationships cannot be made. Specifically, the datastores will not
+show up.</p>
+  </li>
+  <li>
+    <p><strong>Cluster</strong>: Each Cluster that the ManageIQ needs access to
+must have the new role assigned and propagated.</p>
+  </li>
+  <li>
+    <p><strong>Folders</strong>: Each Folder that ManageIQ needs access to must
+have the new role assigned and propagated.</p>
+  </li>
+  <li>
+    <p><strong>Datastores</strong>: Each Datastore that ManageIQ needs access to
+must have the new role assigned and propagated.</p>
+  </li>
+  <li>
+    <p><strong>Networking</strong>: Each vLAN or Port Group that ManageIQ needs
+access to must have the new role assigned and propagated.</p>
+  </li>
+</ul>
+
+<h2 id="authenticating-vmware-vcenter-hosts">
+<a class="anchor" href="#authenticating-vmware-vcenter-hosts" aria-hidden="true"><span class="octicon octicon-link"></span></a>Authenticating VMware vCenter Hosts</h2>
+
+<p>The procedure below describes how to authenticate the VMware vCenter
+hosts.</p>
+
+<ol>
+  <li>
+    <p>Browse to menu: <strong>Compute &gt; Infrastructure &gt; Providers</strong>.</p>
+  </li>
+  <li>
+    <p>Click on a provider to display its summary screen.</p>
+  </li>
+  <li>
+    <p>On the summary screen, click <strong>Hosts</strong> in the <strong>Relationships</strong>
+information box to display the hosts on that provider.</p>
+  </li>
+  <li>
+    <p>Select the hosts to authenticate. You can select all hosts using the
+<strong>Check All</strong> option.</p>
+  </li>
+  <li>
+    <p>Click <strong>Configuration</strong></p>
+  </li>
+  <li>
+    <p>Click <img src="../../images/1851.png" alt="Edit Selected items"> (<strong>Edit Selected
+items</strong>).</p>
+  </li>
+  <li>
+    <p>In the <strong>Credentials</strong> area, under <strong>Default</strong>, provide the VMware
+ESXi login credentials:</p>
+
+    <ul>
+      <li>
+        <p>Enter the user name in the <strong>Username</strong> field.</p>
+      </li>
+      <li>
+        <p>Enter the password in the <strong>Password</strong> field.</p>
+      </li>
+      <li>
+        <p>Confirm the password in the <strong>Confirm Password</strong> field.</p>
+      </li>
+      <li>
+        <p>Click <strong>Validate</strong> to confirm ManageIQ can connect to the
+VMware vCenter host.</p>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p>If editing multiple hosts, select a host from the <strong>Select Host to
+validate against</strong> list; provide the VMware ESXi login credentials
+and click <strong>Validate</strong>.</p>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+

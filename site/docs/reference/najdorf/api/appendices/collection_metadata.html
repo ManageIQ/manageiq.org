@@ -1,0 +1,252 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#collection-metadata">Collection Metadata</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#optional-metadata">Optional Metadata</a></li>
+</ul>
+</li>
+</ul><h2 id="collection-metadata">
+<a class="anchor" href="#collection-metadata" aria-hidden="true"><span class="octicon octicon-link"></span></a>Collection Metadata</h2>
+
+<p>Collection specific metadata can be queried by sending an HTTP OPTIONS
+request on the specific collection:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>OPTIONS /api/:collection
+</code></pre></div></div>
+
+<p>What gets returned is the following structure:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"attributes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+  </span><span class="p">],</span><span class="w">
+  </span><span class="nl">"virtual_attributes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+  </span><span class="p">],</span><span class="w">
+  </span><span class="nl">"relationships"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+  </span><span class="p">],</span><span class="w">
+  </span><span class="nl">"subcollections"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+  </span><span class="p">],</span><span class="w">
+  </span><span class="nl">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Entry</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>attributes</td>
+      <td>Physical attributes of the collection</td>
+    </tr>
+    <tr>
+      <td>virtual_attributes</td>
+      <td>Virtual attributes of the collection</td>
+    </tr>
+    <tr>
+      <td>relationships</td>
+      <td>Physical or Virtual associations to other resources</td>
+    </tr>
+    <tr>
+      <td>subcollections</td>
+      <td>Subcollections that can be queried</td>
+    </tr>
+    <tr>
+      <td>data</td>
+      <td>Optional meta-data for the collection</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The following is an example for the <strong>groups</strong> collection:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>OPTIONS /api/groups
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"attributes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="s2">"created_on"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"description"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"group_type"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"id"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"sequence"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"settings"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"tenant_id"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"updated_on"</span><span class="w">
+  </span><span class="p">],</span><span class="w">
+  </span><span class="nl">"virtual_attributes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="s2">"allocated_memory"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"allocated_storage"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"allocated_vcpu"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"custom_1"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"custom_2"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"custom_3"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"custom_4"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"custom_5"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"custom_6"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"custom_7"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"custom_8"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"custom_9"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"href_slug"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"miq_user_role_name"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"provisioned_storage"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"read_only"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"region_description"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"region_number"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"user_count"</span><span class="w">
+  </span><span class="p">],</span><span class="w">
+  </span><span class="nl">"relationships"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="s2">"active_vms"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"custom_action_buttons"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"custom_actions"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"custom_attributes"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"custom_button_sets"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"custom_buttons"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"entitlement"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"miq_custom_attributes"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"miq_report_results"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"miq_reports"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"miq_templates"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"miq_user_role"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"miq_widget_contents"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"miq_widget_sets"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"taggings"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"tags"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"tenant"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"users"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"vms"</span><span class="w">
+  </span><span class="p">],</span><span class="w">
+  </span><span class="nl">"subcollections"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="s2">"tags"</span><span class="w">
+  </span><span class="p">],</span><span class="w">
+  </span><span class="nl">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="optional-metadata">
+<a class="anchor" href="#optional-metadata" aria-hidden="true"><span class="octicon octicon-link"></span></a>Optional Metadata</h3>
+
+<p>Most collections do not declare additional metadata as shown by the
+empty <em>data</em> hash entry above. Optional metadata is made available as
+needed for API clients. They are generally used to provide additional
+information needed for user-interfaces, help complete or validate data
+for additional API calls, etc.</p>
+
+<p>Currently, optional metadata is made available for the following
+collections:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Collection</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>/api/authentications</td>
+    </tr>
+    <tr>
+      <td>/api/clusters</td>
+    </tr>
+    <tr>
+      <td>/api/container_deployments</td>
+    </tr>
+    <tr>
+      <td>/api/custom_buttons</td>
+    </tr>
+    <tr>
+      <td>/api/generic_object_definitions</td>
+    </tr>
+    <tr>
+      <td>/api/hosts</td>
+    </tr>
+    <tr>
+      <td>/api/providers</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>There is no enforced structure for the <em>data</em> element as each collection
+may need to provide different types of metadata. The following is a
+partial meta-data example:</p>
+
+<pre><code class="language-data">OPTIONS /api/generic_object_definitions
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"attributes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="s2">"created_at"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"description"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"id"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"name"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"properties"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"updated_at"</span><span class="w">
+  </span><span class="p">],</span><span class="w">
+  </span><span class="nl">"virtual_attributes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="s2">"generic_objects_count"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"href_slug"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"region_description"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"region_number"</span><span class="w">
+  </span><span class="p">],</span><span class="w">
+  </span><span class="nl">"relationships"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="s2">"custom_action_buttons"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"custom_actions"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"custom_button_sets"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"custom_buttons"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"generic_objects"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"picture"</span><span class="w">
+  </span><span class="p">],</span><span class="w">
+  </span><span class="nl">"subcollections"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="s2">"generic_objects"</span><span class="w">
+  </span><span class="p">],</span><span class="w">
+  </span><span class="nl">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"allowed_association_types"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+      </span><span class="p">[</span><span class="w">
+        </span><span class="s2">"Availability Zone"</span><span class="p">,</span><span class="w">
+        </span><span class="s2">"AvailabilityZone"</span><span class="w">
+      </span><span class="p">],</span><span class="w">
+      </span><span class="err">...</span><span class="w">
+      </span><span class="p">[</span><span class="w">
+        </span><span class="s2">"VM and Instance"</span><span class="p">,</span><span class="w">
+        </span><span class="s2">"Vm"</span><span class="w">
+      </span><span class="p">],</span><span class="w">
+      </span><span class="p">[</span><span class="w">
+        </span><span class="s2">"Zone"</span><span class="p">,</span><span class="w">
+        </span><span class="s2">"Zone"</span><span class="w">
+      </span><span class="p">]</span><span class="w">
+    </span><span class="p">],</span><span class="w">
+    </span><span class="nl">"allowed_types"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+      </span><span class="p">[</span><span class="w">
+        </span><span class="s2">"Boolean"</span><span class="p">,</span><span class="w">
+        </span><span class="s2">"boolean"</span><span class="w">
+      </span><span class="p">],</span><span class="w">
+      </span><span class="p">[</span><span class="w">
+        </span><span class="s2">"Date/Time"</span><span class="p">,</span><span class="w">
+        </span><span class="s2">"datetime"</span><span class="w">
+      </span><span class="p">],</span><span class="w">
+      </span><span class="p">[</span><span class="w">
+        </span><span class="s2">"Float"</span><span class="p">,</span><span class="w">
+        </span><span class="s2">"float"</span><span class="w">
+      </span><span class="p">],</span><span class="w">
+      </span><span class="p">[</span><span class="w">
+        </span><span class="s2">"Integer"</span><span class="p">,</span><span class="w">
+        </span><span class="s2">"integer"</span><span class="w">
+      </span><span class="p">],</span><span class="w">
+      </span><span class="p">[</span><span class="w">
+        </span><span class="s2">"String"</span><span class="p">,</span><span class="w">
+        </span><span class="s2">"string"</span><span class="w">
+      </span><span class="p">],</span><span class="w">
+      </span><span class="p">[</span><span class="w">
+        </span><span class="s2">"Time"</span><span class="p">,</span><span class="w">
+        </span><span class="s2">"time"</span><span class="w">
+      </span><span class="p">]</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
