@@ -1,0 +1,416 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#configuration-script-payloads">Configuration Script Payloads</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#querying-configuration-script-payloads">Querying Configuration Script Payloads</a></li>
+<li class="toc-entry toc-h3"><a href="#editing-configuration-script-payloads">Editing configuration script payloads</a></li>
+<li class="toc-entry toc-h3"><a href="#updating-configuration-script-payloads">Updating configuration script payloads</a></li>
+<li class="toc-entry toc-h3"><a href="#patch-method">Patch method:</a></li>
+<li class="toc-entry toc-h3"><a href="#querying-configuration-script-payload-authentication">Querying Configuration Script Payload Authentication</a></li>
+<li class="toc-entry toc-h3"><a href="#creating-configuration-script-payload-authentication">Creating Configuration Script Payload Authentication</a></li>
+</ul>
+</li>
+</ul><h2 id="configuration-script-payloads">
+<a class="anchor" href="#configuration-script-payloads" aria-hidden="true"><span class="octicon octicon-link"></span></a>Configuration Script Payloads</h2>
+
+<p>Management of configuration script payloads is provided through the following
+collection:</p>
+
+<pre><code class="language-data">/api/configuration_script_payloads
+</code></pre>
+
+<p>The following actions on configuration script payloads are available:</p>
+
+<ul>
+  <li>
+    <p><a href="#querying-configuration-script-payloads">Querying Configuration Script Payloads</a></p>
+  </li>
+  <li>
+    <p><a href="#editing-configuration-script-payloads">Editing Configuration Script Payloads</a></p>
+  </li>
+  <li>
+    <p><a href="#updating-configuration-script-payloads">Updating Configuration Script Payloads</a></p>
+  </li>
+  <li>
+    <p><a href="#querying-configuration-script-payload-authentication">Querying Configuration Script Payload Authentication</a></p>
+  </li>
+  <li>
+    <p><a href="#creating-configuration-script-payload-authentication">Creating Configuration Script Payload Authentication</a></p>
+  </li>
+</ul>
+
+<h3 id="querying-configuration-script-payloads">
+<a class="anchor" href="#querying-configuration-script-payloads" aria-hidden="true"><span class="octicon octicon-link"></span></a>Querying Configuration Script Payloads</h3>
+
+<p>Query all configuration script payloads in the system:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/configuration_script_payloads
+</code></pre></div></div>
+
+<p>Example response:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"configuration_script_payloads"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"subcount"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"pages"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/configuration_script_payloads/1"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/configuration_script_payloads/1"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">],</span><span class="w">
+  </span><span class="nl">"actions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"edit"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"post"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/configuration_script_payloads"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">],</span><span class="w">
+  </span><span class="nl">"links"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"self"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/configuration_script_payloads?offset=0"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"first"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/configuration_script_payloads?offset=0"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"last"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/configuration_script_payloads?offset=0"</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Query the details on a specific configuration script payload:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/configuration_script_payloads/:id
+</code></pre></div></div>
+
+<p>Example response:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/configuration_script_payloads/1"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"manager_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"manager_ref"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"provision-vm-service/list-providers.asl"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"variables"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2023-11-08T17:43:30Z"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2023-11-08T17:46:03Z"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"survey_spec"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"inventory_root_group_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ManageIQ::Providers::Workflows::AutomationManager::Workflow"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"parent_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"configuration_script_source_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"11"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"run_by_userid"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"payload"</span><span class="p">:</span><span class="w"> </span><span class="s2">"{</span><span class="se">\n</span><span class="s2">  </span><span class="se">\"</span><span class="s2">Comment</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">List Providers.</span><span class="se">\"</span><span class="s2">,</span><span class="se">\n</span><span class="s2">  </span><span class="se">\"</span><span class="s2">StartAt</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">ListProviders</span><span class="se">\"</span><span class="s2">,</span><span class="se">\n</span><span class="s2">  </span><span class="se">\"</span><span class="s2">States</span><span class="se">\"</span><span class="s2">: {</span><span class="se">\n</span><span class="s2">    </span><span class="se">\"</span><span class="s2">ListProviders</span><span class="se">\"</span><span class="s2">: {</span><span class="se">\n</span><span class="s2">      </span><span class="se">\"</span><span class="s2">Type</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">Task</span><span class="se">\"</span><span class="s2">,</span><span class="se">\n</span><span class="s2">      </span><span class="se">\"</span><span class="s2">Resource</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">docker://docker.io/agrare/list-providers:latest</span><span class="se">\"</span><span class="s2">,</span><span class="se">\n</span><span class="s2">      </span><span class="se">\"</span><span class="s2">End</span><span class="se">\"</span><span class="s2">: true,</span><span class="se">\n</span><span class="s2">      </span><span class="se">\"</span><span class="s2">Credentials</span><span class="se">\"</span><span class="s2">: {</span><span class="se">\n</span><span class="s2">        </span><span class="se">\"</span><span class="s2">api_user.$</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">$.api_user</span><span class="se">\"</span><span class="s2">,</span><span class="se">\n</span><span class="s2">        </span><span class="se">\"</span><span class="s2">api_password.$</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">$.api_password</span><span class="se">\"</span><span class="s2">,</span><span class="se">\n</span><span class="s2">        </span><span class="se">\"</span><span class="s2">api_token.$</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">$.api_token</span><span class="se">\"</span><span class="s2">,</span><span class="se">\n</span><span class="s2">        </span><span class="se">\"</span><span class="s2">api_bearer_token.$</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">$.api_bearer_token</span><span class="se">\"\n</span><span class="s2">      },</span><span class="se">\n</span><span class="s2">      </span><span class="se">\"</span><span class="s2">Parameters</span><span class="se">\"</span><span class="s2">: {</span><span class="se">\n</span><span class="s2">        </span><span class="se">\"</span><span class="s2">API_URL.$</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">$$.Execution._manageiq_api_url</span><span class="se">\"</span><span class="s2">,</span><span class="se">\n</span><span class="s2">        </span><span class="se">\"</span><span class="s2">VERIFY_SSL.$</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">$.dialog.dialog_verify_ssl</span><span class="se">\"</span><span class="s2">,</span><span class="se">\n\n</span><span class="s2">        </span><span class="se">\"</span><span class="s2">PROVIDER_TYPE</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">ManageIQ::Providers::Vmware::InfraManager</span><span class="se">\"\n</span><span class="s2">      }</span><span class="se">\n</span><span class="s2">    }</span><span class="se">\n</span><span class="s2">  }</span><span class="se">\n</span><span class="s2">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"payload_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"json"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"credentials"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"context"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"output"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"miq_task_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"payload_valid"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"payload_error"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"actions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"edit"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"post"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/configuration_script_payloads/1"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"edit"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"patch"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/configuration_script_payloads/1"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"edit"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"put"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/configuration_script_payloads/1"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="editing-configuration-script-payloads">
+<a class="anchor" href="#editing-configuration-script-payloads" aria-hidden="true"><span class="octicon octicon-link"></span></a>Editing configuration script payloads</h3>
+
+<p>Configuration script payloads can be edited by using a POST to the configuration script payloads collection:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/configuration_script_payloads
+</code></pre></div></div>
+
+<p>POST /api/configuration_script_payloads</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"edit"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"A Helpful Description"</span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Example response:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"results"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/configuration_script_payloads/1"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"A Helpful Description"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"credentials"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"api_user.$"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"credential_ref"</span><span class="p">:</span><span class="w"> </span><span class="s2">"manageiq_api"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"credential_field"</span><span class="p">:</span><span class="w"> </span><span class="s2">"userid"</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="nl">"api_password.$"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"credential_ref"</span><span class="p">:</span><span class="w"> </span><span class="s2">"manageiq_api"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"credential_field"</span><span class="p">:</span><span class="w"> </span><span class="s2">"password"</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"manager_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"manager_ref"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"provision-vm-service/list-providers.asl"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"variables"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2023-11-08T17:43:30Z"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2023-11-15T20:14:28Z"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"survey_spec"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"inventory_root_group_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ManageIQ::Providers::Workflows::AutomationManager::Workflow"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"parent_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"configuration_script_source_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"run_by_userid"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"payload"</span><span class="p">:</span><span class="w"> </span><span class="s2">"{</span><span class="se">\n</span><span class="s2">  </span><span class="se">\"</span><span class="s2">Comment</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">List Providers.</span><span class="se">\"</span><span class="s2">,</span><span class="se">\n</span><span class="s2">  </span><span class="se">\"</span><span class="s2">StartAt</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">ListProviders</span><span class="se">\"</span><span class="s2">,</span><span class="se">\n</span><span class="s2">  </span><span class="se">\"</span><span class="s2">States</span><span class="se">\"</span><span class="s2">: {</span><span class="se">\n</span><span class="s2">    </span><span class="se">\"</span><span class="s2">ListProviders</span><span class="se">\"</span><span class="s2">: {</span><span class="se">\n</span><span class="s2">      </span><span class="se">\"</span><span class="s2">Type</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">Task</span><span class="se">\"</span><span class="s2">,</span><span class="se">\n</span><span class="s2">      </span><span class="se">\"</span><span class="s2">Resource</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">docker://docker.io/agrare/list-providers:latest</span><span class="se">\"</span><span class="s2">,</span><span class="se">\n</span><span class="s2">      </span><span class="se">\"</span><span class="s2">End</span><span class="se">\"</span><span class="s2">: true,</span><span class="se">\n</span><span class="s2">      </span><span class="se">\"</span><span class="s2">Credentials</span><span class="se">\"</span><span class="s2">: {</span><span class="se">\n</span><span class="s2">        </span><span class="se">\"</span><span class="s2">api_user.$</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">$.api_user</span><span class="se">\"</span><span class="s2">,</span><span class="se">\n</span><span class="s2">        </span><span class="se">\"</span><span class="s2">api_password.$</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">$.api_password</span><span class="se">\"</span><span class="s2">,</span><span class="se">\n</span><span class="s2">        </span><span class="se">\"</span><span class="s2">api_token.$</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">$.api_token</span><span class="se">\"</span><span class="s2">,</span><span class="se">\n</span><span class="s2">        </span><span class="se">\"</span><span class="s2">api_bearer_token.$</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">$.api_bearer_token</span><span class="se">\"\n</span><span class="s2">      },</span><span class="se">\n</span><span class="s2">      </span><span class="se">\"</span><span class="s2">Parameters</span><span class="se">\"</span><span class="s2">: {</span><span class="se">\n</span><span class="s2">        </span><span class="se">\"</span><span class="s2">API_URL.$</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">$$.Execution._manageiq_api_url</span><span class="se">\"</span><span class="s2">,</span><span class="se">\n</span><span class="s2">        </span><span class="se">\"</span><span class="s2">VERIFY_SSL.$</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">$.dialog.dialog_verify_ssl</span><span class="se">\"</span><span class="s2">,</span><span class="se">\n\n</span><span class="s2">        </span><span class="se">\"</span><span class="s2">PROVIDER_TYPE</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">ManageIQ::Providers::Vmware::InfraManager</span><span class="se">\"\n</span><span class="s2">      }</span><span class="se">\n</span><span class="s2">    }</span><span class="se">\n</span><span class="s2">  }</span><span class="se">\n</span><span class="s2">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"payload_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"json"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"context"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"output"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"miq_task_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"payload_valid"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"payload_error"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>For instance, configuration script payloads can be edited to map credentials:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/configuration_script_payloads
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"edit"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"credentials"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="nl">"my-cred-user"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nl">"credential_ref"</span><span class="p">:</span><span class="w"> </span><span class="s2">"my-credential"</span><span class="p">,</span><span class="w"> </span><span class="nl">"credential_field"</span><span class="p">:</span><span class="w"> </span><span class="s2">"userid"</span><span class="p">}},</span><span class="w">
+        </span><span class="p">{</span><span class="nl">"my-cred-password"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nl">"credential_ref"</span><span class="p">:</span><span class="w"> </span><span class="s2">"my-credential"</span><span class="p">,</span><span class="w"> </span><span class="nl">"credential_field"</span><span class="p">:</span><span class="w"> </span><span class="s2">"password"</span><span class="p">}}</span><span class="w">
+      </span><span class="p">]</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="updating-configuration-script-payloads">
+<a class="anchor" href="#updating-configuration-script-payloads" aria-hidden="true"><span class="octicon octicon-link"></span></a>Updating configuration script payloads</h3>
+
+<p>Configuration script payloads can be updated by using a PUT method or PATCH method.</p>
+
+<p>PUT method:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>PUT /api/configuration_script_payloads/:id
+</code></pre></div></div>
+
+<p>Example request:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>PUT /api/configuration_script_payloads/1 {"description": "A Helpful Description"}
+</code></pre></div></div>
+
+<p>Response:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"results"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/configuration_script_payloads/1"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"A Helpful Description"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"credentials"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"api_user.$"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"credential_ref"</span><span class="p">:</span><span class="w"> </span><span class="s2">"manageiq_api"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"credential_field"</span><span class="p">:</span><span class="w"> </span><span class="s2">"userid"</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="nl">"api_password.$"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"credential_ref"</span><span class="p">:</span><span class="w"> </span><span class="s2">"manageiq_api"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"credential_field"</span><span class="p">:</span><span class="w"> </span><span class="s2">"password"</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"manager_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"manager_ref"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"provision-vm-service/list-providers.asl"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"variables"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2023-11-08T17:43:30Z"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2023-11-15T20:14:28Z"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"survey_spec"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"inventory_root_group_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ManageIQ::Providers::Workflows::AutomationManager::Workflow"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"parent_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"configuration_script_source_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"run_by_userid"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"payload"</span><span class="p">:</span><span class="w"> </span><span class="s2">"{</span><span class="se">\n</span><span class="s2">  </span><span class="se">\"</span><span class="s2">Comment</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">List Providers.</span><span class="se">\"</span><span class="s2">,</span><span class="se">\n</span><span class="s2">  </span><span class="se">\"</span><span class="s2">StartAt</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">ListProviders</span><span class="se">\"</span><span class="s2">,</span><span class="se">\n</span><span class="s2">  </span><span class="se">\"</span><span class="s2">States</span><span class="se">\"</span><span class="s2">: {</span><span class="se">\n</span><span class="s2">    </span><span class="se">\"</span><span class="s2">ListProviders</span><span class="se">\"</span><span class="s2">: {</span><span class="se">\n</span><span class="s2">      </span><span class="se">\"</span><span class="s2">Type</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">Task</span><span class="se">\"</span><span class="s2">,</span><span class="se">\n</span><span class="s2">      </span><span class="se">\"</span><span class="s2">Resource</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">docker://docker.io/agrare/list-providers:latest</span><span class="se">\"</span><span class="s2">,</span><span class="se">\n</span><span class="s2">      </span><span class="se">\"</span><span class="s2">End</span><span class="se">\"</span><span class="s2">: true,</span><span class="se">\n</span><span class="s2">      </span><span class="se">\"</span><span class="s2">Credentials</span><span class="se">\"</span><span class="s2">: {</span><span class="se">\n</span><span class="s2">        </span><span class="se">\"</span><span class="s2">api_user.$</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">$.api_user</span><span class="se">\"</span><span class="s2">,</span><span class="se">\n</span><span class="s2">        </span><span class="se">\"</span><span class="s2">api_password.$</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">$.api_password</span><span class="se">\"</span><span class="s2">,</span><span class="se">\n</span><span class="s2">        </span><span class="se">\"</span><span class="s2">api_token.$</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">$.api_token</span><span class="se">\"</span><span class="s2">,</span><span class="se">\n</span><span class="s2">        </span><span class="se">\"</span><span class="s2">api_bearer_token.$</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">$.api_bearer_token</span><span class="se">\"\n</span><span class="s2">      },</span><span class="se">\n</span><span class="s2">      </span><span class="se">\"</span><span class="s2">Parameters</span><span class="se">\"</span><span class="s2">: {</span><span class="se">\n</span><span class="s2">        </span><span class="se">\"</span><span class="s2">API_URL.$</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">$$.Execution._manageiq_api_url</span><span class="se">\"</span><span class="s2">,</span><span class="se">\n</span><span class="s2">        </span><span class="se">\"</span><span class="s2">VERIFY_SSL.$</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">$.dialog.dialog_verify_ssl</span><span class="se">\"</span><span class="s2">,</span><span class="se">\n\n</span><span class="s2">        </span><span class="se">\"</span><span class="s2">PROVIDER_TYPE</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">ManageIQ::Providers::Vmware::InfraManager</span><span class="se">\"\n</span><span class="s2">      }</span><span class="se">\n</span><span class="s2">    }</span><span class="se">\n</span><span class="s2">  }</span><span class="se">\n</span><span class="s2">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"payload_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"json"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"context"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"output"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"miq_task_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"payload_valid"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"payload_error"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="patch-method">
+<a class="anchor" href="#patch-method" aria-hidden="true"><span class="octicon octicon-link"></span></a>Patch method:</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>PATCH /api/configuration_script_payloads/:id
+</code></pre></div></div>
+
+<p>Example request:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>PATCH /api/configuration_script_payloads/1 {"description": "A Helpful Description"}
+</code></pre></div></div>
+
+<p>Response:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"results"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/configuration_script_payloads/1"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"A Helpful Description"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"credentials"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"api_user.$"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"credential_ref"</span><span class="p">:</span><span class="w"> </span><span class="s2">"manageiq_api"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"credential_field"</span><span class="p">:</span><span class="w"> </span><span class="s2">"userid"</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="nl">"api_password.$"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"credential_ref"</span><span class="p">:</span><span class="w"> </span><span class="s2">"manageiq_api"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"credential_field"</span><span class="p">:</span><span class="w"> </span><span class="s2">"password"</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"manager_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"manager_ref"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"provision-vm-service/list-providers.asl"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"variables"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2023-11-08T17:43:30Z"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2023-11-15T20:14:28Z"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"survey_spec"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"inventory_root_group_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ManageIQ::Providers::Workflows::AutomationManager::Workflow"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"parent_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"configuration_script_source_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"run_by_userid"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"payload"</span><span class="p">:</span><span class="w"> </span><span class="s2">"{</span><span class="se">\n</span><span class="s2">  </span><span class="se">\"</span><span class="s2">Comment</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">List Providers.</span><span class="se">\"</span><span class="s2">,</span><span class="se">\n</span><span class="s2">  </span><span class="se">\"</span><span class="s2">StartAt</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">ListProviders</span><span class="se">\"</span><span class="s2">,</span><span class="se">\n</span><span class="s2">  </span><span class="se">\"</span><span class="s2">States</span><span class="se">\"</span><span class="s2">: {</span><span class="se">\n</span><span class="s2">    </span><span class="se">\"</span><span class="s2">ListProviders</span><span class="se">\"</span><span class="s2">: {</span><span class="se">\n</span><span class="s2">      </span><span class="se">\"</span><span class="s2">Type</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">Task</span><span class="se">\"</span><span class="s2">,</span><span class="se">\n</span><span class="s2">      </span><span class="se">\"</span><span class="s2">Resource</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">docker://docker.io/agrare/list-providers:latest</span><span class="se">\"</span><span class="s2">,</span><span class="se">\n</span><span class="s2">      </span><span class="se">\"</span><span class="s2">End</span><span class="se">\"</span><span class="s2">: true,</span><span class="se">\n</span><span class="s2">      </span><span class="se">\"</span><span class="s2">Credentials</span><span class="se">\"</span><span class="s2">: {</span><span class="se">\n</span><span class="s2">        </span><span class="se">\"</span><span class="s2">api_user.$</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">$.api_user</span><span class="se">\"</span><span class="s2">,</span><span class="se">\n</span><span class="s2">        </span><span class="se">\"</span><span class="s2">api_password.$</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">$.api_password</span><span class="se">\"</span><span class="s2">,</span><span class="se">\n</span><span class="s2">        </span><span class="se">\"</span><span class="s2">api_token.$</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">$.api_token</span><span class="se">\"</span><span class="s2">,</span><span class="se">\n</span><span class="s2">        </span><span class="se">\"</span><span class="s2">api_bearer_token.$</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">$.api_bearer_token</span><span class="se">\"\n</span><span class="s2">      },</span><span class="se">\n</span><span class="s2">      </span><span class="se">\"</span><span class="s2">Parameters</span><span class="se">\"</span><span class="s2">: {</span><span class="se">\n</span><span class="s2">        </span><span class="se">\"</span><span class="s2">API_URL.$</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">$$.Execution._manageiq_api_url</span><span class="se">\"</span><span class="s2">,</span><span class="se">\n</span><span class="s2">        </span><span class="se">\"</span><span class="s2">VERIFY_SSL.$</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">$.dialog.dialog_verify_ssl</span><span class="se">\"</span><span class="s2">,</span><span class="se">\n\n</span><span class="s2">        </span><span class="se">\"</span><span class="s2">PROVIDER_TYPE</span><span class="se">\"</span><span class="s2">: </span><span class="se">\"</span><span class="s2">ManageIQ::Providers::Vmware::InfraManager</span><span class="se">\"\n</span><span class="s2">      }</span><span class="se">\n</span><span class="s2">    }</span><span class="se">\n</span><span class="s2">  }</span><span class="se">\n</span><span class="s2">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"payload_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"json"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"context"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"output"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"miq_task_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"payload_valid"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"payload_error"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="querying-configuration-script-payload-authentication">
+<a class="anchor" href="#querying-configuration-script-payload-authentication" aria-hidden="true"><span class="octicon octicon-link"></span></a>Querying Configuration Script Payload Authentication</h3>
+
+<p>Query the authentication credentials for a specific configuration script payload:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/configuration_script_payloads/:id/authentications
+</code></pre></div></div>
+
+<p>Example response:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"authentications"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"subcount"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"pages"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/configuration_script_payloads/2/authentications/3"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">],</span><span class="w">
+  </span><span class="nl">"actions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"create"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"post"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/configuration_script_payloads/2/authentications"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">],</span><span class="w">
+  </span><span class="nl">"links"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"self"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/configuration_script_payloads/2/authentications?offset=0"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"first"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/configuration_script_payloads/2/authentications?offset=0"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"last"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/configuration_script_payloads/2/authentications?offset=0"</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Get the details on a specific authentication credential for a configuration script payload:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/configuration_script_payloads/:id/authentications/:id
+</code></pre></div></div>
+
+<p>Example response:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"href"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/configuration_script_payloads/2/authentications/3"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"manageiq_api"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"authtype"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"userid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"admin"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"password"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"25"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ExtManagementSystem"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"created_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2023-11-15T19:59:23Z"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"updated_on"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2023-11-15T19:59:23Z"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"last_valid_on"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"last_invalid_on"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"credentials_changed_on"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"status_details"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ManageIQ::Providers::Workflows::AutomationManager::WorkflowCredential"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"auth_key"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"fingerprint"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"service_account"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"public_key"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"manager_ref"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"options"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"evm_owner_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"miq_group_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"tenant_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"become_username"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"become_password"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"auth_key_password"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"ems_ref"</span><span class="p">:</span><span class="w"> </span><span class="s2">"manageiq_api"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"become_method"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="creating-configuration-script-payload-authentication">
+<a class="anchor" href="#creating-configuration-script-payload-authentication" aria-hidden="true"><span class="octicon octicon-link"></span></a>Creating Configuration Script Payload Authentication</h3>
+
+<p>Authentication credentials for a configuration script payload can be created by using a POST to the configuration script payload collection:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/configuration_script_payloads/:id/authentications
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"create"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Description"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"my credential"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ManageIQ::Providers::AnsibleTower::AutomationManager::Credential"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+

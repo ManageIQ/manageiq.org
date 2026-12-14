@@ -1,0 +1,441 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#virtual-machine-management">Virtual Machine Management</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#targeting-virtual-machines">Targeting Virtual Machines</a></li>
+<li class="toc-entry toc-h3"><a href="#querying-virtual-machines">Querying Virtual Machines</a></li>
+<li class="toc-entry toc-h3"><a href="#starting-a-virtual-machine">Starting a Virtual Machine</a></li>
+<li class="toc-entry toc-h3"><a href="#stopping-a-virtual-machine">Stopping a Virtual Machine</a></li>
+<li class="toc-entry toc-h3"><a href="#suspending-a-virtual-machine">Suspending a Virtual Machine</a></li>
+<li class="toc-entry toc-h3"><a href="#refreshing-a-virtual-machine">Refreshing a Virtual Machine</a></li>
+<li class="toc-entry toc-h3"><a href="#retiring-a-virtual-machine">Retiring a Virtual Machine</a></li>
+<li class="toc-entry toc-h3"><a href="#resetting-a-virtual-machine">Resetting a Virtual Machine</a></li>
+<li class="toc-entry toc-h3"><a href="#rebooting-guest-in-virtual-machine">Rebooting guest in Virtual Machine</a></li>
+<li class="toc-entry toc-h3"><a href="#shutting-down-guest-in-a-virtual-machine">Shutting Down Guest in a Virtual Machine</a></li>
+<li class="toc-entry toc-h3"><a href="#scanning-a-virtual-machine">Scanning a Virtual Machine</a></li>
+<li class="toc-entry toc-h3"><a href="#setting-server-of-a-virtual-machine">Setting Server of a Virtual Machine</a></li>
+<li class="toc-entry toc-h3"><a href="#setting-owner-of-a-virtual-machine">Setting Owner of a Virtual Machine</a></li>
+<li class="toc-entry toc-h3"><a href="#adding-an-event-to-a-virtual-machine">Adding an Event to a Virtual Machine</a></li>
+<li class="toc-entry toc-h3"><a href="#editing-a-virtual-machine">Editing a Virtual Machine</a></li>
+<li class="toc-entry toc-h3"><a href="#deleting-a-virtual-machine">Deleting a Virtual Machine</a></li>
+</ul>
+</li>
+</ul><h2 id="virtual-machine-management">
+<a class="anchor" href="#virtual-machine-management" aria-hidden="true"><span class="octicon octicon-link"></span></a>Virtual Machine Management</h2>
+
+<p>Management of virtual machines adds support of the following actions:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Action</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>start</td>
+      <td>Starts a virtual machine</td>
+    </tr>
+    <tr>
+      <td>stop</td>
+      <td>Stops a virtual machine</td>
+    </tr>
+    <tr>
+      <td>suspend</td>
+      <td>Suspends a virtual machine</td>
+    </tr>
+    <tr>
+      <td>refresh</td>
+      <td>Refreshes a virtual machine</td>
+    </tr>
+    <tr>
+      <td>request_retire</td>
+      <td>Retires a virtual machine</td>
+    </tr>
+    <tr>
+      <td>reset</td>
+      <td>Resets a virtual machine</td>
+    </tr>
+    <tr>
+      <td>reboot_guest</td>
+      <td>Reboots guest in virtual machine</td>
+    </tr>
+    <tr>
+      <td>shutdown_guest</td>
+      <td>Shuts down guest in virtual machine</td>
+    </tr>
+    <tr>
+      <td>scan</td>
+      <td>Scans a virtual machine (Perform SmartState Analysis)</td>
+    </tr>
+    <tr>
+      <td>set_miq_server</td>
+      <td>Sets the server of a virtual machine</td>
+    </tr>
+    <tr>
+      <td>set_owner</td>
+      <td>Sets the owner of a virtual machine</td>
+    </tr>
+    <tr>
+      <td>add_event</td>
+      <td>Adding an event to a virtual machine</td>
+    </tr>
+    <tr>
+      <td>edit</td>
+      <td>Edits a virtual machine</td>
+    </tr>
+    <tr>
+      <td>delete</td>
+      <td>Deletes a virtual machine in the appliance</td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li>
+    <p><a href="#targeting-vms">Targeting VMs</a></p>
+  </li>
+  <li>
+    <p><a href="#querying-vms">Querying VMs</a></p>
+  </li>
+  <li>
+    <p><a href="#start-vm">Starting a VM</a></p>
+  </li>
+  <li>
+    <p><a href="#stop-vm">Stopping a VM</a></p>
+  </li>
+  <li>
+    <p><a href="#suspend-vm">Suspending a VM</a></p>
+  </li>
+  <li>
+    <p><a href="#refresh-vm">Refreshing a VM</a></p>
+  </li>
+  <li>
+    <p><a href="#retire-vm">Retiring a VM</a></p>
+  </li>
+  <li>
+    <p><a href="#reset-vm">Resets a VM</a></p>
+  </li>
+  <li>
+    <p><a href="#reboot-guest-vm">Reboots guest in VM</a></p>
+  </li>
+  <li>
+    <p><a href="#shutdown-guest-vm">Shuts down guest in VM</a></p>
+  </li>
+  <li>
+    <p><a href="#scan-vm">Scanning a VM</a></p>
+  </li>
+  <li>
+    <p><a href="#set-miq-server-vm">Setting Server of a VM</a></p>
+  </li>
+  <li>
+    <p><a href="#set-owner-vm">Setting Owner of a VM</a></p>
+  </li>
+  <li>
+    <p><a href="#add-event-vm">Adding an Event to a VM</a></p>
+  </li>
+  <li>
+    <p><a href="#edit-vm">Editing a VM</a></p>
+  </li>
+  <li>
+    <p><a href="#delete-vm">Deleting a VM</a></p>
+  </li>
+</ul>
+
+<h3 id="targeting-virtual-machines">
+<a class="anchor" href="#targeting-virtual-machines" aria-hidden="true"><span class="octicon octicon-link"></span></a>Targeting Virtual Machines</h3>
+
+<p>These actions can be triggered on individual virtual machine resources:</p>
+
+<pre><code class="language-data">/api/vms/:id
+</code></pre>
+
+<p>As simply as POSTing the following action to a virtual machine.</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"start"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Requests can also be made on multiple vms by targetting the primary
+collection:</p>
+
+<pre><code class="language-data">/api/vms
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"start"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/vms/11"</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/vms/12"</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="err">...</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="querying-virtual-machines">
+<a class="anchor" href="#querying-virtual-machines" aria-hidden="true"><span class="octicon octicon-link"></span></a>Querying Virtual Machines</h3>
+
+<p>Virtual machines are queried via the primary collection URL:</p>
+
+<pre><code class="language-data">/api/vms
+</code></pre>
+
+<p>Filtering, sorting and paging as mentioned on the
+<a href="../overview/query.html">Querying</a> page.</p>
+
+<p>When querying vms, expanding the resources themselves as well as the
+following subcollections:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>accounts</td>
+    </tr>
+    <tr>
+      <td>software</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>For example:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/vms?expand=resources,accounts,software
+</code></pre></div></div>
+
+<p>Or querying an individual virtual machine</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/vms/:id?expand=accounts,software
+</code></pre></div></div>
+
+<h3 id="starting-a-virtual-machine">
+<a class="anchor" href="#starting-a-virtual-machine" aria-hidden="true"><span class="octicon octicon-link"></span></a>Starting a Virtual Machine</h3>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"start"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="stopping-a-virtual-machine">
+<a class="anchor" href="#stopping-a-virtual-machine" aria-hidden="true"><span class="octicon octicon-link"></span></a>Stopping a Virtual Machine</h3>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"stop"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="suspending-a-virtual-machine">
+<a class="anchor" href="#suspending-a-virtual-machine" aria-hidden="true"><span class="octicon octicon-link"></span></a>Suspending a Virtual Machine</h3>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"suspend"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="refreshing-a-virtual-machine">
+<a class="anchor" href="#refreshing-a-virtual-machine" aria-hidden="true"><span class="octicon octicon-link"></span></a>Refreshing a Virtual Machine</h3>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"refresh"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="retiring-a-virtual-machine">
+<a class="anchor" href="#retiring-a-virtual-machine" aria-hidden="true"><span class="octicon octicon-link"></span></a>Retiring a Virtual Machine</h3>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"request_retire"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="resetting-a-virtual-machine">
+<a class="anchor" href="#resetting-a-virtual-machine" aria-hidden="true"><span class="octicon octicon-link"></span></a>Resetting a Virtual Machine</h3>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"reset"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="rebooting-guest-in-virtual-machine">
+<a class="anchor" href="#rebooting-guest-in-virtual-machine" aria-hidden="true"><span class="octicon octicon-link"></span></a>Rebooting guest in Virtual Machine</h3>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"reboot_guest"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="shutting-down-guest-in-a-virtual-machine">
+<a class="anchor" href="#shutting-down-guest-in-a-virtual-machine" aria-hidden="true"><span class="octicon octicon-link"></span></a>Shutting Down Guest in a Virtual Machine</h3>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"shutdown_guest"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="scanning-a-virtual-machine">
+<a class="anchor" href="#scanning-a-virtual-machine" aria-hidden="true"><span class="octicon octicon-link"></span></a>Scanning a Virtual Machine</h3>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"scan"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="setting-server-of-a-virtual-machine">
+<a class="anchor" href="#setting-server-of-a-virtual-machine" aria-hidden="true"><span class="octicon octicon-link"></span></a>Setting Server of a Virtual Machine</h3>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"set_miq_server"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"miq_server"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/servers/5"</span><span class="w"> </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"set_miq_server"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"miq_server"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"id"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"6"</span><span class="w"> </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>To remove the server from the virtual machine, pass in an empty
+reference as follows:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"set_miq_server"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"miq_server"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="setting-owner-of-a-virtual-machine">
+<a class="anchor" href="#setting-owner-of-a-virtual-machine" aria-hidden="true"><span class="octicon octicon-link"></span></a>Setting Owner of a Virtual Machine</h3>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"set_owner"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"owner"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"admin"</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="adding-an-event-to-a-virtual-machine">
+<a class="anchor" href="#adding-an-event-to-a-virtual-machine" aria-hidden="true"><span class="octicon octicon-link"></span></a>Adding an Event to a Virtual Machine</h3>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"add_event"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"event_type"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"event_message"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"event_time"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"UTC Time"</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p><strong>Note:</strong></p>
+
+<p>event_time above is optional. If skipped, current time will be used.</p>
+
+<h3 id="editing-a-virtual-machine">
+<a class="anchor" href="#editing-a-virtual-machine" aria-hidden="true"><span class="octicon octicon-link"></span></a>Editing a Virtual Machine</h3>
+
+<p>Basic information of virtual machines can be edited. This includes the
+following:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>VM Info</th>
+      <th>Attribute</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>description</td>
+      <td>description</td>
+    </tr>
+    <tr>
+      <td>custom attributes</td>
+      <td>custom_1 …​ custom_9</td>
+    </tr>
+    <tr>
+      <td>parent resource</td>
+      <td>parent_resource - resource href reference</td>
+    </tr>
+    <tr>
+      <td>child resources</td>
+      <td>child_resources - array of resource href references</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Virtual machine resources can be edited as follows:</p>
+
+<pre><code class="language-data">POST /api/vms/:id
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"edit"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"description"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Updated VM Description"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"custom_1"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"custom_attribute_1"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"parent_resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/vms/11"</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="nl">"child_resources"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+      </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/vms/101"</span><span class="w"> </span><span class="p">},</span><span class="w">
+      </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/vms/102"</span><span class="w"> </span><span class="p">},</span><span class="w">
+      </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/vms/103"</span><span class="w"> </span><span class="p">},</span><span class="w">
+      </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/vms/104"</span><span class="w"> </span><span class="p">}</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Virtual machines can also be edited in bulk as follows:</p>
+
+<pre><code class="language-data">POST /api/vms
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"edit"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/vms/11"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"custom_9"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"vm_class_a"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/vms/12"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"custom_9"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"vm_class_a"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/vms/13"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"custom_9"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"vm_class_a"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="deleting-a-virtual-machine">
+<a class="anchor" href="#deleting-a-virtual-machine" aria-hidden="true"><span class="octicon octicon-link"></span></a>Deleting a Virtual Machine</h3>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"delete"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Or simply doing the following:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>DELETE /api/vms/:id
+</code></pre></div></div>
+
+<p>See the main REST API examples section for additional virtual machine
+management examples.</p>
+

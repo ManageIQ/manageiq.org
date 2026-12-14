@@ -1,0 +1,229 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#instance-management">Instance Management</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#targeting-instances">Targeting Instances</a></li>
+<li class="toc-entry toc-h3"><a href="#querying-instances">Querying Instances</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#load-balancers">Load Balancers</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h3"><a href="#starting-an-instance">Starting an Instance</a></li>
+<li class="toc-entry toc-h3"><a href="#stopping-an-instance">Stopping an Instance</a></li>
+<li class="toc-entry toc-h3"><a href="#suspending-an-instance">Suspending an Instance</a></li>
+<li class="toc-entry toc-h3"><a href="#pausing-an-instance">Pausing an Instance</a></li>
+<li class="toc-entry toc-h3"><a href="#terminating-an-instance">Terminating an Instance</a></li>
+<li class="toc-entry toc-h3"><a href="#shelving-an-instance">Shelving an Instance</a></li>
+<li class="toc-entry toc-h3"><a href="#rebooting-guest-in-an-instance">Rebooting Guest in an Instance</a></li>
+<li class="toc-entry toc-h3"><a href="#resetting-an-instance">Resetting an Instance</a></li>
+</ul>
+</li>
+</ul><h2 id="instance-management">
+<a class="anchor" href="#instance-management" aria-hidden="true"><span class="octicon octicon-link"></span></a>Instance Management</h2>
+
+<p>Management of instances adds support for the following actions:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Action</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>start</td>
+      <td>Starts an Instance</td>
+    </tr>
+    <tr>
+      <td>stop</td>
+      <td>Stops an Instance</td>
+    </tr>
+    <tr>
+      <td>suspend</td>
+      <td>Suspending an Instance</td>
+    </tr>
+    <tr>
+      <td>pause</td>
+      <td>Pausing an Instance</td>
+    </tr>
+    <tr>
+      <td>reboot_guest</td>
+      <td>Rebooting Guest in an Instance</td>
+    </tr>
+    <tr>
+      <td>reset</td>
+      <td>Resetting an Instance</td>
+    </tr>
+    <tr>
+      <td>shelve</td>
+      <td>Shelving an Instance</td>
+    </tr>
+    <tr>
+      <td>terminate</td>
+      <td>Terminating an Instance</td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li>
+    <p><a href="#targeting-instances">Targeting Instances</a></p>
+  </li>
+  <li>
+    <p><a href="#querying-instances">Querying Instances</a></p>
+  </li>
+  <li>
+    <p><a href="#start-instance">Starting an Instance</a></p>
+  </li>
+  <li>
+    <p><a href="#stop-instance">Stopping an Instance</a></p>
+  </li>
+  <li>
+    <p><a href="#suspend-instance">Suspending an Instance</a></p>
+  </li>
+  <li>
+    <p><a href="#pause-instance">Pausing an Instance</a></p>
+  </li>
+  <li>
+    <p><a href="#reboot-guest-instance">Rebooting Guest in an Instance</a></p>
+  </li>
+  <li>
+    <p><a href="#reset-instance">Resetting an Instance</a></p>
+  </li>
+  <li>
+    <p><a href="#shelve-instance">Shelving an Instance</a></p>
+  </li>
+  <li>
+    <p><a href="#terminate-instance">Terminating an Instance</a></p>
+  </li>
+</ul>
+
+<h3 id="targeting-instances">
+<a class="anchor" href="#targeting-instances" aria-hidden="true"><span class="octicon octicon-link"></span></a>Targeting Instances</h3>
+
+<p>These actions can be triggered on individual instance resources:</p>
+
+<pre><code class="language-data">/api/instances/:id
+</code></pre>
+
+<p>As simply as POSTing the following action to an instance.</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"start"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Requests can also be made on multiple instances by targeting the primary
+collection:</p>
+
+<pre><code class="language-data">/api/instances
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"start"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/instances/101"</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/instances/102"</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="err">...</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="querying-instances">
+<a class="anchor" href="#querying-instances" aria-hidden="true"><span class="octicon octicon-link"></span></a>Querying Instances</h3>
+
+<p>Instances are queried via the primary collection URL:</p>
+
+<pre><code class="language-data">/api/instances
+</code></pre>
+
+<p>Filtering, sorting and paging as mentioned on the
+<a href="../overview/query.html">Querying</a> page.</p>
+
+<h4 id="load-balancers">
+<a class="anchor" href="#load-balancers" aria-hidden="true"><span class="octicon octicon-link"></span></a>Load Balancers</h4>
+
+<p>Load Balancers of an instance can be queried via the load_balancers
+subcollection as follows:</p>
+
+<p>Query all Load Balancers of an instance:</p>
+
+<pre><code class="language-data">GET /api/instances/:id/load_balancers
+</code></pre>
+
+<p>Query a specific Load Balancer of an instance:</p>
+
+<pre><code class="language-data">GET /api/instances/:id/load_balancers/:load_balancer_id
+</code></pre>
+
+<p>Or expanding the Load Balancers for the specific instance as follows:</p>
+
+<pre><code class="language-data">GET /api/instances/:id?expand=load_balancers
+</code></pre>
+
+<h3 id="starting-an-instance">
+<a class="anchor" href="#starting-an-instance" aria-hidden="true"><span class="octicon octicon-link"></span></a>Starting an Instance</h3>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"start"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="stopping-an-instance">
+<a class="anchor" href="#stopping-an-instance" aria-hidden="true"><span class="octicon octicon-link"></span></a>Stopping an Instance</h3>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"stop"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="suspending-an-instance">
+<a class="anchor" href="#suspending-an-instance" aria-hidden="true"><span class="octicon octicon-link"></span></a>Suspending an Instance</h3>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"suspend"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="pausing-an-instance">
+<a class="anchor" href="#pausing-an-instance" aria-hidden="true"><span class="octicon octicon-link"></span></a>Pausing an Instance</h3>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"pause"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="terminating-an-instance">
+<a class="anchor" href="#terminating-an-instance" aria-hidden="true"><span class="octicon octicon-link"></span></a>Terminating an Instance</h3>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"terminate"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="shelving-an-instance">
+<a class="anchor" href="#shelving-an-instance" aria-hidden="true"><span class="octicon octicon-link"></span></a>Shelving an Instance</h3>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"shelve"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="rebooting-guest-in-an-instance">
+<a class="anchor" href="#rebooting-guest-in-an-instance" aria-hidden="true"><span class="octicon octicon-link"></span></a>Rebooting Guest in an Instance</h3>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"reboot-guest"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="resetting-an-instance">
+<a class="anchor" href="#resetting-an-instance" aria-hidden="true"><span class="octicon octicon-link"></span></a>Resetting an Instance</h3>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"reset"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+

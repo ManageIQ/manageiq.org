@@ -1,0 +1,150 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#security-groups">Security Groups</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#querying-security-groups">Querying Security Groups</a></li>
+<li class="toc-entry toc-h3"><a href="#managing-security-groups">Managing Security Groups</a></li>
+<li class="toc-entry toc-h3"><a href="#add-security-group">Add Security Group</a></li>
+<li class="toc-entry toc-h3"><a href="#remove-security-group">Remove Security Group</a></li>
+</ul>
+</li>
+</ul><h2 id="security-groups">
+<a class="anchor" href="#security-groups" aria-hidden="true"><span class="octicon octicon-link"></span></a>Security Groups</h2>
+
+<p>Management of Security Groups is available via the following collection:</p>
+
+<pre><code class="language-data">/api/security_groups
+</code></pre>
+
+<h3 id="querying-security-groups">
+<a class="anchor" href="#querying-security-groups" aria-hidden="true"><span class="octicon octicon-link"></span></a>Querying Security Groups</h3>
+
+<p>Querying all available Security Groups:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/security_groups
+</code></pre></div></div>
+
+<p>Getting details on a specific Security Group:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/security_groups/:id
+</code></pre></div></div>
+
+<p>Querying the Security Groups of a specific resource is also possible for
+the following collections:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Collection</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>/api/cloud_tenants</td>
+    </tr>
+    <tr>
+      <td>/api/instances</td>
+    </tr>
+    <tr>
+      <td>/api/providers</td>
+    </tr>
+    <tr>
+      <td>/api/vms</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/cloud_tenants/:id/security_groups
+GET /api/cloud_tenants/:id/security_groups/:security_group_id
+
+GET /api/instances/:id/security_groups
+GET /api/instances/:id/security_groups/:security_group_id
+
+GET /api/providers/:id/security_groups
+GET /api/providers/:id/security_groups/:security_group_id
+
+GET /api/vms/:id/security_groups
+GET /api/vms/:id/security_groups/:security_group_id
+</code></pre></div></div>
+
+<h3 id="managing-security-groups">
+<a class="anchor" href="#managing-security-groups" aria-hidden="true"><span class="octicon octicon-link"></span></a>Managing Security Groups</h3>
+
+<p>Management of Security Groups is available for Instances with the
+following actions:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Action</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="#add-security-groups">add</a></td>
+      <td>Add security group(s) to the Instance</td>
+    </tr>
+    <tr>
+      <td><a href="#remove-security-groups">remove</a></td>
+      <td>Remove security group(s) from the Instance</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="add-security-group">
+<a class="anchor" href="#add-security-group" aria-hidden="true"><span class="octicon octicon-link"></span></a>Add Security Group</h3>
+
+<p>Security Groups can be added to Instances individually:</p>
+
+<pre><code class="language-data">POST /api/instances/:id/security_groups
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"add"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"security_group_a"</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Or in bulk as follows:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"add"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"security_group_a"</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"security_group_b"</span><span class="w"> </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="remove-security-group">
+<a class="anchor" href="#remove-security-group" aria-hidden="true"><span class="octicon octicon-link"></span></a>Remove Security Group</h3>
+
+<p>Security groups can be removed from Instances individually:</p>
+
+<pre><code class="language-data">POST /api/instances/:id/security_groups
+</code></pre>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"remove"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"security_group_c"</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Or in bulk as follows:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"remove"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"security_group_d"</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"security_group_e"</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"security_group_f"</span><span class="w"> </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+

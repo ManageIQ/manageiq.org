@@ -1,0 +1,838 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#soap-to-rest-mapping-guide">SOAP to REST Mapping guide</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#insight-web-services">Insight Web Services</a></li>
+<li class="toc-entry toc-h3"><a href="#control-web-services">Control Web Services</a></li>
+<li class="toc-entry toc-h3"><a href="#automate-web-services">Automate Web Services</a></li>
+</ul>
+</li>
+</ul><h2 id="soap-to-rest-mapping-guide">
+<a class="anchor" href="#soap-to-rest-mapping-guide" aria-hidden="true"><span class="octicon octicon-link"></span></a>SOAP to REST Mapping guide</h2>
+
+<ul>
+  <li>
+    <p><a href="#insight-web-services">Insight Web Services</a></p>
+  </li>
+  <li>
+    <p><a href="#control-web-services">Control Web Services</a></p>
+  </li>
+  <li>
+    <p><a href="#automate-web-services">Automate Web Services</a></p>
+  </li>
+</ul>
+
+<h3 id="insight-web-services">
+<a class="anchor" href="#insight-web-services" aria-hidden="true"><span class="octicon octicon-link"></span></a>Insight Web Services</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>SOAP API</th>
+      <th>HTTP Method</th>
+      <th>REST API URLs</th>
+      <th>Actions</th>
+      <th>Examples</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ClusterGetTags</td>
+      <td>GET</td>
+      <td>/api/cluster/:id/tags</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>DatastoreGetTags</td>
+      <td>GET</td>
+      <td>/api/data_stores/:id/tags</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>EmsGetTags</td>
+      <td>GET</td>
+      <td>/api/providers/:id/tags</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>EVMDeleteVmByName</td>
+      <td>DELETE</td>
+      <td>/api/vms/:id</td>
+      <td> </td>
+      <td><a href="../examples/delete_vm.html">Delete VM</a></td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>POST</td>
+      <td>/api/vms/:id</td>
+      <td>delete</td>
+      <td><a href="../examples/delete_vm.html#deleting-multiple-vms">Delete VMs</a></td>
+    </tr>
+    <tr>
+      <td>EVMClusterList</td>
+      <td>GET</td>
+      <td>/api/clusters</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>EVMDatastoreList</td>
+      <td>GET</td>
+      <td>/api/data_stores</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>EVMHostList</td>
+      <td>GET</td>
+      <td>/api/hosts</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>EVMResourcePoolList</td>
+      <td>GET</td>
+      <td>/api/resource_pools</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>EVMPing</td>
+      <td>GET</td>
+      <td>/api</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>EVMVmAccounts</td>
+      <td>GET</td>
+      <td>/api/vms/:id/accounts</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>EVMVmList</td>
+      <td>GET</td>
+      <td>/api/vms</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>GET</td>
+      <td>/api/hosts/:id?attributes=vms</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>GET</td>
+      <td>/api/hosts?filter[]=guid=’…​.’\&amp;expand=resources\&amp;attributes=vms</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>EVMVmSoftware</td>
+      <td>GET</td>
+      <td>/api/vms:id/software</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>FindClusterById</td>
+      <td>GET</td>
+      <td>/api/clusters/:id</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>FindClustersById</td>
+      <td>GET</td>
+      <td>/api/clusters/:id</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>FindDatastoreById</td>
+      <td>GET</td>
+      <td>/api/data_stores/:id</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>FindDatastoresById</td>
+      <td>GET</td>
+      <td>/api/data_stores/:id</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>FindEmsByGuid</td>
+      <td>GET</td>
+      <td>/api/providers?filter[]=guid=’…​.’</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>FindHostByGuid</td>
+      <td>GET</td>
+      <td>/api/hosts?filter[]=’guid=’…​.’”</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>FindHostsByGuid</td>
+      <td>GET</td>
+      <td>/api/hosts?filter[]=’guid=’…​.’”</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>FindResourcePoolById</td>
+      <td>GET</td>
+      <td>/api/resource_pools/:id</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>FindResourcePoolsById</td>
+      <td>GET</td>
+      <td>/api/resource_pools</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>GET</td>
+      <td>/api/resource_pools?filter[]=id=:id\&amp;filter[]=or id=:id&amp;…​</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>FindVmByGuid</td>
+      <td>GET</td>
+      <td>/api/vms?filter[]=guid=’…​.’</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>FindVmsByGuid</td>
+      <td>GET</td>
+      <td>/api/vms?filter[]=guid=’…​.’\&amp;filter[]=or guid=’…​.’&amp;…​</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>GetClusterList</td>
+      <td>GET</td>
+      <td>/api/clusters</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>GET</td>
+      <td>/api/clusters?filter[]=ems_id=:id</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>GET</td>
+      <td>/api/providers/:id?attributes=ems_clusters</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>GetClustersByList</td>
+      <td>GET</td>
+      <td>/api/clusters/:id</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>GET</td>
+      <td>/api/clusters?filter[]=id=:id\&amp;filter[]=or id=:id&amp;…​</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>GetClustersByTag</td>
+      <td>GET</td>
+      <td>/api/clusters?by_tag=:tag_path</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>GetDatastoreByList</td>
+      <td>GET</td>
+      <td>/api/data_stores</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>GetDatastoreByTag</td>
+      <td>GET</td>
+      <td>/api/data_stores?by_tag=:tag_path</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>GetEmsByList</td>
+      <td>GET</td>
+      <td>/api/providers</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>GET</td>
+      <td>/api/providers/:id</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>GET</td>
+      <td>/api/providers?filter[]=…​.\&amp;expand=resources</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>GetEmsList</td>
+      <td>GET</td>
+      <td>/api/providers</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>GetHostsByList</td>
+      <td>GET</td>
+      <td>/api/hosts</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>GET</td>
+      <td>/api/hosts?filter[]=…​.\&amp;expand=resources</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>GetHostList</td>
+      <td>GET</td>
+      <td>/api/hosts</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>GET</td>
+      <td>/api/providers/:id?attributes=hosts</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>GET</td>
+      <td>/api/providers?filter[]=guid=’…​.’\&amp;expand=resources\&amp;attributes=hosts</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>GetResourcePoolList</td>
+      <td>GET</td>
+      <td>/api/providers/:id?attributes=resource_pools</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>GET</td>
+      <td>/api/providers?filter[]=guid=’…​.’\&amp;expand=resources\&amp;attributes=resource_pools</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>GetResourcePoolsByList</td>
+      <td>GET</td>
+      <td>/api/resource_pools</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>GET</td>
+      <td>/api/resource_pools/:id</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>GET</td>
+      <td>/api/resource_pools?filter[]=…​.\&amp;expand=resources</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>GetResourcePoolsByTag</td>
+      <td>GET</td>
+      <td>/api/resource_pools?by_tag=:tag_path</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>GetTemplatesByTag</td>
+      <td>GET</td>
+      <td>/api/templates?by_path=:tag_path</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>GetVmList</td>
+      <td>GET</td>
+      <td>/api/hosts/:id?attributes=vms</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>GET</td>
+      <td>/api/hosts?filter[]=guid=’…​.’\&amp;expand=resources\&amp;attributes=vms</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>GetVmsByList</td>
+      <td>GET</td>
+      <td>/api/vms</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>GET</td>
+      <td>/api/vms/:id</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>GET</td>
+      <td>/api/vms?filter[]=…​.\&amp;expand=resources</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>GetVmsByTag</td>
+      <td>GET</td>
+      <td>/api/vms?by_path=:tag_path</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>HostGetTags</td>
+      <td>GET</td>
+      <td>/api/hosts/:id/tags</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>GET</td>
+      <td>/api/hosts/:id?expand=tags</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>GET</td>
+      <td>/api/hosts?filter[]=guid=’…​.’\&amp;expand=resources,tags</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>ResourcePoolGetTags</td>
+      <td>GET</td>
+      <td>/api/resource_pools/:id/tags</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>GET</td>
+      <td>/api/resource_pools/:id?expand=tags</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>VmGetTags</td>
+      <td>GET</td>
+      <td>/api/vms/:id/tags</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>GET</td>
+      <td>/api/vms/:id?expand=tags</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="control-web-services">
+<a class="anchor" href="#control-web-services" aria-hidden="true"><span class="octicon octicon-link"></span></a>Control Web Services</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>SOAP API</th>
+      <th>HTTP Method</th>
+      <th>REST API URLs</th>
+      <th>Actions</th>
+      <th>Examples</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ClusterSetTag</td>
+      <td>POST</td>
+      <td>/api/clusters/:id/tags</td>
+      <td>assign</td>
+      <td><a href="../reference/tagging.html#assigning-tags">Assigning Tags</a></td>
+    </tr>
+    <tr>
+      <td>DatastoreSetTag</td>
+      <td>POST</td>
+      <td>/api/data_stores/:id/tags</td>
+      <td>assign</td>
+      <td><a href="../reference/tagging.html#assigning-tags">Assigning Tags</a></td>
+    </tr>
+    <tr>
+      <td>EmsSetTag</td>
+      <td>POST</td>
+      <td>/api/providers/:id/tags</td>
+      <td>assign</td>
+      <td><a href="../reference/tagging.html#assigning-tags">Assigning Tags</a></td>
+    </tr>
+    <tr>
+      <td>EVMActionList</td>
+      <td>GET</td>
+      <td>/api/policies/:id/policy_actions</td>
+      <td> </td>
+      <td><a href="../reference/policy_collections.html#policy-actions">Policy Actions</a></td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>GET</td>
+      <td>/api/policies/:id?expand=policy_actions</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>GET</td>
+      <td>/api/policies?filter[]=guid=’…​.’\&amp;expand=resources,policy_actions</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>EVMAssignPolicy</td>
+      <td>POST</td>
+      <td>/api/hosts/:id/policies</td>
+      <td>assign</td>
+      <td><a href="../reference/policies.html#assigning-policies-to-a-resource">Assigning Policies</a></td>
+    </tr>
+    <tr>
+      <td>EVMConditionList</td>
+      <td>GET</td>
+      <td>/api/policies/:id/conditions</td>
+      <td> </td>
+      <td><a href="../reference/policy_collections.html#policy-conditions">Policy Conditions</a></td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>GET</td>
+      <td>/api/policies/:id?expand=conditions</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>GET</td>
+      <td>/api/policies?filter[]=guid=’…​.’\&amp;expand=resources,conditions</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>EVMEventList</td>
+      <td>GET</td>
+      <td>/api/policies/:id/events</td>
+      <td> </td>
+      <td><a href="../reference/policy_collections.html#policy-events">Policy Events</a></td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>GET</td>
+      <td>/api/policies/:id?expand=events</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>GET</td>
+      <td>/api/policies?filter[]=guid=’…​.’\&amp;expand=resources,events</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>EVMGetPolicy</td>
+      <td>GET</td>
+      <td>/api/policies</td>
+      <td> </td>
+      <td><a href="../reference/policies.html#querying-policies">Querying Policies</a></td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>GET</td>
+      <td>/api/policies/:id</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>GET</td>
+      <td>/api/policies?filter[]=name=’…​.’</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>EVMPolicyList</td>
+      <td>GET</td>
+      <td>/api/hosts/:id/policies</td>
+      <td> </td>
+      <td><a href="../reference/policies.html">Policy Management</a></td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>GET</td>
+      <td>/api/hosts/:id?expand=policies</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>GET</td>
+      <td>/api/hosts?filter[]=guid=’…​.’\&amp;expand=resources,policies</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>EVMVmEventByProperty</td>
+      <td>POST</td>
+      <td>/api/vms/:id</td>
+      <td>add_event</td>
+      <td><a href="../examples/add_event_vm.html">Add VM Event</a></td>
+    </tr>
+    <tr>
+      <td>EVMVmScanByProperty</td>
+      <td>POST</td>
+      <td>/api/vms/:id</td>
+      <td>scan</td>
+      <td><a href="../examples/scan_vm.html">Scan VM</a></td>
+    </tr>
+    <tr>
+      <td>EVMSmartStart</td>
+      <td>POST</td>
+      <td>/api/vms/:id</td>
+      <td>start</td>
+      <td><a href="../examples/start_vm.html">Start VM</a></td>
+    </tr>
+    <tr>
+      <td>EVMSmartStop</td>
+      <td>POST</td>
+      <td>/api/vms/:id</td>
+      <td>stop</td>
+      <td><a href="../examples/stop_vm.html">Stop VM</a></td>
+    </tr>
+    <tr>
+      <td>EVMSmartSuspend</td>
+      <td>POST</td>
+      <td>/api/vms/:id</td>
+      <td>suspend</td>
+      <td><a href="../examples/suspend_vm.html">Suspend VM</a></td>
+    </tr>
+    <tr>
+      <td>EVMUnassignPolicy</td>
+      <td>POST</td>
+      <td>/api/hosts/:id/policies</td>
+      <td>unassign</td>
+      <td><a href="../reference/policies.html#unassigning-policies-from-a-resource">Unassigning Policies</a></td>
+    </tr>
+    <tr>
+      <td>EVMVmRsop</td>
+      <td>POST</td>
+      <td>/api/vms/:id/policies/:id</td>
+      <td>resolve</td>
+      <td><a href="../reference/policies.html#resolving-policies-of-a-resource">Resolving Policies</a></td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>POST</td>
+      <td>/api/vms/:id/policy_profiles/:id</td>
+      <td>resolve</td>
+      <td><a href="../reference/policies.html#resolving-policy-profiles-of-a-resource">Resolving Policy Profiles</a></td>
+    </tr>
+    <tr>
+      <td>HostSetTag</td>
+      <td>POST</td>
+      <td>/api/hosts/:id/tags</td>
+      <td>assign</td>
+      <td><a href="../reference/tagging.html#assigning-tags">Assigning Tags</a></td>
+    </tr>
+    <tr>
+      <td>ResourcePoolSetTag</td>
+      <td>POST</td>
+      <td>/api/resource_pools/:id/tags</td>
+      <td>assign</td>
+      <td><a href="../reference/tagging.html#assigning-tags">Assigning Tags</a></td>
+    </tr>
+    <tr>
+      <td>VmAddCustomAttribute</td>
+      <td>POST</td>
+      <td>/api/vms/:id/custom_attributes</td>
+      <td>add</td>
+      <td><a href="../reference/custom_attributes.html#add-custom-attributes">Adding Custom Attributes</a></td>
+    </tr>
+    <tr>
+      <td>VmAddCustomAttributes</td>
+      <td>POST</td>
+      <td>/api/vms/:id/custom_attributes</td>
+      <td>add</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>VmAddCustomAttributeByFields</td>
+      <td>POST</td>
+      <td>/api/vms/:id/custom_attributes</td>
+      <td>add</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>VmDeleteCustomAttribute</td>
+      <td>POST</td>
+      <td>/api/vms/:id/custom_attributes</td>
+      <td>delete</td>
+      <td><a href="../reference/custom_attributes.html#delete-custom-attributes">Deleting Custom Attributes</a></td>
+    </tr>
+    <tr>
+      <td>VmDeleteCustomAttributes</td>
+      <td>POST</td>
+      <td>/api/vms/:id/custom_attributes</td>
+      <td>delete</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>VmSetTag</td>
+      <td>POST</td>
+      <td>/api/vms/:id/tags</td>
+      <td>assign</td>
+      <td><a href="../reference/tagging.html#assigning-tags">Assigning Tags</a></td>
+    </tr>
+    <tr>
+      <td>VmSetOwner</td>
+      <td>POST</td>
+      <td>/api/vms/:id</td>
+      <td>set_owner</td>
+      <td><a href="../examples/set_owner_vm.html">Set Owner of VM</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="automate-web-services">
+<a class="anchor" href="#automate-web-services" aria-hidden="true"><span class="octicon octicon-link"></span></a>Automate Web Services</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>SOAP API</th>
+      <th>HTTP Method</th>
+      <th>REST API URLs</th>
+      <th>Actions</th>
+      <th>Examples</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>CreateAutomationRequest</td>
+      <td>POST</td>
+      <td>/api/automation_requests</td>
+      <td>create</td>
+      <td>
+<a href="../examples/automation_request.html">Create Automation Request</a>, <a href="../examples/automation_requests.html">Create Automation Requests</a>
+</td>
+    </tr>
+    <tr>
+      <td>EVMProvisionRequestEx</td>
+      <td>POST</td>
+      <td>/api/provision_requests</td>
+      <td>create</td>
+      <td>
+<a href="../examples/provision_request.html">Create Provision Request</a>, <a href="../examples/provision_requests.html">Create Provision Requests</a>
+</td>
+    </tr>
+    <tr>
+      <td>GetAutomationRequest</td>
+      <td>GET</td>
+      <td>/api/automation_requests/:id</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>GetAutomationTask</td>
+      <td>GET</td>
+      <td>/api/automation_requests/:id?expand=request_tasks</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>GET</td>
+      <td>/api/automation_requests/:id/request_tasks/:id</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>GetVmProvisionRequest</td>
+      <td>GET</td>
+      <td>/api/provision_requests/:id</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>GET</td>
+      <td>/api/provision_requests/:id?expand=request_tasks</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>VmProvisionRequest</td>
+      <td>POST</td>
+      <td>/api/provision_requests</td>
+      <td>create</td>
+      <td>
+<a href="../examples/provision_request.html">Create Provision Request</a>, <a href="../examples/provision_requests.html">Create Provision Requests</a>
+</td>
+    </tr>
+  </tbody>
+</table>
+
