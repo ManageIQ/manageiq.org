@@ -1,0 +1,103 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#example-queries">Example Queries:</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#query-all-vms">Query All VMs</a></li>
+<li class="toc-entry toc-h3"><a href="#query-a-specific-vm">Query A Specific VM</a></li>
+<li class="toc-entry toc-h3"><a href="#query-all-vms-but-return-only-return-name-and-vendor">Query all VMs, but return only return name and vendor</a></li>
+<li class="toc-entry toc-h3"><a href="#query-vms-named-sample-and-return-name-and-vendor">Query VMs named sample* and return name and vendor</a></li>
+<li class="toc-entry toc-h3"><a href="#query-vms-but-only-return-the-first-500">Query VMs but only return the first 500</a></li>
+<li class="toc-entry toc-h3"><a href="#query-vms-but-return-the-second-500">Query VMs but return the second 500</a></li>
+<li class="toc-entry toc-h3"><a href="#query-first-1000-vms-named-test-get-name-vendor-and-guid-and-sort-by-name-in-ascending-order">Query first 1000 VMs, named test*, get name, vendor and guid and sort by name in ascending order</a></li>
+<li class="toc-entry toc-h3"><a href="#query-services-tagged-for-the-finance-department">Query Services tagged for the finance department</a></li>
+<li class="toc-entry toc-h3"><a href="#query-services-tagged-with-the-finance-or-engineering-department">Query Services tagged with the finance or engineering department</a></li>
+<li class="toc-entry toc-h3"><a href="#get-details-on-the-tags-of-the-first-service">Get details on the Tags of the first service</a></li>
+<li class="toc-entry toc-h3"><a href="#get-details-of-the-first-service-catalog-and-related-details-on-the-assigned-service-templates">Get details of the first service catalog and related details on the assigned service templates</a></li>
+<li class="toc-entry toc-h3"><a href="#get-services-requests-created-from-a-specific-template-and-get-details-on-all-related-request-tasks">Get services requests created from a specific template and get details on all related request tasks.</a></li>
+<li class="toc-entry toc-h3"><a href="#get-a-specific-provision-request-with-expanded-details-on-the-associated-provision-request-tasks">Get a specific provision request with expanded details on the associated provision request tasks</a></li>
+</ul>
+</li>
+</ul><h2 id="example-queries">
+<a class="anchor" href="#example-queries" aria-hidden="true"><span class="octicon octicon-link"></span></a>Example Queries:</h2>
+
+<h3 id="query-all-vms">
+<a class="anchor" href="#query-all-vms" aria-hidden="true"><span class="octicon octicon-link"></span></a>Query All VMs</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/vms
+</code></pre></div></div>
+
+<h3 id="query-a-specific-vm">
+<a class="anchor" href="#query-a-specific-vm" aria-hidden="true"><span class="octicon octicon-link"></span></a>Query A Specific VM</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/vms/1386
+</code></pre></div></div>
+
+<h3 id="query-all-vms-but-return-only-return-name-and-vendor">
+<a class="anchor" href="#query-all-vms-but-return-only-return-name-and-vendor" aria-hidden="true"><span class="octicon octicon-link"></span></a>Query all VMs, but return only return name and vendor</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/vms?expand=resources&amp;attributes=name,vendor
+</code></pre></div></div>
+
+<h3 id="query-vms-named-sample-and-return-name-and-vendor">
+<a class="anchor" href="#query-vms-named-sample-and-return-name-and-vendor" aria-hidden="true"><span class="octicon octicon-link"></span></a>Query VMs named sample* and return name and vendor</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/vms?expand=resources&amp;attributes=name,vendor&amp;filter[]=name='sample%'
+</code></pre></div></div>
+
+<h3 id="query-vms-but-only-return-the-first-500">
+<a class="anchor" href="#query-vms-but-only-return-the-first-500" aria-hidden="true"><span class="octicon octicon-link"></span></a>Query VMs but only return the first 500</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/vms?offset=0&amp;limit=500
+</code></pre></div></div>
+
+<h3 id="query-vms-but-return-the-second-500">
+<a class="anchor" href="#query-vms-but-return-the-second-500" aria-hidden="true"><span class="octicon octicon-link"></span></a>Query VMs but return the second 500</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/vms?offset=500&amp;limit=500
+</code></pre></div></div>
+
+<h3 id="query-first-1000-vms-named-test-get-name-vendor-and-guid-and-sort-by-name-in-ascending-order">
+<a class="anchor" href="#query-first-1000-vms-named-test-get-name-vendor-and-guid-and-sort-by-name-in-ascending-order" aria-hidden="true"><span class="octicon octicon-link"></span></a>Query first 1000 VMs, named test*, get name, vendor and guid and sort by name in ascending order</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/vms?offset=0&amp;limit=1000&amp;filter[]=name='test%'
+    &amp;expand=resources&amp;attributes=name,vendor,guid
+    &amp;sort_by=name&amp;sort_order=asc
+</code></pre></div></div>
+
+<h3 id="query-services-tagged-for-the-finance-department">
+<a class="anchor" href="#query-services-tagged-for-the-finance-department" aria-hidden="true"><span class="octicon octicon-link"></span></a>Query Services tagged for the finance department</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/services?by_tag=/department/finance
+</code></pre></div></div>
+
+<h3 id="query-services-tagged-with-the-finance-or-engineering-department">
+<a class="anchor" href="#query-services-tagged-with-the-finance-or-engineering-department" aria-hidden="true"><span class="octicon octicon-link"></span></a>Query Services tagged with the finance or engineering department</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/services?by_tag=/department/finance,/department/engineering
+</code></pre></div></div>
+
+<h3 id="get-details-on-the-tags-of-the-first-service">
+<a class="anchor" href="#get-details-on-the-tags-of-the-first-service" aria-hidden="true"><span class="octicon octicon-link"></span></a>Get details on the Tags of the first service</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/services/1/tags?expand=resources
+</code></pre></div></div>
+
+<h3 id="get-details-of-the-first-service-catalog-and-related-details-on-the-assigned-service-templates">
+<a class="anchor" href="#get-details-of-the-first-service-catalog-and-related-details-on-the-assigned-service-templates" aria-hidden="true"><span class="octicon octicon-link"></span></a>Get details of the first service catalog and related details on the assigned service templates</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/service_catalogs/1?expand=service_templates
+</code></pre></div></div>
+
+<h3 id="get-services-requests-created-from-a-specific-template-and-get-details-on-all-related-request-tasks">
+<a class="anchor" href="#get-services-requests-created-from-a-specific-template-and-get-details-on-all-related-request-tasks" aria-hidden="true"><span class="octicon octicon-link"></span></a>Get services requests created from a specific template and get details on all related request tasks.</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/service_templates/25/service_requests?expand=resources,request_tasks
+</code></pre></div></div>
+
+<h3 id="get-a-specific-provision-request-with-expanded-details-on-the-associated-provision-request-tasks">
+<a class="anchor" href="#get-a-specific-provision-request-with-expanded-details-on-the-associated-provision-request-tasks" aria-hidden="true"><span class="octicon octicon-link"></span></a>Get a specific provision request with expanded details on the associated provision request tasks</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /api/provision_requests/120?expand=request_tasks
+</code></pre></div></div>
+

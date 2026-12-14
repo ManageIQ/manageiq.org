@@ -1,0 +1,245 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h1"><a href="#service-provisioning-in-cloudforms-using-an-orchestration-template">Service Provisioning in CloudForms Using an Orchestration Template</a>
+<ul>
+<li class="toc-entry toc-h2"><a href="#overview">Overview</a></li>
+<li class="toc-entry toc-h2"><a href="#creating-an-orchestration-template">Creating an Orchestration Template</a></li>
+<li class="toc-entry toc-h2"><a href="#creating-a-service-dialog-from-an-orchestration-template">Creating a Service Dialog from an Orchestration Template</a></li>
+<li class="toc-entry toc-h2"><a href="#creating-an-orchestration-catalog-item">Creating an Orchestration Catalog Item</a></li>
+<li class="toc-entry toc-h2"><a href="#creating-a-catalog">Creating a Catalog</a></li>
+<li class="toc-entry toc-h2"><a href="#ordering-a-service">Ordering a Service</a></li>
+<li class="toc-entry toc-h2"><a href="#orchestration-stacks">Orchestration Stacks</a></li>
+</ul>
+</li>
+</ul><h1 id="service-provisioning-in-cloudforms-using-an-orchestration-template">
+<a class="anchor" href="#service-provisioning-in-cloudforms-using-an-orchestration-template" aria-hidden="true"><span class="octicon octicon-link"></span></a>Service Provisioning in CloudForms Using an Orchestration Template</h1>
+
+<h2 id="overview">
+<a class="anchor" href="#overview" aria-hidden="true"><span class="octicon octicon-link"></span></a>Overview</h2>
+
+<p>Cloud orchestration is a service that allows you to create, update, and
+manage cloud resources and their software components as a single unit
+and then deploy them in an automated, repeatable way through a template.
+The deployed virtual machine instances and associated collection of
+resources are referred to as stack. ManageIQ supports a number of
+orchestration template types, including Amazon CloudFormation and
+OpenStack Heat, that make deploying complex services easier in the
+cloud.</p>
+
+<p>In the following example workflow, you will create an orchestration
+template, and add it as a catalog item to a service catalog. You can
+then create an orchestration stack from the template, and launch the
+stack from the catalog using a service dialog.</p>
+
+<h2 id="creating-an-orchestration-template">
+<a class="anchor" href="#creating-an-orchestration-template" aria-hidden="true"><span class="octicon octicon-link"></span></a>Creating an Orchestration Template</h2>
+
+<p>Complete the following procedure to create a new orchestration template.</p>
+
+<ol>
+  <li>
+    <p>Navigate to menu:Services[Catalogs] and select <strong>Orchestration
+Templates</strong> in the accordion menu.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1847.png" alt="Configuration"> <strong>Configuration</strong>, then
+click <img src="../images/1848.png" alt="Green_Plus_Sign"> <strong>Create a new
+Orchestration Template</strong>.</p>
+  </li>
+  <li>
+    <p>Enter a <strong>Name</strong> and <strong>Description</strong> for your template.</p>
+  </li>
+  <li>
+    <p>Select <strong>Amazon CloudFormation</strong> from the <strong>Template Type</strong> list.</p>
+  </li>
+  <li>
+    <p>Select <strong>Draft</strong> to create a draft template.</p>
+  </li>
+  <li>
+    <p>Add your template in the area below for the selected <strong>Template
+Type</strong>. You can author your own stack template, or you can copy and
+paste from an existing text file.</p>
+  </li>
+  <li>
+    <p>Click <strong>Add</strong>.</p>
+  </li>
+</ol>
+
+<p>Next, create a service dialog from the orchestration template.</p>
+
+<h2 id="creating-a-service-dialog-from-an-orchestration-template">
+<a class="anchor" href="#creating-a-service-dialog-from-an-orchestration-template" aria-hidden="true"><span class="octicon octicon-link"></span></a>Creating a Service Dialog from an Orchestration Template</h2>
+
+<p>Complete the following procedure to create a service dialog based on the
+input parameters defined in the orchestration template.</p>
+
+<ol>
+  <li>
+    <p>Navigate to menu:Services[Catalogs] and click <strong>Orchestration
+Templates</strong> in the accordion menu.</p>
+  </li>
+  <li>
+    <p>Expand <strong>All Orchestration Templates</strong>, then click the orchestration
+template you created in
+<a href="#example-adding-orchestration-template">???</a> to create a service
+dialog from it.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1847.png" alt="Configuration"><strong>Configuration</strong>, then
+click <img src="../images/1848.png" alt="Green_Plus_Sign"><strong>Create Service Dialog
+from Orchestration Template</strong>.</p>
+  </li>
+  <li>
+    <p>Enter a name for the service dialog in <strong>Service Dialog Name</strong>.</p>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+<h2 id="creating-an-orchestration-catalog-item">
+<a class="anchor" href="#creating-an-orchestration-catalog-item" aria-hidden="true"><span class="octicon octicon-link"></span></a>Creating an Orchestration Catalog Item</h2>
+
+<p>Complete the following procedure to create a new catalog item from the
+orchestration template you created in
+<a href="#example-adding-orchestration-template">???</a>.</p>
+
+<ol>
+  <li>
+    <p>Navigate to menu:Services[Catalogs] and select <strong>Catalog Items</strong>
+in the accordion menu.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1847.png" alt="Configuration"> <strong>Configuration</strong>, then
+click <img src="../images/1848.png" alt="Green_Plus_Sign"> <strong>Add a New Catalog
+Item</strong>.</p>
+  </li>
+  <li>
+    <p>Select <strong>Orchestration</strong> from the <strong>Catalog Item Type</strong> list.</p>
+  </li>
+  <li>
+    <p>Enter the basic details in the <strong>Basic Info</strong>:</p>
+
+    <ol>
+      <li>
+        <p>Enter a <strong>Name</strong> and <strong>Description</strong> for the new service catalog
+item.</p>
+      </li>
+      <li>
+        <p>Select <strong>Display in Catalog</strong> box.</p>
+      </li>
+      <li>
+        <p>Select the appropriate catalog from the <strong>Catalog</strong> list.</p>
+      </li>
+      <li>
+        <p>Select the appropriate dialog from the <strong>Dialog</strong> list.</p>
+      </li>
+      <li>
+        <p>Select the orchestration template you created in
+<a href="#example-adding-orchestration-template">???</a> from the
+<strong>Orchestration Template</strong> list.</p>
+      </li>
+      <li>
+        <p>Select <strong>Amazon</strong> from the <strong>Provider</strong> list.</p>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <p>Click <strong>Add</strong>.</p>
+  </li>
+</ol>
+
+<p>Next, assign the catalog item to a new service catalog.</p>
+
+<h2 id="creating-a-catalog">
+<a class="anchor" href="#creating-a-catalog" aria-hidden="true"><span class="octicon octicon-link"></span></a>Creating a Catalog</h2>
+
+<p>Complete the following procedure to create a new catalog, and assign the
+catalog item you created in
+<a href="#example-adding-orchestration-catalog-item">???</a>.</p>
+
+<ol>
+  <li>
+    <p>Navigate to menu:Services[Catalogs] and select <strong>Catalogs</strong> in the
+accordion menu.</p>
+  </li>
+  <li>
+    <p>Click <img src="../images/1847.png" alt="Configuration"> <strong>Configuration</strong>, then
+click <img src="../images/1848.png" alt="Green_Plus_Sign"> <strong>Add a New Catalog</strong>.</p>
+  </li>
+  <li>
+    <p>In <strong>Basic Info</strong>, add <strong>Name</strong> and <strong>Description</strong> for the new
+catalog.</p>
+  </li>
+  <li>
+    <p>Under <strong>Assign Catalog Items</strong>, select the catalog item you created
+in <a href="#example-adding-orchestration-catalog-item">???</a> from the
+<strong>Unassigned</strong> box, then move it to the <strong>Selected</strong> box.</p>
+  </li>
+  <li>
+    <p>Click <strong>Add</strong>.</p>
+  </li>
+</ol>
+
+<h2 id="ordering-a-service">
+<a class="anchor" href="#ordering-a-service" aria-hidden="true"><span class="octicon octicon-link"></span></a>Ordering a Service</h2>
+
+<p>Complete the following procedure to order catalog items from the service
+catalog.</p>
+
+<ol>
+  <li>
+    <p>Navigate to menu:Services[Catalogs] and select <strong>Service
+Catalogs</strong> in the accordion menu.</p>
+  </li>
+  <li>
+    <p>From <strong>All Services</strong>, select the catalog and the services (catalog
+items) that you want to order from your catalog, then click
+<strong>Order</strong>. You will see the <strong>Order Service</strong> window with
+<strong>Options</strong> and <strong>Parameters</strong>.</p>
+  </li>
+  <li>
+    <p>Enter a name for the stack in <strong>Stack Name</strong>.</p>
+  </li>
+  <li>
+    <p>From the <strong>On Failure</strong> list, select what to do if stack creation
+fails. The default is <strong>Rollback</strong>.</p>
+  </li>
+  <li>
+    <p>Optional: Enter <strong>Timeout</strong> in minutes.</p>
+  </li>
+  <li>
+    <p>Set the remaining options as needed that will vary depending on the
+dialog.</p>
+  </li>
+  <li>
+    <p>Click <strong>Submit</strong>.</p>
+  </li>
+</ol>
+
+<p>You have now submitted your service provisioning request. Once a request
+has been approved, the various stages of fulfillment will be processed.
+You can monitor the request status and other details in
+menu:Services[Requests].</p>
+
+<h2 id="orchestration-stacks">
+<a class="anchor" href="#orchestration-stacks" aria-hidden="true"><span class="octicon octicon-link"></span></a>Orchestration Stacks</h2>
+
+<ol>
+  <li>
+    <p>Once the status of the provisioning request in
+menu:Services[Requests] is <strong>Finished</strong>, click
+menu:Compute[Clouds &gt; Stacks] to see the deployed stack.</p>
+  </li>
+  <li>
+    <p>Click the stack to see a summary of its properties, resources, among
+other details, including the running instances that are part of the
+stack. <img src="../images/7180.png" alt="Catalog_Item_State"></p>
+  </li>
+</ol>
+
+<p>You have now deployed instances and associated collection of resources
+(referred to as a stack) using an orchestration template.</p>
+
+

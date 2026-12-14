@@ -1,0 +1,249 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#authentication">Authentication</a></li>
+<li class="toc-entry toc-h2"><a href="#http-headers">HTTP Headers</a></li>
+<li class="toc-entry toc-h2"><a href="#listing-and-querying-collections-and-sub-collections">Listing and Querying Collections and Sub-Collections</a></li>
+<li class="toc-entry toc-h2"><a href="#collection-queries">Collection Queries:</a></li>
+<li class="toc-entry toc-h2"><a href="#sub-collection-queries">Sub-Collection Queries</a></li>
+</ul><p>This document presents the currently available features and capabilities
+of the REST API.</p>
+
+<h2 id="authentication">
+<a class="anchor" href="#authentication" aria-hidden="true"><span class="octicon octicon-link"></span></a>Authentication</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Type</th>
+      <th>Mechanism</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Basic Authentication</td>
+      <td>Basic HTTP Authorization with user and password</td>
+    </tr>
+    <tr>
+      <td>Token Based Authentication</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>- Acquiring Token</td>
+      <td>/api/auth with Basic Authentication</td>
+    </tr>
+    <tr>
+      <td>- Authenticating with Token</td>
+      <td>X-Auth-Token Header</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="http-headers">
+<a class="anchor" href="#http-headers" aria-hidden="true"><span class="octicon octicon-link"></span></a>HTTP Headers</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Header</th>
+      <th>Value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Authorization</td>
+      <td>Basic base64_encoded(user:password)</td>
+    </tr>
+    <tr>
+      <td>X-Auth-Token</td>
+      <td>Token provided by /api/auth</td>
+    </tr>
+    <tr>
+      <td>X-MIQ-Group</td>
+      <td>Group to authorize externally authenticated user</td>
+    </tr>
+    <tr>
+      <td>Accept</td>
+      <td>application/json</td>
+    </tr>
+    <tr>
+      <td>Content-Type</td>
+      <td>application/json</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="listing-and-querying-collections-and-sub-collections">
+<a class="anchor" href="#listing-and-querying-collections-and-sub-collections" aria-hidden="true"><span class="octicon octicon-link"></span></a>Listing and Querying Collections and Sub-Collections</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Feature</th>
+      <th>Path</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Listing Available Collections</td>
+      <td>/api</td>
+    </tr>
+    <tr>
+      <td>Listing Collections</td>
+      <td>/api/&lt;collection&gt;</td>
+    </tr>
+    <tr>
+      <td>Listing Sub-Collections</td>
+      <td>/api/&lt;collection&gt;/&lt;id&gt;/&lt;sub-collection&gt;</td>
+    </tr>
+  </tbody>
+</table>
+
+<table>
+  <thead>
+    <tr>
+      <th>Querying Capability</th>
+      <th>Query Parameters</th>
+      <th> </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Paging</td>
+      <td>offset, limit</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Sorting</td>
+      <td>sort_by=attr, sort_order=asc</td>
+      <td>desc</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>Can sort by database columns and SQL friendly virtual attributes</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Filtering</td>
+      <td>filter[]=…​</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Querying by Tag</td>
+      <td>i.e. by_tag=/department/finance</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Querying by Multiple Tags</td>
+      <td>i.e. by_tag=/department/finance,/department/engineering</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Expanding Results</td>
+      <td>expand=&lt;what&gt;, i.e. expand=resources,tags,service_templates,…​</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Selecting Attributes</td>
+      <td>attributes=&lt;attr1&gt;,&lt;attr2&gt;,…​ i.e. attributes=id,name,type,…​</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>Attributes can be:</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>Database columns</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>Virtual attributes</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>Relationships</td>
+      <td> </td>
+    </tr>
+  </tbody>
+</table>
+
+<p><a href="../examples/queries.html">Example Queries</a></p>
+
+<h2 id="collection-queries">
+<a class="anchor" href="#collection-queries" aria-hidden="true"><span class="octicon octicon-link"></span></a>Collection Queries:</h2>
+
+<p>For a complete list of supported primary collections please refer to the
+<a href="../reference/collections.html">Primary Collections</a></p>
+
+<h2 id="sub-collection-queries">
+<a class="anchor" href="#sub-collection-queries" aria-hidden="true"><span class="octicon octicon-link"></span></a>Sub-Collection Queries</h2>
+
+<p>When applicable, the following subcollections are available:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Sub-Collection</th>
+      <th>URL</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Tagging</td>
+      <td>/api/&lt;collection&gt;/:id/tags</td>
+    </tr>
+    <tr>
+      <td>Policies</td>
+      <td>/api/&lt;collection&gt;/:id/policies</td>
+    </tr>
+    <tr>
+      <td>Policy Profiles</td>
+      <td>/api/&lt;collection&gt;/:id/policy_profiles</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Service Requests</td>
+      <td>/api/service_templates/:id/service_requests</td>
+    </tr>
+    <tr>
+      <td>Request Tasks</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>/api/service_requests/:id/request_tasks</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>/api/automation_requests/:id/request_tasks</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>/api/provision_requests/:id/request_tasks</td>
+    </tr>
+    <tr>
+      <td>Request Tasks can also be accessed via the tasks alias</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>/api/service_requests/:id/tasks</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>/api/automation_requests/:id/tasks</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>/api/provision_requests/:id/tasks</td>
+    </tr>
+  </tbody>
+</table>
+

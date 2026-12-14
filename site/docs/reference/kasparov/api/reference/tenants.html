@@ -1,0 +1,237 @@
+---
+---
+<ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#tenant-management">Tenant Management</a></li>
+<li class="toc-entry toc-h2"><a href="#tenant-quota-management">Tenant Quota Management</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#creating-tenants">Creating Tenants</a></li>
+<li class="toc-entry toc-h3"><a href="#editing-tenants">Editing Tenants</a></li>
+<li class="toc-entry toc-h3"><a href="#deleting-tenants">Deleting Tenants</a></li>
+<li class="toc-entry toc-h3"><a href="#creating-tenant-quotas">Creating Tenant Quotas</a></li>
+<li class="toc-entry toc-h3"><a href="#editing-tenant-quotas">Editing Tenant Quotas</a></li>
+<li class="toc-entry toc-h3"><a href="#deleting-tenant-quotas">Deleting Tenant Quotas</a></li>
+</ul>
+</li>
+</ul><h2 id="tenant-management">
+<a class="anchor" href="#tenant-management" aria-hidden="true"><span class="octicon octicon-link"></span></a>Tenant Management</h2>
+
+<p>Tenant management including CRUD operations is available via the REST
+API. Management of tenants is through:</p>
+
+<pre><code class="language-data">/api/tenants
+</code></pre>
+
+<ul>
+  <li>
+    <p><a href="#creating-tenants">Creating Tenants</a></p>
+  </li>
+  <li>
+    <p><a href="#editing-tenants">Editing Tenants</a></p>
+  </li>
+  <li>
+    <p><a href="#deleting-tenants">Deleting Tenants</a></p>
+  </li>
+</ul>
+
+<h2 id="tenant-quota-management">
+<a class="anchor" href="#tenant-quota-management" aria-hidden="true"><span class="octicon octicon-link"></span></a>Tenant Quota Management</h2>
+
+<p>Tenant Quota management is made available via the <em>quotas</em> subcollection
+of tenant resources as follows:</p>
+
+<pre><code class="language-data">/api/tenants/:id/quotas
+</code></pre>
+
+<ul>
+  <li>
+    <p><a href="#creating-tenant-quotas">Creating Tenant Quotas</a></p>
+  </li>
+  <li>
+    <p><a href="#editing-tenant-quotas">Editing Tenant Quotas</a></p>
+  </li>
+  <li>
+    <p><a href="#deleting-tenant-quotas">Deleting Tenant Quotas</a></p>
+  </li>
+</ul>
+
+<h3 id="creating-tenants">
+<a class="anchor" href="#creating-tenants" aria-hidden="true"><span class="octicon octicon-link"></span></a>Creating Tenants</h3>
+
+<p>Creating a Tenant is done via the <strong>create</strong> action as follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/tenants
+</code></pre></div></div>
+
+<pre><code class="language-data">{
+  "action" : "create",
+  "resource" : {
+    # New Tenant JSON
+  }
+}
+</code></pre>
+
+<p>And like other <strong>create</strong> actions, the new tenant data can simply be
+posted to the /api/tenants URL.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/tenants
+</code></pre></div></div>
+
+<pre><code class="language-data">{
+  # New Tenant JSON
+}
+</code></pre>
+
+<p>For example, creating a new tenant:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/tenants
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Test Tenant"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"description"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Test Tenant Description"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"parent"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/tenants/1"</span><span class="w"> </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Parent can be specify by <em>id</em> or <em>href</em></p>
+
+<p><strong>Note:</strong></p>
+
+<p>Please refer to the <a href="../appendices/resource_attributes.html#tenants">Resource Attributes</a> page for a
+list of available attributes when creating Tenants.</p>
+
+<h3 id="editing-tenants">
+<a class="anchor" href="#editing-tenants" aria-hidden="true"><span class="octicon octicon-link"></span></a>Editing Tenants</h3>
+
+<p>Editing a Tenant is available via the <strong>edit</strong> action with the
+<strong>resource</strong> specifying the attributes to update for that tenant.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/tenants/:id
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"edit"</span><span class="w"> </span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"description"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Updated Description for Tenant"</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p><strong>Note:</strong></p>
+
+<p>type is a restricted attribute and cannot be edited.</p>
+
+<h3 id="deleting-tenants">
+<a class="anchor" href="#deleting-tenants" aria-hidden="true"><span class="octicon octicon-link"></span></a>Deleting Tenants</h3>
+
+<p>Deleting a Tenant is done via the delete method:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>DELETE /api/tenants/:id
+</code></pre></div></div>
+
+<p>or via the <strong>delete</strong> action as follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/tenants/:id
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"delete"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>or by href:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/tenants
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"delete"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/tenants/:id"</span><span class="w"> </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="creating-tenant-quotas">
+<a class="anchor" href="#creating-tenant-quotas" aria-hidden="true"><span class="octicon octicon-link"></span></a>Creating Tenant Quotas</h3>
+
+<p>Creating a quota for a specific tenant is done as follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/tenants/:id/quotas
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"name"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"cpu_allocated"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"value"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="editing-tenant-quotas">
+<a class="anchor" href="#editing-tenant-quotas" aria-hidden="true"><span class="octicon octicon-link"></span></a>Editing Tenant Quotas</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/tenants/:id/quotas/:quota_id
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"edit"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resource"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"value"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Multiple quotas for a tenant can also be edited in a single request as
+follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/tenants/1/quotas
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"edit"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/tenants/1/quotas/5"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"value"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">11</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/tenants/1/quotas/6"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"value"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="err">...</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="deleting-tenant-quotas">
+<a class="anchor" href="#deleting-tenant-quotas" aria-hidden="true"><span class="octicon octicon-link"></span></a>Deleting Tenant Quotas</h3>
+
+<p>Quotas of a tenant can be deleted via the <em>delete</em> action as follows:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/tenants/:id/quotas/:quota_id
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"delete"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>or via the DELETE HTTP method</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>DELETE /api/tenants/:id/quotas/:quota_id
+</code></pre></div></div>
+
+<p>Multiple quotas of a tenant can be deleted in a single request as shown
+in the following example:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /api/tenants/1/quotas
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"action"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"delete"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"resources"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/tenants/1/quotas/7"</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"href"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:3000/api/tenants/1/quotas/8"</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="err">...</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
